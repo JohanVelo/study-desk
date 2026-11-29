@@ -5,9 +5,9 @@ Ideas for the nightly improvement rounds (JJ, 28 Oct 2026: keep building and imp
 ## Ideas
 - Research notes (3 Nov): habit apps lean on streak freezes, friend streaks and home-screen widgets; Lamp has grace days and buddies. Next: a weekly email-free summary card for buddies.
 - Catch-up queue: skipped on purpose. Lamp's path is self-paced ("No catching up needed"), so a queue of missed days would contradict it. Ask JJ before building one.
-- Accuracy: check BOOKINFO summaries (labels v37, cited verses and NT dates v38, OT dates v40, minor prophets v42). History books 1 Chronicles to Esther v43. Gospels v55, Acts and Paul v56, Hebrews to Revelation v57, Law and Poetry v58, History v59, prophets v60, prophets' summaries v61, Gospels' labels v62, 38 Gospel parallels v63, Ezekiel, Daniel and Jeremiah dates v64, Psalms and Lamentations labels v65. Next: the minor prophets' summaries, then the Who said it quotes.
+- Accuracy: check BOOKINFO summaries (labels v37, cited verses and NT dates v38, OT dates v40, minor prophets v42). History books 1 Chronicles to Esther v43. Gospels v55, Acts and Paul v56, Hebrews to Revelation v57, Law and Poetry v58, History v59, prophets v60, prophets' summaries v61, Gospels' labels v62, 38 Gospel parallels v63, Ezekiel, Daniel and Jeremiah dates v64, Psalms and Lamentations labels v65, minor prophets' summaries and Who said it 1–40 v66. Next: Who said it 41–120, then the Who am I people not yet checked.
 - (Journal → Memorise already has its own 4-step practice and FSRS reviews, so 'Say it by heart for saved verses' is done.)
-- Sermon notes next: a 'questions to look into' list that links to Ask; reactions on shared sermon notes.
+- Sermon notes next: reactions on shared sermon notes; in the installed app (no Ask), offer 'Search the Bible' for a question instead.
 - Prayer next: (reminder time done v56) share a group's list with a prayer partner.
 - Second chance for the chapter quiz too (group quick quiz done v44).
 - More bank questions for the books still without a book quiz (Chronicles, Song of Songs, most minor prophets, John's short letters).
@@ -25,6 +25,7 @@ Ideas for the nightly improvement rounds (JJ, 28 Oct 2026: keep building and imp
 - Learn the books next: a 'Books of the Bible' round in the group quick quiz; sync the learnt rounds.
 
 ## Shipped
+- v66 (29 Nov): questions to look into in sermon notes (tick off, Ask, shared with the group, in the journal copy), writing boxes grow as you write, minor prophets' summaries checked (Malachi reworded).
 - v34 (28 Oct): grace days, right answers in every quiz.
 - v35 (28 Oct): Read by topic (8 plans), Hymn of the week (12 hymns), journal tabs scroll to the chosen tab, laptop streak line opens Your streak.
 - v36 (29 Oct): prayer partners (a weekly ring in the group Prayer tab), 4 more topic plans (work, waiting, doubt, joy), topic cards ease in one after another.
