@@ -2602,6 +2602,17 @@ html:not(.plainbg) .page-h,html:not(.plainbg) .view>div>.kicker{text-shadow:0 1p
 @media (hover:hover){.cz-b:hover{color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent)}}
 .cz-b:active{scale:.9}
 @media (prefers-reduced-motion:no-preference){.cz-b.cz-pop{animation:gpop .45s var(--spring)}}
+.pfcard{background:linear-gradient(160deg,color-mix(in srgb,var(--gold,#C9962B) 10%,var(--surface)),var(--surface) 75%);transition:opacity .3s,scale .3s}
+.pf-l{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px}
+.pf-l li{display:flex;align-items:flex-start;gap:10px}
+.pf-faces{display:flex;flex:none;margin-top:2px}
+.pf-faces .face+.face{margin-left:-10px;box-shadow:0 0 0 2px var(--surface)}
+.pf-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.pf-t b{font-size:1rem;overflow-wrap:anywhere}
+.pf-t q{font-family:var(--f-display);font-size:1.02rem;line-height:1.4;quotes:"\201C" "\201D";overflow-wrap:anywhere}
+.pfcard .sn-cbtns .btn{min-height:44px}
+@keyframes prBump{35%{scale:1.1}70%{scale:.97}}
+.praybtn.pr-bump{animation:prBump .38s cubic-bezier(.2,.8,.2,1)}
 .czcard{background:linear-gradient(160deg,color-mix(in srgb,#B03A55 9%,var(--surface)),var(--surface) 75%);transition:opacity .3s,scale .3s}
 @media (prefers-reduced-motion:no-preference){.czcard.cz-in{animation:czIn .5s var(--spring) both}}
 @keyframes czIn{from{opacity:0;transform:translateY(10px) scale(.98)}}
@@ -3942,6 +3953,27 @@ function czToday(){const L=czIn();if(!L.length)return `<div id="czSlot"></div>`;
     <ul class="cz-l">${L.slice(0,3).map(([id,c])=>`<li>${face(id,"sm")}<div class="cz-t"><b>${esc(CZ[c.k][0])}</b><q>${esc(CZ[c.k][1])}</q><small>${esc(CZ[c.k][2])} · from ${esc(pname(id))}</small></div>${G.ro?"":`<button class="btn cz-back" data-czto="${esc(id)}">${czSentToday(id)?"Cheered":"Cheer back"}</button>`}</li>`).join("")}</ul>${n>3?`<p class="muted plt-more">And ${plural(n-3,"more")}.</p>`:""}</section></div>`}
 function wireCz(){const c=$("#czCard");if(!c)return;$("#czX").onclick=()=>{const x=czXs();czIn().forEach(([id,z])=>x[id]=z.at);try{localStorage.setItem(CZ_X,JSON.stringify(x))}catch(e){}
   toast("Hidden. New cheers will still show here.");if(reduced())return c.remove();c.classList.add("otd-out");setTimeout(()=>c.remove(),320)}}
+/* ===== v67: "praying for you" on Today (like Echo Prayer's and PrayerMate's 'someone prayed for you'): who tapped I'll pray on my open requests, and my prayer partner once they've prayed this week.
+   Shows only when something is new since it was last hidden (localStorage lamp-pf-x = seen tokens) ===== */
+const PF_X="lamp-pf-x";
+function pfXs(){try{const a=JSON.parse(localStorage.getItem(PF_X)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function pfData(){if(!G.on)return null;const me=myKey(),reqs=[];
+  for(const [k,p] of Object.entries(mine().pr||{})){if(!p||!p.t||p.ans)continue;const key=me+":"+k;const who=members().filter(id=>id!==me&&G.people[id]?.praying?.[key]);if(who.length)reqs.push({k,t:p.t,at:p.at,who})}
+  reqs.sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+  const f=ppFor(),pp=f&&f.from!==me&&ppDid(f.from,me)?f.from:null;
+  return {reqs,pp,toks:[...reqs.flatMap(r=>r.who.map(id=>"r|"+r.k+"|"+id)),...(pp?["pp|"+ppWeek()+"|"+pp]:[])]}}
+const pfNames=ids=>{const f=ids.map(i=>pfirst(i));return f.length<=2?f.join(" and "):`${f.slice(0,2).join(", ")} and ${plural(f.length-2,"other")}`};
+function pfToday(){const d=pfData(),x=new Set(pfXs());if(!d||!d.toks.some(t=>!x.has(t)))return `<div id="pfSlot"></div>`;
+  const ppl=[...new Set([...(d.pp?[d.pp]:[]),...d.reqs.flatMap(r=>r.who)])],n=ppl.length;
+  const short=t=>t.length>110?t.slice(0,107).replace(/\s+\S*$/,"")+"…":t;
+  return `<div id="pfSlot"><section class="card pfcard" id="pfCard" aria-labelledby="pfH"><div class="otd-h"><div><div class="kicker">From your group</div><h2 id="pfH">${n===1?`${esc(pfirst(ppl[0]))} is praying for you`:`${n} people are praying for you`}</h2></div><button class="icon-btn otd-x" id="pfX" aria-label="Hide until someone new prays">${I.close}</button></div>
+    <ul class="pf-l">${d.pp?`<li><span class="pf-faces">${face(d.pp,"sm")}</span><div class="pf-t"><b>${esc(pfirst(d.pp))}, your prayer partner, prayed for you this week</b></div></li>`:""}${d.reqs.slice(0,3).map(r=>`<li><span class="pf-faces">${r.who.slice(0,3).map(id=>face(id,"sm")).join("")}</span><div class="pf-t"><b>${esc(pfNames(r.who))} ${r.who.length===1?"is":"are"} praying for</b><q>${esc(short(r.t))}</q></div></li>`).join("")}</ul>
+    ${d.reqs.length>3?`<p class="muted plt-more">And ${plural(d.reqs.length-3,"more request")}.</p>`:""}<div class="sn-cbtns"><button class="btn sm ghost" id="pfGo">${I.hand}<span>See the prayer wall</span></button></div></section></div>`}
+function wirePf(){const c=$("#pfCard");if(!c)return;
+  $("#pfX").onclick=()=>{const d=pfData();const a=[...new Set([...pfXs(),...(d?d.toks:[])])].slice(-300);try{localStorage.setItem(PF_X,JSON.stringify(a))}catch(e){}
+    toast("Hidden. It comes back when someone new prays for you.");if(reduced())return c.remove();c.classList.add("otd-out");setTimeout(()=>c.remove(),320)};
+  $("#pfGo").onclick=()=>{buzz(8);G.sub="prayer";setView("group")}}
+function paintPf(){const s=$("#pfSlot");if(!s)return;const was=!!$("#pfCard");s.outerHTML=pfToday();wirePf();const c=$("#pfCard");if(c&&!was&&!reduced())c.classList.add("cz-in")}
 function paintCz(){const s=$("#czSlot");if(!s)return;const was=!!$("#czCard");s.outerHTML=czToday();wireCz();const c=$("#czCard");if(c&&!was&&!reduced())c.classList.add("cz-in")}
 function openCheer(id){if(!G.on||G.ro||!G.people[id]||id===myKey())return;const nm=pname(id),f=czFirst(id),cur=mine().cz?.[id];
   openSheet(`<div class="cz" id="cz"><div class="kicker">Cheer on</div><h2 class="cz-h">${face(id)}<span>${esc(nm)}</span></h2><p class="muted cz-p0">Pick one. ${esc(f)} will see it on their Today page for three days.${czSentToday(id)?` You cheered ${esc(f)} today: this one will replace it.`:""}</p>
@@ -4540,6 +4572,7 @@ function vToday(){
   ${snToday()}
   ${plToday()}
   ${czToday()}
+  ${pfToday()}
   ${L?groupTeaser():""}
   <div class="tgrid"><div class="tmain">
   ${stepCard(day)}
@@ -5030,7 +5063,7 @@ function markDone(day,btn){
 }
 const after={
   today(){
-    srMigrate();fillDevo();wireTeaser();wireYTeaser();wireOtd();wireSn();wirePlt();wireCz();
+    srMigrate();fillDevo();wireTeaser();wireYTeaser();wireOtd();wireSn();wirePlt();wireCz();wirePf();
     document.querySelectorAll("[data-fresh]").forEach(wireFresh);
     const day=curDay();const p=PLAN[day-1];
     if(!GEO)idle(()=>loadGeo().then(()=>view==="today"&&refreshThumbs()));
@@ -6805,7 +6838,7 @@ function gBody(anim){
 /* repaint only the live slots, never the inputs someone may be typing in */
 function gPaint(part){
   if(view==="today"&&$("#gTeaser"))$("#gTeaser").outerHTML=groupTeaser();
-  if(view==="today"){stepGroupRefresh();paintGrpRef(curDay());paintCz()}
+  if(view==="today"){stepGroupRefresh();paintGrpRef(curDay());paintCz();paintPf()}
   gDots();if($("#meet"))meetPaint();
   if(view!=="group")return;
   gFaces();liveBanner();paintHere();paintRing();
@@ -7165,8 +7198,9 @@ function wPrayer(){
   f.onsubmit=e=>{e.preventDefault();const t=ta.value.trim();if(!t)return;const id="p"+Date.now().toString(36);gWrite({pr:{[id]:{t,at:new Date().toISOString(),anon:$("#prAnon").checked||null}}},1);ta.value="";ta.style.height="";$("#prAnon").checked=false;paintPrayer();burst(f.querySelector("button"),12);toast("Shared with the group")};
   paintPrayer();
 }
+let prBump=null;
 function paintPrayer(){
-  paintPP();const el=$("#prList");if(!el||typingIn(el))return;const all=[];
+  paintPP();const el=$("#prList");if(!el||typingIn(el))return;const all=[];const fk=el.contains(document.activeElement)?document.activeElement.dataset?.pray:null;
   for(const id of members())for(const [k,p] of Object.entries(G.people[id].pr||{}))if(p&&p.t)all.push({id,k,...p});
   all.sort((a,b)=>String(b.at).localeCompare(String(a.at)));
   const prayCount=key=>members().filter(id=>G.people[id].praying?.[key]).length;
@@ -7174,8 +7208,13 @@ function paintPrayer(){
     return `<article class="prcard ${p.ans?"ans":""}">${p.anon&&!mineP?`<span class="face sm anon">?</span>`:face(p.id,"sm")}<div class="prb"><div class="prmeta"><b>${p.anon&&!mineP?"Someone in the group":esc(pname(p.id))}${p.anon&&mineP?" (name hidden)":""}</b><span>${ago(p.at)}</span>${p.ans?`<span class="chip ok">Answered</span>`:""}</div><p>${esc(p.t)}</p>
       <div class="pract"><button class="praybtn ${me?"on":""}" data-pray="${esc(key)}" aria-pressed="${me}">🙏 ${me?"Praying":"I'll pray"}${n?` · ${n}`:""}</button>${mineP?`<button class="linkbtn" data-pans="${p.k}">${p.ans?"Mark as still praying":"Mark answered"}</button><button class="linkbtn danger" data-pdel="${p.k}">Remove</button>`:""}</div>${replyBlock("pr:"+key,p.id,p.anon&&!mineP)}</div></article>`};
   const open=all.filter(p=>!p.ans),done=all.filter(p=>p.ans);
+  const _pp=()=>{if(fk)el.querySelector(`[data-pray="${CSS.escape(fk)}"]`)?.focus({preventScroll:true});if(prBump&&Date.now()-prBump.t<380&&!reduced())el.querySelector(`[data-pray="${CSS.escape(prBump.k)}"]`)?.classList.add("pr-bump")};
+  queueMicrotask(_pp);
   el.innerHTML=(open.length?open.map(card).join(""):`<p class="muted empty">No requests yet. Be the first to share one.</p>`)+(done.length?`<h3 class="prh">Answered prayers</h3>`+done.map(card).join(""):"");
-  el.querySelectorAll("[data-pray]").forEach(b=>b.onclick=()=>{if(G.ro&&G.on)return toast("Saving to the group isn't available for you yet");const k=b.dataset.pray;const on=!mine().praying?.[k];gWrite({praying:{[k]:on||null}},1);if(on){burst(b,10);buzz(10)}paintPrayer()});
+  el.querySelectorAll("[data-pray]").forEach(b=>b.onclick=()=>{if(G.ro&&G.on)return toast("Saving to the group isn't available for you yet");const k=b.dataset.pray;const on=!mine().praying?.[k];gWrite({praying:{[k]:on||null}},1);if(on){burst(b,10);buzz(10)}
+    /* v67 feel: update the button in place (focus and scroll stay put) and the count bumps */
+    const n=prayCount(k);b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));b.textContent=`🙏 ${on?"Praying":"I'll pray"}${n?` · ${n}`:""}`;
+    if(!reduced()){prBump={k,t:Date.now()};b.classList.remove("pr-bump");void b.offsetWidth;b.classList.add("pr-bump")}});
   el.querySelectorAll("[data-pans]").forEach(b=>b.onclick=()=>{const k=b.dataset.pans;const on=!mine().pr?.[k]?.ans;gWrite({pr:{[k]:{ans:on||null}}},1);if(on){burst(b,30);toast("Praise God! Marked as answered")}paintPrayer()});
   el.querySelectorAll("[data-pdel]").forEach(b=>b.onclick=()=>{if(b.dataset.sure){gWrite({pr:{[b.dataset.pdel]:null}},1);paintPrayer()}else{b.dataset.sure=1;b.textContent="Tap again to remove"}});
 }
