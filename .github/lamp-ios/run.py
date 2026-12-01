@@ -62,7 +62,13 @@ def run():
     o.set_capability("platformName", "iOS")
     o.set_capability("safari:useSimulator", True)
     o.set_capability("safari:deviceUDID", UDID)
-    d = webdriver.Safari(options=o)
+    # the simulator's Safari sometimes refuses the first connection on a busy runner, so try a few times
+    for k in range(4):
+        try: d = webdriver.Safari(options=o); break
+        except Exception as e:
+            print("session not ready, retrying:", repr(e), flush=True)
+            if k == 3: raise
+            subprocess.run(["xcrun", "simctl", "terminate", UDID, "com.apple.mobilesafari"], capture_output=True); time.sleep(15)
     # a stuck page load or script should fail loudly, not hang until the job is cancelled
     d.set_page_load_timeout(90); d.set_script_timeout(30)
     try:
