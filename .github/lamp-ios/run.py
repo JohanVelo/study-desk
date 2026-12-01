@@ -30,8 +30,9 @@ SEED = {
         "u_m": {"user_id": "u_m", "name": "Megan", "color": "#B5523B", "role": "member"},
         "u_s": {"user_id": "u_s", "name": "Shasti", "color": "#2E7D57", "role": "member"},
     },
+    # "at" pins the group to week w7 today; without it the week moves on every Monday and the seeded answers fall behind
     "docs": {
-        "group/meta": {"week": "w7", "name": "Tuesday group", "when": time.strftime("%As") + " at 7 pm"},
+        "group/meta": {"week": "w7", "at": time.strftime("%Y-%m-%dT12:00:00.000Z"), "name": "Tuesday group", "when": time.strftime("%As") + " at 7 pm"},
         "gm/u_m": {"joined": NOW, "seen": NOW, "ans": {"w7": {"q0": "That he is close and personal, not distant."}}, "aat": {"w7": {"q0": NOW}},
                    "pr": {"p1": {"t": "Please pray for my exams next week.", "at": NOW}}, "here": {TODAY: True}},
         "gm/u_s": {"joined": NOW, "seen": NOW, "ans": {"w7": {"q0": "He already knows what we need, so prayer is about relationship."}}, "aat": {"w7": {"q0": NOW}}, "here": {TODAY: True}},
