@@ -19,12 +19,13 @@ Ideas for the nightly improvement rounds (JJ, 28 Oct 2026: keep building and imp
 - Audio: gentle background music for quiet time (public-domain recordings only).
 - Year in review next: a story-style full-screen recap for the year (like Spotify Wrapped's slides), using Your Lamp story's slides.
 - Advent next: Lent readings in spring using the same pattern (group card done v62).
-- Parallels next: Old Testament parallels (Samuel/Kings with Chronicles); a 'see it side by side' view for two accounts.
+- Parallels next: (OT parallels done v68) a 'see it side by side' view for two accounts; Acts/letters parallels (Paul's conversion told three times).
 - Words of Jesus in red (researched 15 Nov): WEB (eng-web.usfx.xml `<wj>`, 2,263 spans) and KJV (eng-kjv.osis.xml `who="Jesus"`) in github.com/seven1m/open-bibles (raw.githubusercontent works; ebible.org is blocked here). The BSB file has no markup, and Lamp's WEB covers only path chapters (Matthew falls back to BSB), so red letters would show in some chapters and not others. Needs a plan before building.
 - Cheers next: a cheer for the group's prayer partners; a weekly 'who cheered you' line in Month in review.
 - Learn the books next: a 'Books of the Bible' round in the group quick quiz; sync the learnt rounds.
 
 ## Shipped
+- v68 (1 Dec): Old Testament parallels at the end of Samuel, Kings, Chronicles, Isaiah, Jeremiah and Psalms chapters (37 events checked), Back in the reader returns to where you were.
 - v67 (30 Nov): 'praying for you' on Today (who prays for your requests, your prayer partner), I'll pray updates in place with a bump and keeps focus, Who said it 41–80 checked.
 - v66 (29 Nov): questions to look into in sermon notes (tick off, Ask, shared with the group, in the journal copy), writing boxes grow as you write, minor prophets' summaries checked (Malachi reworded).
 - v34 (28 Oct): grace days, right answers in every quiz.
