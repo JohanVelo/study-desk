@@ -104,8 +104,8 @@ def run():
         note(wait(d, "document.querySelector('#remIcs')", 3), "'Add to iPhone calendar' button shows")
         ics = js(d, "return ics(remEvent('read','07:00'))")
         note("RRULE:FREQ=DAILY" in ics, "calendar file is built")
-        tap(d, "#remIcs"); time.sleep(4); shot("09-after-add-to-calendar")
-        d.get(LOCAL); wait(d, "document.querySelector('#votd')", 15); time.sleep(1)
+        # tapping "Add to iPhone calendar" opens Safari's own calendar sheet, which the driver cannot close (it hung every run from Safari 26.2), so the file is checked above instead
+        js(d, "document.querySelector('#scrim')?.remove()"); time.sleep(0.5)
 
         # group
         js(d, "setView('group')"); time.sleep(2); shot("10-group")

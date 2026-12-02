@@ -19,10 +19,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Noto+Serif+Hebrew:wght@400;600&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
-<link rel="stylesheet" href="app.css?v=20261201005247">
+<link rel="stylesheet" href="app.css?v=20261202010345">
 <script>window.LAMP_CONFIG={"url": "https://pplkhksununielfnatcq.supabase.co", "key": "sb_publishable_DT7oc8y_Sn_9i7Sm_rRE_Q_qjitJ18L"};</script>
 <script src="supabase.js"></script>
-<script src="app.js?v=20261201005247"></script>
+<script src="app.js?v=20261202010345"></script>
 </head>
 <body>
 <style>
@@ -2542,6 +2542,8 @@ html.scrolling .fieldbg img.on{animation-play-state:paused}
 html.plainbg .fieldbg{display:none}
 html:not(.plainbg) .rail{background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 html:not(.plainbg) .page-h,html:not(.plainbg) .view>div>.kicker{text-shadow:0 1px 12px color-mix(in srgb,var(--bg) 80%,transparent)}
+/* v69: the small line above each page title sat straight on the painted sky (2.4:1 at dusk); a frosted pill like the intro line under it keeps it readable at any hour */
+html:not(.plainbg) .view>div>.kicker:first-child{background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:5px 11px;margin-left:-11px;border-radius:999px;width:fit-content;max-width:calc(100% + 11px);text-shadow:none;color:color-mix(in srgb,var(--ink) 80%,var(--bg))}
 @media (prefers-reduced-transparency:reduce){.fieldbg::after{background:color-mix(in srgb,var(--bg) 82%,transparent)}}
 
 /* v52 Learn the 66 books */
@@ -2797,6 +2799,29 @@ html:not(.plainbg) .page-h,html:not(.plainbg) .view>div>.kicker{text-shadow:0 1p
 .gp-t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.gp-t b{font-family:var(--f-display);font-size:1.1rem;font-weight:600}.gp-t span{color:var(--muted);font-size:.85rem}
 .gp-o{display:flex;flex-wrap:wrap;gap:8px}.gp-o .chip{min-height:44px}
 .gp-note{font-size:.8rem;margin:12px 0 0}
+.gp-o .gp-sbs{background:transparent;border:1.5px dashed color-mix(in srgb,var(--ink) 28%,transparent)}
+/* v69 side by side */
+@media (min-width:641px){.sbs-scrim>.sheet{width:min(1120px,calc(100% - 48px))}}
+.sbs{display:grid;gap:12px;min-width:0}.sbs .kicker{margin:0}.sbs-h{margin:0;padding-right:44px}
+.sbs-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -4px;padding:2px 4px}.sbs-tabs::-webkit-scrollbar{display:none}
+.sbs-tabs .chip{flex:none;min-height:44px;border:1px solid transparent}
+.sbs-tabs .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sbs-mk{display:flex;align-items:center;gap:10px;font-size:.92rem;color:var(--muted);min-height:44px}
+.sbs-cols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;padding:0 2px 6px;border-radius:14px}
+.sbs-cols:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.sbs-c{scroll-snap-align:start;min-width:0;border:1px solid var(--line);border-radius:14px;padding:14px 16px 10px;background:var(--surface)}
+.sbs-c.here{border-color:color-mix(in srgb,var(--accent) 50%,var(--line));background:color-mix(in srgb,var(--accent-soft) 40%,var(--surface))}
+.sbs-c header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px;min-height:44px}
+.sbs-c h3{margin:0;font-family:var(--f-display);font-size:1.15rem;font-weight:600}
+.sbs-you{font-size:.78rem;color:var(--muted);text-align:right}
+.sbs-c .linkbtn{min-height:44px;padding:0 6px}
+.sbs-t p{margin:0 0 .6em;font-family:var(--f-display);font-size:1.12rem;line-height:1.55}
+.sbs-t sup{font-size:.68em;color:var(--muted);margin-right:3px;font-family:var(--f-body);font-weight:600}
+.sbs-t mark.sbw{background:none;color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 70%,transparent);text-decoration-thickness:2px;text-underline-offset:3px}
+.sbs-t .sbs-tr{font-size:.78rem;color:var(--muted);font-family:var(--f-body)}
+.sbs-note{font-size:.8rem;margin:0}
+@media (min-width:900px){.sbs-tabs,.sbs-sw{display:none}.sbs-cols{grid-auto-columns:minmax(260px,1fr)}.sbs-note{}}
+@media (max-width:899px){.sbs-cols{grid-auto-columns:min(86%,420px)}}
 /* v60 Pray with ACTS */
 .ac-go{margin-left:0}
 .ac-list{list-style:none;padding:0;margin:18px 0 10px;display:grid;gap:10px}.ac-list li{display:flex;align-items:center;gap:14px;font-size:1.15rem;color:#F2EBDC}.ac-list small{font-size:.8rem;color:#CFC6B4}
@@ -8024,8 +8049,43 @@ const gpLbl=x=>`${x.b==="PSA"?"Psalm":bookName(x.b)} ${x.c}:${x.a}${x.z!==x.a?"�
 function gpFor(p){if(!p)return[];const L=["MAT","MRK","LUK","JHN"].includes(p.book)?GPAR:OP_BOOKS.has(p.book)?OPAR:null;if(!L)return[];
   return L.map(([t,rs])=>{const R=rs.map(gpRef),here=R.find(x=>x.b===p.book&&x.c===p.ch);return here?{t,here,other:R.filter(x=>x!==here)}:null}).filter(Boolean).sort((a,b)=>a.here.a-b.here.a)}
 function gpBox(p){const L=gpFor(p);if(!L.length)return"";const gos=["MAT","MRK","LUK","JHN"].includes(p.book);
-  return `<section class="gpar" id="gpar" aria-labelledby="gpH"><h3 class="kicker" id="gpH">${gos?"Also told in the other Gospels":"Also told in other books"}</h3><ul>${L.map(e=>`<li><div class="gp-t"><b>${esc(e.t)}</b><span>${e.here.a===e.here.z?"verse "+e.here.a:`verses ${e.here.a}–${e.here.z}`}</span></div><div class="gp-o">${e.other.map(x=>`<button class="chip" data-gpo="${x.r}">${I.open}${esc(gpLbl(x))}</button>`).join("")}</div></li>`).join("")}</ul>
+  return `<section class="gpar" id="gpar" aria-labelledby="gpH"><h3 class="kicker" id="gpH">${gos?"Also told in the other Gospels":"Also told in other books"}</h3><ul>${L.map((e,i)=>`<li><div class="gp-t"><b>${esc(e.t)}</b><span>${e.here.a===e.here.z?"verse "+e.here.a:`verses ${e.here.a}–${e.here.z}`}</span></div><div class="gp-o">${e.other.map(x=>`<button class="chip" data-gpo="${x.r}">${I.open}${esc(gpLbl(x))}</button>`).join("")}<button class="chip gp-sbs" data-gps="${i}" aria-label="${esc(e.t)}: see the accounts side by side">${I.cols}Side by side</button></div></li>`).join("")}</ul>
     <p class="muted gp-note">${gos?"The Gospel writers tell some events in their own words and order. A few of these may be similar events rather than the very same one.":"Chronicles retells much of Samuel and Kings, often in the same words, and adds or leaves out parts. Isaiah and Jeremiah repeat some of the same history, and a few psalms appear twice."}</p></section>`}
+/* v69: Side by side (like a Gospel synopsis, and Logos's and Blue Letter Bible's parallel view): every account of one event in columns.
+   Phones swipe between columns (two in view where they fit); laptops show them all. Words the accounts share are softly marked (setting sbsMark). */
+I.cols='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="7" height="15" rx="1.6"/><rect x="13.5" y="4.5" width="7" height="15" rx="1.6"/></svg>';
+const SBS_STOP=new Set("the and that with from they them their there this then than when were have will your into unto upon what which who whom said says also because came come went over shall about been some those these after before while where would could should things thing away called great again even just like made make many much only other such very what whatever".split(" "));
+const sbsNorm=w=>w.toLowerCase().replace(/[’']s$/,"").replace(/[’']/g,"");
+async function sbsVerses(x,tr){tr=tr||state.settings.rt||"WEB";
+  if(tr==="WEB"){await loadBible();const b=BIBLE?.[x.b]?.[String(x.c)];if(b){const m=vmapOf(b),o=[];for(let v=x.a;v<=x.z;v++)if(m.get(v))o.push([v,m.get(v)]);if(o.length)return{tr:"WEB",vs:o}}}
+  const t=tr==="WEB"?"BSB":tr,bk=await loadBook(t,x.b),arr=bk?.[x.c-1];if(!arr)return{tr:t,vs:[]};
+  const o=[];for(let v=x.a;v<=x.z;v++)if(arr[v-1])o.push([v,arr[v-1]]);return{tr:t,vs:o}}
+function sbsHtml(txt,shared){if(!shared)return esc(txt);return txt.split(/([\p{L}][\p{L}’']*)/u).map((w,i)=>i%2&&shared.has(sbsNorm(w))?`<mark class="sbw">${esc(w)}</mark>`:esc(w)).join("")}
+async function openSbs(i,opener){const e=gpFor(R?.p)[i];if(!e)return;const A=[e.here,...e.other],gos=["MAT","MRK","LUK","JHN"].includes(e.here.b);
+  openSheet(`<div class="sbs" id="sbs"><div class="kicker">Side by side</div><h2 class="sbs-h">${esc(e.t)}</h2>
+    <div class="sbs-tabs" id="sbsT" role="group" aria-label="Accounts">${A.map((x,j)=>`<button class="chip" data-sbt="${j}" aria-pressed="${j===0}">${esc(gpLbl(x))}</button>`).join("")}</div>
+    <label class="sbs-mk"><input type="checkbox" id="sbsM" ${state.settings.sbsMark===false?"":"checked"}> Mark the words they share</label>
+    <div class="sbs-cols" id="sbsC" style="--n:${A.length}" tabindex="0" aria-label="The accounts, side by side">${A.map((x,j)=>`<section class="sbs-c${j===0?" here":""}" data-sbc="${j}" aria-labelledby="sbsH${j}"><header><h3 id="sbsH${j}">${esc(gpLbl(x))}</h3>${j===0?`<span class="sbs-you">You are reading this</span>`:`<button class="linkbtn" data-sbo="${x.r}">Open</button>`}</header><div class="sbs-t"><span class="thinking"><i></i><i></i><i></i></span></div></section>`).join("")}</div>
+    <p class="muted sbs-note">${gos?"The Gospel writers tell events in their own words and order, so the same moment can read differently.":"Chronicles often repeats Samuel and Kings word for word, then adds or leaves out parts."}<span class="sbs-sw"> Swipe or tap a name to move between accounts.</span></p></div>`,"Side by side");
+  $("#scrim").classList.add("sbs-scrim");
+  /* one translation for every column, so the wording can be compared: WEB covers only path chapters, so fall back to BSB for all */
+  let T=await Promise.all(A.map(x=>sbsVerses(x)));if(T.some(t=>t.tr!==T[0].tr))T=await Promise.all(A.map(x=>sbsVerses(x,"BSB")));if(!$("#sbs"))return;
+  const words=T.map(t=>{const s=new Set();for(const [,v] of t.vs)for(const w of v.match(/[\p{L}][\p{L}’']*/gu)||[]){const n=sbsNorm(w);if(n.length>3&&!SBS_STOP.has(n))s.add(n)}return s});
+  /* a word counts as shared when every other account has it (with four accounts, at least two others) */
+  const need=Math.max(1,A.length-1-(A.length>3?1:0));
+  const sharedOf=j=>{const s=new Set();for(const w of words[j])if(words.filter((o,k)=>k!==j&&o.has(w)).length>=need)s.add(w);return s};
+  const paint=()=>{const on=$("#sbsM")?.checked;document.querySelectorAll("#sbsC [data-sbc]").forEach(c=>{const j=+c.dataset.sbc,t=T[j],sh=on?sharedOf(j):null;
+    c.querySelector(".sbs-t").innerHTML=t.vs.length?t.vs.map(([v,x])=>`<p><sup>${v}</sup>${sbsHtml(x,sh)}</p>`).join("")+(T.some(o=>o.tr!==t.tr)||t.tr!==(state.settings.rt||"WEB")?`<p class="sbs-tr">${esc(TRN[t.tr]||t.tr)}</p>`:""):`<p class="muted">This passage isn't available offline yet.</p>`})};
+  paint();
+  $("#sbsM").onchange=()=>{setSetting("sbsMark",$("#sbsM").checked);paint()};
+  const C=$("#sbsC"),tabs=[...document.querySelectorAll("#sbsT [data-sbt]")];
+  const TR=$("#sbsT"),mark=j=>{tabs.forEach((b,k)=>b.setAttribute("aria-pressed",String(k===j)));const b=tabs[j];if(b&&TR.clientWidth){const l=b.offsetLeft-TR.offsetLeft,r=l+b.offsetWidth;if(l<TR.scrollLeft)TR.scrollTo({left:l-4});else if(r>TR.scrollLeft+TR.clientWidth)TR.scrollTo({left:r-TR.clientWidth+4})}};
+  tabs.forEach(b=>b.onclick=()=>{const j=+b.dataset.sbt,col=C.querySelector(`[data-sbc="${j}"]`);mark(j);C.scrollTo({left:col.offsetLeft-C.offsetLeft,behavior:reduced()?"auto":"smooth"});buzz?.(6)});
+  let raf=0;C.addEventListener("scroll",()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const cs=[...C.children];let best=0,bd=1e9;cs.forEach((c,k)=>{const d=Math.abs(c.offsetLeft-C.offsetLeft-C.scrollLeft);if(d<bd){bd=d;best=k}});mark(best)})},{passive:true});
+  C.addEventListener("keydown",ev=>{if(ev.key!=="ArrowRight"&&ev.key!=="ArrowLeft")return;const cur=tabs.findIndex(b=>b.getAttribute("aria-pressed")==="true"),n=Math.max(0,Math.min(tabs.length-1,cur+(ev.key==="ArrowRight"?1:-1)));if(n!==cur){ev.preventDefault();tabs[n].click()}});
+  document.querySelectorAll("#sbsC [data-sbo]").forEach(b=>b.onclick=()=>{const x=gpRef(b.dataset.sbo);$("#scrim")?.remove();openPassage(passFor(x.b,x.c),false,x.a,{push:true,range:[x.a,x.z]});$("#rScroll")&&($("#rScroll").scrollTop=0)});
+}
+document.addEventListener("click",e=>{const b=e.target.closest?.("[data-gps]");if(!b)return;buzz?.(8);openSbs(+b.dataset.gps)});
 document.addEventListener("click",e=>{const b=e.target.closest?.("[data-gpo]");if(!b)return;const x=gpRef(b.dataset.gpo);buzz?.(8);openPassage(passFor(x.b,x.c),false,x.a,{push:true,range:[x.a,x.z]});$("#rScroll")&&($("#rScroll").scrollTop=0)});
 /* v62: Advent together (like YouVersion's Plans with Friends showing who has done today's day): on the Group page in December, who in your group has read today's Advent reading. Shared as gm.av {"2026-6":true}, only when reading days are shared (Settings) */
 function advShare(){if(!G.on||G.ro||state.settings.shareRead===false)return;const a=advInfo();if(!a)return;const have=mine().av||{},st=advSt(a.key),patch={};

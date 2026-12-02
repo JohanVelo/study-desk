@@ -5,7 +5,7 @@ Ideas for the nightly improvement rounds (JJ, 28 Oct 2026: keep building and imp
 ## Ideas
 - Research notes (3 Nov): habit apps lean on streak freezes, friend streaks and home-screen widgets; Lamp has grace days and buddies. Next: a weekly email-free summary card for buddies.
 - Catch-up queue: skipped on purpose. Lamp's path is self-paced ("No catching up needed"), so a queue of missed days would contradict it. Ask JJ before building one.
-- Accuracy: check BOOKINFO summaries (labels v37, cited verses and NT dates v38, OT dates v40, minor prophets v42). History books 1 Chronicles to Esther v43. Gospels v55, Acts and Paul v56, Hebrews to Revelation v57, Law and Poetry v58, History v59, prophets v60, prophets' summaries v61, Gospels' labels v62, 38 Gospel parallels v63, Ezekiel, Daniel and Jeremiah dates v64, Psalms and Lamentations labels v65, minor prophets' summaries and Who said it 1–40 v66, Who said it 41–80 v67. Next: Who said it 81–120, then the Who am I people not yet checked.
+- Accuracy: check BOOKINFO summaries (labels v37, cited verses and NT dates v38, OT dates v40, minor prophets v42). History books 1 Chronicles to Esther v43. Gospels v55, Acts and Paul v56, Hebrews to Revelation v57, Law and Poetry v58, History v59, prophets v60, prophets' summaries v61, Gospels' labels v62, 38 Gospel parallels v63, Ezekiel, Daniel and Jeremiah dates v64, Psalms and Lamentations labels v65, minor prophets' summaries and Who said it 1–40 v66, Who said it 41–80 v67, 81–120 v69 (all 120 done). Next: the Who am I people not yet checked (10 done in v53).
 - (Journal → Memorise already has its own 4-step practice and FSRS reviews, so 'Say it by heart for saved verses' is done.)
 - Sermon notes next: reactions on shared sermon notes; in the installed app (no Ask), offer 'Search the Bible' for a question instead.
 - Prayer next: (reminder time done v56, praying-for-you v67) share a group's list with a prayer partner; a 'thank you' cheer back to someone who prayed.
@@ -19,12 +19,13 @@ Ideas for the nightly improvement rounds (JJ, 28 Oct 2026: keep building and imp
 - Audio: gentle background music for quiet time (public-domain recordings only).
 - Year in review next: a story-style full-screen recap for the year (like Spotify Wrapped's slides), using Your Lamp story's slides.
 - Advent next: Lent readings in spring using the same pattern (group card done v62).
-- Parallels next: (OT parallels done v68) a 'see it side by side' view for two accounts; Acts/letters parallels (Paul's conversion told three times).
+- Parallels next: (OT parallels v68, side by side v69) Acts/letters parallels (Paul's conversion told three times: Acts 9, 22, 26); tap a shared word in Side by side to light it in every column.
 - Words of Jesus in red (researched 15 Nov): WEB (eng-web.usfx.xml `<wj>`, 2,263 spans) and KJV (eng-kjv.osis.xml `who="Jesus"`) in github.com/seven1m/open-bibles (raw.githubusercontent works; ebible.org is blocked here). The BSB file has no markup, and Lamp's WEB covers only path chapters (Matthew falls back to BSB), so red letters would show in some chapters and not others. Needs a plan before building.
 - Cheers next: a cheer for the group's prayer partners; a weekly 'who cheered you' line in Month in review.
 - Learn the books next: a 'Books of the Bible' round in the group quick quiz; sync the learnt rounds.
 
 ## Shipped
+- v69 (2 Dec): Side by side view for parallel accounts (shared words marked), page titles' small line readable over the painted sky, Who said it 81–120 checked.
 - v68 (1 Dec): Old Testament parallels at the end of Samuel, Kings, Chronicles, Isaiah, Jeremiah and Psalms chapters (37 events checked), Back in the reader returns to where you were.
 - v67 (30 Nov): 'praying for you' on Today (who prays for your requests, your prayer partner), I'll pray updates in place with a bump and keeps focus, Who said it 41–80 checked.
 - v66 (29 Nov): questions to look into in sermon notes (tick off, Ask, shared with the group, in the journal copy), writing boxes grow as you write, minor prophets' summaries checked (Malachi reworded).
