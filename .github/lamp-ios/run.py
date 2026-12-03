@@ -1,6 +1,6 @@
 """Drive Lamp in Mobile Safari on the iPhone simulator, take real device screenshots, and log what works.
 Run by .github/workflows/lamp-iphone.yml. Output: out/*.png and out/log.txt"""
-import json, os, subprocess, time, traceback
+import json, os, signal, subprocess, time, traceback
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 
@@ -8,18 +8,29 @@ UDID = os.environ["UDID"]
 OUT = "out"; os.makedirs(OUT, exist_ok=True)
 LOCAL = "http://localhost:8000/"
 LIVE = "https://johanvelo.github.io/study-desk/lamp/"
-log = []; fails = 0
+log = []; fails = 0; T0 = time.time()
+# watchdog: if no check passes or fails for WATCH seconds, stop with the line it was stuck on
+# (a hung safaridriver or simctl call otherwise sits there until the job is cancelled, with no clue where)
+WATCH = 150
+class Stuck(BaseException): pass  # not Exception, so wait()'s retry loop can't swallow it
+def _stuck(*_): raise Stuck(f"no progress for {WATCH}s")
+signal.signal(signal.SIGALRM, _stuck)
 
 def note(ok, msg):
     global fails
-    log.append(("PASS " if ok else "FAIL ") + msg); fails += 0 if ok else 1; print(log[-1], flush=True)
+    log.append(("PASS " if ok else "FAIL ") + msg + f"  [+{int(time.time() - T0)}s]"); fails += 0 if ok else 1; print(log[-1], flush=True)
+    signal.alarm(WATCH)
     open(f"{OUT}/log.txt", "w").write("\n".join(log) + "\n\n(still running)\n")
 
+def sim(*a, t=40):
+    try: subprocess.run(["xcrun", "simctl", *a], capture_output=True, timeout=t)
+    except subprocess.TimeoutExpired: print("simctl timed out:", a, flush=True)
+
 def shot(name):
-    subprocess.run(["xcrun", "simctl", "io", UDID, "screenshot", f"{OUT}/{name}.png"], capture_output=True)
+    sim("io", UDID, "screenshot", f"{OUT}/{name}.png")
 
 def appearance(mode):
-    subprocess.run(["xcrun", "simctl", "ui", UDID, "appearance", mode], capture_output=True)
+    sim("ui", UDID, "appearance", mode)
 
 NOW = time.strftime("%Y-%m-%dT%H:%M:%S.000Z", time.gmtime(time.time() - 3 * 86400))
 TODAY = time.strftime("%Y-%m-%d")
@@ -58,6 +69,9 @@ def tap(d, sel):
     js(d, "const e=document.querySelector(arguments[0]);e.scrollIntoView({block:'center'});e.click()", sel)
 
 def run():
+    signal.alarm(420)  # starting the session may retry for a few minutes
+    # open Safari once by itself first, so its first-launch tips are shown and gone before the test drives it
+    sim("launch", UDID, "com.apple.mobilesafari"); time.sleep(10); sim("terminate", UDID, "com.apple.mobilesafari"); time.sleep(3)
     o = webdriver.SafariOptions()
     o.set_capability("platformName", "iOS")
     o.set_capability("safari:useSimulator", True)
@@ -195,13 +209,19 @@ def run():
         ov = js(d, "return document.documentElement.scrollWidth<=innerWidth+1")
         note(ov, "no sideways scrolling")
     finally:
-        d.quit()
+        signal.alarm(30)
+        try: d.quit()
+        except Exception: pass
+        signal.alarm(0)
 
 try:
     run()
-except Exception as e:
-    note(False, "driver error: " + repr(e)); traceback.print_exc()
+except (Exception, Stuck) as e:
+    signal.alarm(0)
+    here = [f for f in traceback.extract_tb(e.__traceback__) if f.filename.endswith("run.py") and f.name == "run"]
+    note(False, "driver error: " + repr(e) + (f" at line {here[-1].lineno}: {here[-1].line}" if here else "")); signal.alarm(0); traceback.print_exc()
+    shot("98-where-it-stopped")
     # fallback: at least show the real page
-    subprocess.run(["xcrun", "simctl", "openurl", UDID, LIVE]); time.sleep(8); shot("99-fallback-live")
+    sim("openurl", UDID, LIVE); time.sleep(8); shot("99-fallback-live")
 open(f"{OUT}/log.txt", "w").write("\n".join(log) + f"\n\n{'ALL PASS' if not fails else str(fails) + ' FAILED'}\n")
 print("done", fails)
