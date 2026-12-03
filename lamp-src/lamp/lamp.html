@@ -250,7 +250,7 @@ p,li,figcaption,dd{text-wrap:pretty}
 .yr-n{font:600 .72rem/1 var(--f-body);color:var(--ink);font-variant-numeric:lining-nums tabular-nums;min-height:.72rem}
 @media (prefers-reduced-motion:no-preference){.yr-b i{animation:yrGrow .7s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--k)*40ms)}}
 @keyframes yrGrow{from{transform:scaleY(0)}}
-#yrShare{align-self:flex-start;min-height:44px}
+#yrShare{min-height:44px}.yr-act{display:flex;flex-wrap:wrap;gap:8px}.yr-act .btn{min-height:44px}
 /* v39: month in review */
 .mrev{display:flex;flex-direction:column;gap:14px}
 .mr-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
@@ -2286,6 +2286,12 @@ html:not(.plainbg) .wks-sub{background:color-mix(in srgb,var(--bg) 74%,transpare
 .st-act{display:flex;gap:10px;margin-top:18px;position:relative;z-index:5}.st-act .btn{min-width:130px}.st-act .btn:not(.primary){background:rgba(255,255,255,.1);color:#FFF8EA;border-color:rgba(255,255,255,.25)}.st-act .btn.primary{background:#F6DE9E;color:#1B140A;border-color:#F6DE9E}
 .st-nav{position:absolute;top:70px;bottom:0;width:35%;z-index:2;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}.st-nav.prev{left:0}.st-nav.next{right:0;width:65%}
 .story.s8 .st-stage{z-index:3}
+.story.s9{background:linear-gradient(165deg,#24506B,#0c1c26)}
+.st-yb{display:flex;align-items:flex-end;gap:6px;height:120px;margin:8px 0 2px;width:min(100%,340px)}
+.st-yb span{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;font:700 .7rem var(--f-body);color:rgba(255,248,234,.6)}
+.st-yb i{display:block;width:100%;height:calc(var(--h)*92px + 3px);border-radius:4px 4px 2px 2px;background:rgba(255,248,234,.22);transform-origin:bottom}
+.st-yb span.top i{background:#F6DE9E;box-shadow:0 0 18px rgba(246,222,158,.45)}.st-yb span.top{color:#F6DE9E}
+.st-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px}.st-chips span{padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);font:600 .92rem var(--f-body);color:#FFF8EA}
 .st-nav:focus-visible{outline:2px solid rgba(255,248,234,.6);outline-offset:-6px}
 
 .satimg{display:none}
@@ -4553,6 +4559,14 @@ function renderNav(){
   $("#lampnote").textContent=s?`Burning for ${s} day${s===1?"":"s"}${sr.bank?` · ${sr.bank} grace`:""}`:"Light it with today's reading";$("#lampnote").setAttribute("aria-label",`${s} day streak, ${graceLine(sr).toLowerCase()}. Open your streak`);
   requestAnimationFrame(placeInd);gDots();
 }
+/* v70: the tab you tap answers with a small spring of its icon (like iOS and Instagram tab bars); waits for the new screen, motion on only */
+function tabBounce(v,soft){if(reduced())return;const t0=performance.now();
+  const go=()=>{const els=[...document.querySelectorAll(`#tabBtns [data-v="${v}"][aria-current] svg,#navBtns [data-v="${v}"][aria-current] svg`)];
+    if(!els.length){if(performance.now()-t0<900)requestAnimationFrame(go);return}
+    for(const el of els){el.getAnimations().forEach(a=>a.id==="tb"&&a.cancel());const k=soft?.5:1;
+      const bs=getComputedStyle(el).transform,B=bs&&bs!=="none"?bs+" ":"";
+      const a=el.animate([{transform:B+"translateY(0) scale(1)"},{transform:B+`translateY(${-3*k}px) scale(${1+.18*k})`,offset:.32},{transform:B+`translateY(1px) scale(${1-.05*k})`,offset:.68},{transform:B+"translateY(0) scale(1)"}],{duration:soft?380:540,easing:"cubic-bezier(.2,.9,.3,1.15)"});a.id="tb"}};
+  requestAnimationFrame(go)}
 function placeInd(){if(!placeInd._r){placeInd._r=requestAnimationFrame(()=>{placeInd._r=0;placeInd._do()})}}
 placeInd._do=function(){
   const nb=$("#navBtns [aria-current]"),ni=$("#navInd");
@@ -4766,22 +4780,23 @@ function yearCard(){const cy=new Date().getFullYear();if(!YR||YR>cy)YR=yrDefault
       ${extra?`<div class="mr-chips">${extra}</div>`:""}
       ${d.top&&d.mon>1?`<p class="mr-books">Your fullest month was ${esc(ymName(d.top.ym))}, with ${plural(d.top.days,"reading day")}.</p>`:""}
       ${nm.length?`<p class="mr-books">You read in ${plural(nm.length,"book")}: ${esc(bl)}.${nm.length>1&&topB?` Most of all ${esc(bookName(topB))}, ${plural(d.bc[topB],"chapter")}.`:""}</p>`:""}
-      <button class="btn sm" id="yrShare">${I.send}Share my year</button></div></div>`
+      <div class="yr-act">${d.ch?`<button class="btn sm primary" id="yrPlay">${I.spark}Play your year</button>`:""}<button class="btn sm" id="yrShare">${I.send}Share my year</button></div></div></div>`
       :`<p class="muted mr-empty">${y===cy?"Nothing yet this year. Today's chapter is a good start.":"Nothing read that year."}</p>`}</section>`}
 function yearText(d){return `My ${d.y} in Lamp: ${plural(d.ch,"chapter")} on ${plural(d.days,"day")}${d.books.length?` in ${plural(d.books.length,"book")} of the Bible`:""}${d.best>1?`, and a run of ${d.best} days in a row`:""}. ${LAMP_URL}`}
 function slideIn(el,dir){if(!el||reduced())return;el.animate([{opacity:0,transform:`translateX(${dir*22}px)`},{opacity:1,transform:"none"}],{duration:340,easing:"cubic-bezier(.16,1,.3,1)"})}
 function wireYear(dir){const c=$("#yrCard");if(!c)return;
   const mv=n=>{YR=+YR+n;c.outerHTML=yearCard();wireYear(n);buzz(8);const b=$(n<0?"#yrPrev":"#yrNext");(b&&!b.disabled?b:$(n<0?"#yrNext":"#yrPrev"))?.focus()};
-  $("#yrPrev").onclick=()=>mv(-1);$("#yrNext").onclick=()=>mv(1);
+  $("#yrPrev").onclick=()=>mv(-1);$("#yrNext").onclick=()=>mv(1);$("#yrPlay")?.addEventListener("click",()=>openStory(+YR));
   $("#yrShare")?.addEventListener("click",async()=>{const t=yearText(yearData(YR));if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e?.name==="AbortError")return}}window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank","noopener")});
   c.querySelectorAll("[data-mrn]").forEach(b=>countUp(b,+b.dataset.mrn));
   if(dir)slideIn($("#yrCard .mr-body")||$("#yrCard .mr-empty"),dir)}
 function yrTeaserY(){const now=new Date(),m=now.getMonth(),dt=now.getDate();return m===11?now.getFullYear():m===0&&dt<=14?now.getFullYear()-1:null}
 function yrTeaser(){if(monTeaser())return"";const y=yrTeaserY();if(!y)return"";try{if(localStorage.getItem("lamp-yr-seen-"+y))return""}catch(e){}
   const d=yearData(y);if(!d.ch&&!d.days)return"";
-  return `<section class="card mteaser yteaser" id="yTeaser"><div><div class="kicker">Year in review</div><h2>Your ${y} in Lamp</h2><p class="muted">${plural(d.ch,"chapter")} on ${plural(d.days,"day")}${d.books.length?`, in ${plural(d.books.length,"book")}`:""}. See how your year with the Bible went.</p></div><div class="mt-act"><button class="btn sm primary" id="ytGo">See your year</button><button class="btn sm ghost" id="ytX">Not now</button></div></section>`}
+  return `<section class="card mteaser yteaser" id="yTeaser"><div><div class="kicker">Year in review</div><h2>Your ${y} in Lamp</h2><p class="muted">${plural(d.ch,"chapter")} on ${plural(d.days,"day")}${d.books.length?`, in ${plural(d.books.length,"book")}`:""}. See how your year with the Bible went.</p></div><div class="mt-act">${d.ch?`<button class="btn sm primary" id="ytPlay">${I.spark}Play your year</button>`:""}<button class="btn sm${d.ch?"":" primary"}" id="ytGo">${d.ch?"See the numbers":"See your year"}</button><button class="btn sm ghost" id="ytX">Not now</button></div></section>`}
 function wireYTeaser(){const t=$("#yTeaser");if(!t)return;const y=yrTeaserY();const seen=()=>{try{localStorage.setItem("lamp-yr-seen-"+y,"1")}catch(e){}};
   $("#ytGo").onclick=()=>{seen();YR=y;setView("path");setTimeout(()=>$("#yrCard")?.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"center"}),reduced()?0:380)};
+  $("#ytPlay")?.addEventListener("click",()=>{seen();t.remove();openStory(y)});
   $("#ytX").onclick=()=>{seen();if(reduced()){t.remove();return}t.animate([{opacity:1},{opacity:0,transform:"scale(.97)"}],{duration:200,easing:"ease-in"}).onfinish=()=>t.remove()}}
 /* ================= Your Lamp story ================= */
 const ST={i:0,t:null,hold:false,list:[]};
@@ -4802,8 +4817,26 @@ function storySlides(){const d=storyData(),S=[],h=d.mins>=90?`${Math.round(d.min
   if(d.notes||d.ans||d.ex)S.push({c:"s7",k:"Your heart",n:d.notes,t:"reflections written",p:[d.ans?`${d.ans} answered prayer${d.ans>1?"s":""}`:"",d.ex?`${d.ex} evening${d.ex>1?"s":""} looked back with God`:""].filter(Boolean).join(" · ")||"Your words, kept safe on your device."});
   S.push({c:"s8",k:"Keep walking",big:I.logo,t:"Your word is a lamp to my feet and a light to my path.",p:"Psalm 119:105",end:true,d});
   return S}
-function openStory(){if($("#lstory"))return;ST.list=storySlides();ST.i=0;
-  $("#layer").insertAdjacentHTML("beforeend",`<div class="story" id="lstory" role="dialog" aria-modal="true" aria-label="Your Lamp story"><div class="st-bars">${ST.list.map(()=>`<i><b></b></i>`).join("")}</div>
+/* v70: play your year (like Spotify Wrapped's and Duolingo's year-in-review stories): the Lamp story for one calendar year */
+function yrWhen(y){const D=Object.values(state.done||{}).filter(Boolean).map(t=>new Date(t)).filter(d=>!isNaN(d)&&d.getFullYear()===+y);const n=D.length;if(n<3)return null;
+  const morn=D.filter(d=>d.getHours()<12).length,eve=D.filter(d=>d.getHours()>=17).length,aft=n-morn-eve;
+  const w=morn>=eve&&morn>=aft?["morning","before noon",morn]:eve>=aft?["evening","after 5 pm",eve]:["afternoon","in the afternoon",aft];return{w,pct:Math.round(w[2]/n*100)}}
+function yearSlides(y){const d=yearData(y),cy=new Date().getFullYear(),now=+y===cy&&new Date().getMonth()<11,S=[],m=d.ch*4,h=m>=90?`${Math.round(m/60)} hours`:`${m} minutes`;
+  S.push({c:"s1",k:`Your ${y} with Lamp`,big:I.logo,t:now?"Your year so far":"A year with the Bible",p:d.mon?`${plural(d.mon,"month")} with time in God's word${+y===cy?" so far":""}.`:"",y});
+  S.push({c:"s2",k:`Chapters read in ${y}`,n:d.ch,t:`About ${h} in God's word`,p:"Chapter by chapter, it adds up."});
+  S.push({c:"s3",k:"Days with the Bible",n:d.days,t:d.best>1?`Your longest run: ${d.best} days in a row`:"Every day you opened it counts",p:"Faithfulness is built one ordinary day at a time."});
+  if(d.top&&d.mon>1){const mx=Math.max(1,...d.ms.map(x=>x.days));
+    S.push({c:"s9",k:"Your fullest month",big:"",t:ymName(d.top.ym).replace(/ \d{4}$/,""),p:`${plural(d.top.days,"reading day")}, more than any other month.`,
+      html:`<div class="st-yb" aria-hidden="true">${d.ms.map((x,i)=>`<span class="${d.top===x?"top":""}"><i style="--h:${(x.days/mx).toFixed(3)}"></i>${YR_M[i]}</span>`).join("")}</div>`})}
+  if(d.books.length){const top=d.books.slice().sort((a,b)=>d.bc[b]-d.bc[a])[0],nm=d.books.map(bookName),bl=nm.length>6?nm.slice(0,5).join(", ")+` and ${nm.length-5} more`:nm.join(", ").replace(/, ([^,]*)$/," and $1");
+    S.push({c:"s5",k:"Books you read in",n:d.books.length,t:d.books.length>1?`Most of all ${bookName(top)}: ${plural(d.bc[top],"chapter")}`:`All in ${bookName(top)}`,p:d.books.length>1?bl+".":""})}
+  const wh=yrWhen(y);if(wh)S.push({c:"s4",k:"When you read",big:wh.w[0]==="evening"?"☾":"☀",t:`You were ${wh.w[0]==="afternoon"?"an":"a"} ${wh.w[0]} reader`,p:`${wh.pct}% of this year's chapters were read ${wh.w[1]}.`});
+  const kept=[[d.qt,"quiet time"],[d.notes,"note"," written"],[d.saved,"verse"," saved"],[d.ans,"prayer"," answered"],[d.ex,"evening Examen"]].filter(x=>x[0]);
+  if(kept.length)S.push({c:"s7",k:"What you kept",big:"♡",t:"Time with God, kept on your device",html:`<div class="st-chips">${kept.map(([n,w,t])=>`<span>${plural(n,w)}${t||""}</span>`).join("")}</div>`});
+  S.push({c:"s8",k:now?"Keep walking":`Into ${+y+1}`,big:I.logo,t:"They are new every morning; great is Your faithfulness!",p:"Lamentations 3:23",end:true,y,d});
+  return S}
+function openStory(y){if($("#lstory"))return;y=typeof y==="number"&&y>1999?y:null;ST.y=y;ST.list=y?yearSlides(y):storySlides();ST.i=0;
+  $("#layer").insertAdjacentHTML("beforeend",`<div class="story${y?" yst":""}" id="lstory" role="dialog" aria-modal="true" aria-label="${y?`Your ${y} with Lamp`:"Your Lamp story"}"><div class="st-bars">${ST.list.map(()=>`<i><b></b></i>`).join("")}</div>
     <button class="mt-btn st-x" id="stX" aria-label="Close">${I.close}</button><main class="st-stage" id="stStage" aria-live="polite"></main>
     <button class="st-nav prev" id="stP" aria-label="Previous"></button><button class="st-nav next" id="stN" aria-label="Next"></button></div>`);
   document.documentElement.classList.add("meeting");const el=$("#lstory");el.tabIndex=-1;el.focus({preventScroll:true});
@@ -4814,13 +4847,13 @@ function openStory(){if($("#lstory"))return;ST.list=storySlides();ST.i=0;
 function stRelease(){ST.hold=false;$("#lstory")?.classList.remove("held")}
 function stGo(d){const to=ST.i+d;if(to<0)return;if(to>=ST.list.length){closeStory();return}ST.i=to;stPaint(d)}
 function stPaint(dir){const S=ST.list[ST.i],st=$("#stStage");if(!st)return;clearTimeout(ST.t);
-  $("#lstory").className="story "+S.c;
-  st.innerHTML=`<div class="st-s"><div class="st-k">${S.k}</div>${S.n!=null?`<div class="st-n" data-n="${S.n}">${S.n}</div>`:`<div class="st-big" aria-hidden="true">${S.big}</div>`}<h2>${esc(S.t)}</h2>${S.p?`<p>${esc(S.p)}</p>`:""}${S.q?`<blockquote>“${esc(S.q[0])}”<cite>${esc(S.q[1])}</cite></blockquote>`:""}
+  $("#lstory").className="story "+S.c+(ST.y?" yst":"");
+  st.innerHTML=`<div class="st-s"><div class="st-k">${S.k}</div>${S.n!=null?`<div class="st-n" data-n="${S.n}">${S.n}</div>`:S.big?`<div class="st-big" aria-hidden="true">${S.big}</div>`:""}<h2>${esc(S.t)}</h2>${S.p?`<p>${esc(S.p)}</p>`:""}${S.html||""}${S.q?`<blockquote>“${esc(S.q[0])}”<cite>${esc(S.q[1])}</cite></blockquote>`:""}
     ${S.end?`<div class="st-act"><button class="btn" id="stShare">${I.send}Share</button><button class="btn primary" id="stDone">Done</button></div>`:""}</div>`;
   document.querySelectorAll(".st-bars i").forEach((b,j)=>{b.className=j<ST.i?"done":j===ST.i?"on":"";b.firstChild.getAnimations().forEach(a=>a.cancel())});
-  $("#stShare")?.addEventListener("click",e=>{e.stopPropagation();shareMilestone({n:S.d.n,unit:"chapters read",t:"My Lamp story"})});$("#stDone")?.addEventListener("click",e=>{e.stopPropagation();closeStory()});
+  $("#stShare")?.addEventListener("click",e=>{e.stopPropagation();S.y?shareMilestone({n:S.d.ch,unit:`chapters in ${S.y}`,t:`My ${S.y} in Lamp`,s:yearText(S.d)}):shareMilestone({n:S.d.n,unit:"chapters read",t:"My Lamp story"})});$("#stDone")?.addEventListener("click",e=>{e.stopPropagation();closeStory()});
   const N=st.querySelector(".st-n");
-  if(reduced())return;
+  if(reduced())return;st.querySelectorAll(".st-yb i").forEach((b,k)=>b.animate([{transform:"scaleY(0)"},{transform:"none"}],{duration:620,delay:200+k*45,easing:"cubic-bezier(.16,1,.3,1)",fill:"backwards"}));
   st.firstElementChild.animate([{opacity:0,transform:`translateX(${(dir||0)*30}px) scale(.98)`},{opacity:1,transform:"none"}],{duration:520,easing:"cubic-bezier(.16,1,.3,1)"});
   if(N){const to=+N.dataset.n,t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1000);N.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1&&N.isConnected)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
   if(S.end)return;const bar=document.querySelector(".st-bars i.on b");const a=bar.animate([{transform:"scaleX(0)"},{transform:"scaleX(1)"}],{duration:6000,easing:"linear",fill:"forwards"});
@@ -4864,7 +4897,7 @@ async function shareMilestone(m){const c=document.createElement("canvas");c.widt
   x.fillStyle="#F7F0E2";x.font=`500 64px ${disp}`;x.fillText(m.t,540,860);
   x.fillStyle="rgba(247,240,226,.7)";x.font=`italic 400 42px ${disp}`;x.fillText("“Your word is a lamp to my feet",540,1000);x.fillText("and a light to my path.”",540,1060);x.font=`500 34px ${ui}`;x.fillText(MS_VERSE[1]+"  ·  Lamp",540,1230);
   const blob=canvasBlob(c,"image/png");const file=new File([blob],"lamp-milestone.png",{type:"image/png"});
-  try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],text:`${m.t} on Lamp`});return}}catch(e){if(e?.name==="AbortError")return}
+  try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],text:m.s||`${m.t} on Lamp`});return}}catch(e){if(e?.name==="AbortError")return}
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="lamp-milestone.png";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("Picture saved")}
 
 /* ================= My prayers: a private list and the answers ================= */
@@ -8282,8 +8315,8 @@ document.addEventListener("click",e=>{
   if(e.target.closest("#hsX")){setSetting("hsTip",1);const t=$("#hsTip");if(t){t.animate([{opacity:1},{opacity:0,transform:"scale(.97)"}],{duration:200}).finished.then(()=>t.remove())}toast("You can find this in Settings any time");return}
   if(e.target.closest("[data-gotest]")){G.sub="test";G.test=null;G.game=null;setView("group");return}
   const nb=e.target.closest("[data-v]");if(nb){const tab=nb.closest("#navBtns,#tabBtns");
-    if(tab&&nb.dataset.v===view){if(window.scrollY>0)window.scrollTo({top:0,behavior:reduced()?"instant":"smooth"});return}
-    if(tab){scrKeep();setView(nb.dataset.v,true);return}
+    if(tab&&nb.dataset.v===view){if(window.scrollY>0)window.scrollTo({top:0,behavior:reduced()?"instant":"smooth"});tabBounce(view,true);return}
+    if(tab){scrKeep();setView(nb.dataset.v,true);tabBounce(nb.dataset.v);return}
     setView(nb.dataset.v);return}
   const lj=e.target.closest("[data-learn]");if(lj){learnJump=lj.dataset.learn;setView("learn");return}
   if(e.target.closest("[data-streak]")){openStreak();return}
