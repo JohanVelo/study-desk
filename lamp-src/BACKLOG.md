@@ -18,6 +18,7 @@ Ideas for the nightly improvement rounds (JJ, 28 Oct 2026: keep building and imp
 - Afrikaans screens (UI text only: Bible text in Afrikaans is BSSA copyright).
 - Audio: gentle background music for quiet time (public-domain recordings only).
 - Year in review next: (Play your year done v70) a 'top verse of the year' slide once saved verses carry dates; a group 'our year together' story for the leader.
+- FIRST next night: iPhone test stalls after 02-today on v70 (3 runs, 6074a84). The simulator's Safari 26.2 shows its own "View Bookmarks, Share Menu and Open Tabs" tip bubble and the driver hangs behind it. Dismiss or pre-silence Safari tips in run.py (or tap the bubble's close), re-dispatch, confirm ALL PASS.
 - Advent next: Lent readings in spring using the same pattern (group card done v62).
 - Parallels next: (OT parallels v68, side by side v69) Acts/letters parallels (Paul's conversion told three times: Acts 9, 22, 26); tap a shared word in Side by side to light it in every column.
 - Words of Jesus in red (researched 15 Nov): WEB (eng-web.usfx.xml `<wj>`, 2,263 spans) and KJV (eng-kjv.osis.xml `who="Jesus"`) in github.com/seven1m/open-bibles (raw.githubusercontent works; ebible.org is blocked here). The BSB file has no markup, and Lamp's WEB covers only path chapters (Matthew falls back to BSB), so red letters would show in some chapters and not others. Needs a plan before building.
