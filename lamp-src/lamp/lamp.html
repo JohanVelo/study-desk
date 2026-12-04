@@ -2603,6 +2603,9 @@ html:not(.plainbg) .view>div>.kicker:first-child{background:color-mix(in srgb,va
 /* v53 cheers */
 .rg-list.cz{gap:0}.rg-list.cz li{min-height:44px}.cz-sp{margin-left:auto;flex:none;width:44px}
 .cz-b{margin-left:auto;flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer;transition:color .2s,background .2s}
+.ty-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}.btn.ty-b{min-height:44px;gap:6px}.ty-b svg{width:18px;height:18px;flex:none}
+.ty-b.on{color:var(--ok,#2E7D57);border-color:color-mix(in srgb,var(--ok,#2E7D57) 45%,transparent);background:color-mix(in srgb,var(--ok,#2E7D57) 8%,transparent)}
+@media (prefers-reduced-motion:no-preference){.ty-b.cz-pop{animation:gpop .45s var(--spring)}}
 .cz-b.on{color:#B03A55;background:color-mix(in srgb,#B03A55 10%,transparent)}
 .cz-b.on svg path:first-child{fill:currentColor}
 :root[data-theme="dark"] .cz-b.on{color:#F28BA3}
@@ -3978,11 +3981,26 @@ const I_CZ=`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="
 const czFirst=id=>(pname(id)||"Someone").split(" ")[0];
 function czSentToday(id){const c=mine().cz?.[id];return !!(c&&c.at&&hereDay(new Date(c.at))===hereDay())}
 function czXs(){try{return JSON.parse(localStorage.getItem(CZ_X)||"{}")||{}}catch(e){return{}}}
-function czIn(){if(!G.on)return[];const me=myKey(),x=czXs();return members().filter(id=>id!==me).map(id=>[id,G.people[id]?.cz?.[me]]).filter(([id,c])=>c&&CZ[c.k]&&c.at&&Date.now()-Date.parse(c.at)<CZ_DAYS*864e5&&Date.parse(c.at)<=Date.now()+6e4&&x[id]!==c.at).sort((a,b)=>Date.parse(b[1].at)-Date.parse(a[1].at))}
-function czToday(){const L=czIn();if(!L.length)return `<div id="czSlot"></div>`;const n=L.length;
-  return `<div id="czSlot"><section class="card czcard" id="czCard" aria-labelledby="czH"><div class="otd-h"><div><div class="kicker">From your group</div><h2 id="czH">${n===1?`${esc(czFirst(L[0][0]))} cheered you on`:`${n} people cheered you on`}</h2></div><button class="icon-btn otd-x" id="czX" aria-label="Hide ${n===1?"this cheer":"these cheers"}">${I.close}</button></div>
-    <ul class="cz-l">${L.slice(0,3).map(([id,c])=>`<li>${face(id,"sm")}<div class="cz-t"><b>${esc(CZ[c.k][0])}</b><q>${esc(CZ[c.k][1])}</q><small>${esc(CZ[c.k][2])} · from ${esc(pname(id))}</small></div>${G.ro?"":`<button class="btn cz-back" data-czto="${esc(id)}">${czSentToday(id)?"Cheered":"Cheer back"}</button>`}</li>`).join("")}</ul>${n>3?`<p class="muted plt-more">And ${plural(n-3,"more")}.</p>`:""}</section></div>`}
-function wireCz(){const c=$("#czCard");if(!c)return;$("#czX").onclick=()=>{const x=czXs();czIn().forEach(([id,z])=>x[id]=z.at);try{localStorage.setItem(CZ_X,JSON.stringify(x))}catch(e){}
+function czIn(){if(!G.on)return[];const me=myKey(),x=czXs(),fresh=t=>t&&Date.now()-Date.parse(t)<CZ_DAYS*864e5&&Date.parse(t)<=Date.now()+6e4;
+  const ch=members().filter(id=>id!==me).map(id=>[id,G.people[id]?.cz?.[me]]).filter(([id,c])=>c&&CZ[c.k]&&c.at&&fresh(c.at)&&x[id]!==c.at);
+  /* v71: a thank-you for praying (gm/<them>.ty[me] = when) arrives the same way, as an item with ty:true */
+  const ty=members().filter(id=>id!==me).map(id=>[id,{ty:true,at:G.people[id]?.ty?.[me]}]).filter(([id,c])=>typeof c.at==="string"&&fresh(c.at)&&x["ty:"+id]!==c.at);
+  return [...ch,...ty].sort((a,b)=>Date.parse(b[1].at)-Date.parse(a[1].at))}
+/* ===== v71: say thank you to the people praying for you (like giving kudos back on Strava): from the 'praying for you' card on Today.
+   Saved as my gm doc ty[them] = ISO time; they see it on Today for 3 days with Philippians 1:3–4 ===== */
+const TY=["Thank you for praying for me","I thank my God every time I remember you. In every prayer for all of you, I always pray with joy…","Philippians 1:3–4"];
+function tySentToday(id){const t=mine().ty?.[id];return typeof t==="string"&&hereDay(new Date(t))===hereDay()}
+function tyBtn(id){const on=tySentToday(id),f=pfirst(id);return `<button class="btn sm ty-b${on?" on":""}" data-tyto="${esc(id)}">${on?I.check:I_CZ}<span>${on?"Thanked":"Thank"} ${esc(f)}</span></button>`}
+function sendTy(id,b){if(!G.on||G.ro||!G.people[id]||id===myKey())return;const f=pfirst(id);
+  if(tySentToday(id)){toast(`You thanked ${f} today. They'll see it on Today.`);return}
+  gWrite({ty:{[id]:new Date().toISOString()}},true);buzz([12,40,12]);chime?.();
+  if(b){b.outerHTML=tyBtn(id);const nb=document.querySelector(`[data-tyto="${CSS.escape(id)}"]`);if(nb){nb.focus({preventScroll:true});if(!reduced()){burst(nb,12);nb.classList.add("cz-pop")}}}
+  toast(`Sent. ${f} will see your thank-you on Today.`)}
+document.addEventListener("click",e=>{const b=e.target.closest?.("[data-tyto]");if(!b)return;sendTy(b.dataset.tyto,b)});
+function czToday(){const L=czIn();if(!L.length)return `<div id="czSlot"></div>`;const n=new Set(L.map(x=>x[0])).size,allTy=L.every(x=>x[1].ty);
+  return `<div id="czSlot"><section class="card czcard" id="czCard" aria-labelledby="czH"><div class="otd-h"><div><div class="kicker">From your group</div><h2 id="czH">${allTy?(n===1?`${esc(czFirst(L[0][0]))} thanked you for praying`:`${n} people thanked you for praying`):n===1?`${esc(czFirst(L[0][0]))} cheered you on`:`${n} people cheered you on`}</h2></div><button class="icon-btn otd-x" id="czX" aria-label="Hide ${L.length===1?(allTy?"this thank-you":"this cheer"):(allTy?"these thank-yous":"these cheers")}">${I.close}</button></div>
+    <ul class="cz-l">${L.slice(0,3).map(([id,c])=>{const w=c.ty?TY:CZ[c.k];return `<li${c.ty?' class="cz-ty"':""}>${face(id,"sm")}<div class="cz-t"><b>${esc(w[0])}</b><q>${esc(w[1])}</q><small>${esc(w[2])} · from ${esc(pname(id))}</small></div>${G.ro?"":`<button class="btn cz-back" data-czto="${esc(id)}">${czSentToday(id)?"Cheered":"Cheer back"}</button>`}</li>`}).join("")}</ul>${L.length>3?`<p class="muted plt-more">And ${plural(L.length-3,"more")}.</p>`:""}</section></div>`}
+function wireCz(){const c=$("#czCard");if(!c)return;$("#czX").onclick=()=>{const x=czXs();czIn().forEach(([id,z])=>x[(z.ty?"ty:":"")+id]=z.at);try{localStorage.setItem(CZ_X,JSON.stringify(x))}catch(e){}
   toast("Hidden. New cheers will still show here.");if(reduced())return c.remove();c.classList.add("otd-out");setTimeout(()=>c.remove(),320)}}
 /* ===== v67: "praying for you" on Today (like Echo Prayer's and PrayerMate's 'someone prayed for you'): who tapped I'll pray on my open requests, and my prayer partner once they've prayed this week.
    Shows only when something is new since it was last hidden (localStorage lamp-pf-x = seen tokens) ===== */
@@ -3999,12 +4017,13 @@ function pfToday(){const d=pfData(),x=new Set(pfXs());if(!d||!d.toks.some(t=>!x.
   const short=t=>t.length>110?t.slice(0,107).replace(/\s+\S*$/,"")+"…":t;
   return `<div id="pfSlot"><section class="card pfcard" id="pfCard" aria-labelledby="pfH"><div class="otd-h"><div><div class="kicker">From your group</div><h2 id="pfH">${n===1?`${esc(pfirst(ppl[0]))} is praying for you`:`${n} people are praying for you`}</h2></div><button class="icon-btn otd-x" id="pfX" aria-label="Hide until someone new prays">${I.close}</button></div>
     <ul class="pf-l">${d.pp?`<li><span class="pf-faces">${face(d.pp,"sm")}</span><div class="pf-t"><b>${esc(pfirst(d.pp))}, your prayer partner, prayed for you this week</b></div></li>`:""}${d.reqs.slice(0,3).map(r=>`<li><span class="pf-faces">${r.who.slice(0,3).map(id=>face(id,"sm")).join("")}</span><div class="pf-t"><b>${esc(pfNames(r.who))} ${r.who.length===1?"is":"are"} praying for</b><q>${esc(short(r.t))}</q></div></li>`).join("")}</ul>
-    ${d.reqs.length>3?`<p class="muted plt-more">And ${plural(d.reqs.length-3,"more request")}.</p>`:""}<div class="sn-cbtns"><button class="btn sm ghost" id="pfGo">${I.hand}<span>See the prayer wall</span></button></div></section></div>`}
+    ${d.reqs.length>3?`<p class="muted plt-more">And ${plural(d.reqs.length-3,"more request")}.</p>`:""}${G.ro?"":`<div class="ty-row" role="group" aria-label="Say thank you">${ppl.slice(0,4).map(tyBtn).join("")}</div>`}<div class="sn-cbtns"><button class="btn sm ghost" id="pfGo">${I.hand}<span>See the prayer wall</span></button></div></section></div>`}
 function wirePf(){const c=$("#pfCard");if(!c)return;
   $("#pfX").onclick=()=>{const d=pfData();const a=[...new Set([...pfXs(),...(d?d.toks:[])])].slice(-300);try{localStorage.setItem(PF_X,JSON.stringify(a))}catch(e){}
     toast("Hidden. It comes back when someone new prays for you.");if(reduced())return c.remove();c.classList.add("otd-out");setTimeout(()=>c.remove(),320)};
   $("#pfGo").onclick=()=>{buzz(8);G.sub="prayer";setView("group")}}
-function paintPf(){const s=$("#pfSlot");if(!s)return;const was=!!$("#pfCard");s.outerHTML=pfToday();wirePf();const c=$("#pfCard");if(c&&!was&&!reduced())c.classList.add("cz-in")}
+function paintPf(){const s=$("#pfSlot");if(!s)return;const was=!!$("#pfCard"),fo=document.activeElement?.closest?.("#pfCard [data-tyto]")?.dataset.tyto;s.outerHTML=pfToday();wirePf();
+  if(fo)document.querySelector(`#pfCard [data-tyto="${CSS.escape(fo)}"]`)?.focus({preventScroll:true});const c=$("#pfCard");if(c&&!was&&!reduced())c.classList.add("cz-in")}
 function paintCz(){const s=$("#czSlot");if(!s)return;const was=!!$("#czCard");s.outerHTML=czToday();wireCz();const c=$("#czCard");if(c&&!was&&!reduced())c.classList.add("cz-in")}
 function openCheer(id){if(!G.on||G.ro||!G.people[id]||id===myKey())return;const nm=pname(id),f=czFirst(id),cur=mine().cz?.[id];
   openSheet(`<div class="cz" id="cz"><div class="kicker">Cheer on</div><h2 class="cz-h">${face(id)}<span>${esc(nm)}</span></h2><p class="muted cz-p0">Pick one. ${esc(f)} will see it on their Today page for three days.${czSentToday(id)?` You cheered ${esc(f)} today: this one will replace it.`:""}</p>
@@ -4509,7 +4528,10 @@ function md(t){
   if(inList) out+="</ul>";
   return out;
 }
-function toast(m,hold){const t=$("#toast");if(!hold&&Date.now()<(t._lock||0))return;t._lock=hold?Date.now()+hold:0;toastPlace(t);t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),hold||toastMs(m))}
+function toast(m,hold){const t=$("#toast");if(!hold&&Date.now()<(t._lock||0))return;t._lock=hold?Date.now()+hold:0;toastPlace(t);
+  /* v71 feel: a new message over one still showing gives a small bump (like iOS banners), so you notice the words changed */
+  const swap=t.classList.contains("show")&&t.textContent!==m;t.textContent=m;t.classList.add("show");
+  if(swap&&!reduced()){t.getAnimations().forEach(a=>a.id==="tbump"&&a.cancel());const a=t.animate([{scale:1},{scale:1.06,offset:.35},{scale:1}],{duration:340,easing:"cubic-bezier(.34,1.56,.64,1)"});a.id="tbump"}clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),hold||toastMs(m))}
 /* v58: with a sheet open, the toast sits just above the sheet (or at the top of the screen when the sheet is tall), so it never covers the sheet's buttons */
 function toastPlace(t){const sh=document.querySelector(".scrim:not(.out)>.sheet");t.classList.toggle("ontop",!!sh);t.style.top="";if(!sh)return;const r=sh.getBoundingClientRect();if(r.top>=72)t.style.top=Math.round(r.top-56)+"px"}
 function toastMs(m){return Math.min(7000,Math.max(2600,1200+String(m||"").split(/\s+/).length*300))}

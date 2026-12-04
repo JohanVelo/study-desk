@@ -5,10 +5,10 @@ Ideas for the nightly improvement rounds (JJ, 28 Oct 2026: keep building and imp
 ## Ideas
 - Research notes (3 Nov): habit apps lean on streak freezes, friend streaks and home-screen widgets; Lamp has grace days and buddies. Next: a weekly email-free summary card for buddies.
 - Catch-up queue: skipped on purpose. Lamp's path is self-paced ("No catching up needed"), so a queue of missed days would contradict it. Ask JJ before building one.
-- Accuracy: check BOOKINFO summaries (labels v37, cited verses and NT dates v38, OT dates v40, minor prophets v42). History books 1 Chronicles to Esther v43. Gospels v55, Acts and Paul v56, Hebrews to Revelation v57, Law and Poetry v58, History v59, prophets v60, prophets' summaries v61, Gospels' labels v62, 38 Gospel parallels v63, Ezekiel, Daniel and Jeremiah dates v64, Psalms and Lamentations labels v65, minor prophets' summaries and Who said it 1–40 v66, Who said it 41–80 v67, 81–120 v69 (all 120 done). Who am I John to Paul v53, Abraham to Gideon v70. Next: Who am I Deborah to Nebuchadnezzar (15–34), then 50–79.
+- Accuracy: check BOOKINFO summaries (labels v37, cited verses and NT dates v38, OT dates v40, minor prophets v42). History books 1 Chronicles to Esther v43. Gospels v55, Acts and Paul v56, Hebrews to Revelation v57, Law and Poetry v58, History v59, prophets v60, prophets' summaries v61, Gospels' labels v62, 38 Gospel parallels v63, Ezekiel, Daniel and Jeremiah dates v64, Psalms and Lamentations labels v65, minor prophets' summaries and Who said it 1–40 v66, Who said it 41–80 v67, 81–120 v69 (all 120 done). Who am I John to Paul v53, Abraham to Gideon v70, Deborah to Nebuchadnezzar v71 (all correct). Next: Who am I 50–79.
 - (Journal → Memorise already has its own 4-step practice and FSRS reviews, so 'Say it by heart for saved verses' is done.)
 - Sermon notes next: reactions on shared sermon notes; in the installed app (no Ask), offer 'Search the Bible' for a question instead.
-- Prayer next: (reminder time done v56, praying-for-you v67) share a group's list with a prayer partner; a 'thank you' cheer back to someone who prayed.
+- Prayer next: (reminder time done v56, praying-for-you v67, thank you for praying v71) share a group's list with a prayer partner; 'answered' news to everyone who prayed for that request.
 - Second chance for the chapter quiz too (group quick quiz done v44).
 - More bank questions for the books still without a book quiz (Chronicles, Song of Songs, most minor prophets, John's short letters).
 - Verse match next: a hard board with 8 pairs; a Verse match round in the group quick quiz.
@@ -26,6 +26,7 @@ Ideas for the nightly improvement rounds (JJ, 28 Oct 2026: keep building and imp
 - Learn the books next: a 'Books of the Bible' round in the group quick quiz; sync the learnt rounds.
 
 ## Shipped
+- v71 (4 Dec): say thank you to the people praying for you (shows on their Today with Philippians 1:3–4), a new toast message bumps, Who am I Deborah to Nebuchadnezzar checked (all correct), iPhone test watchdog.
 - v70 (3 Dec): Play your year (a story of your year: chapters, days, fullest month, books, when you read, what you kept), the tapped tab's icon springs, Who am I Abraham to Gideon checked (3 clues reworded).
 - v69 (2 Dec): Side by side view for parallel accounts (shared words marked), page titles' small line readable over the painted sky, Who said it 81–120 checked.
 - v68 (1 Dec): Old Testament parallels at the end of Samuel, Kings, Chronicles, Isaiah, Jeremiah and Psalms chapters (37 events checked), Back in the reader returns to where you were.
