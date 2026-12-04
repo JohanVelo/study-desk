@@ -11,7 +11,8 @@ permissions:
   contents: write
 jobs:
   iphone:
-    runs-on: macos-15
+    # Intel Mac: the arm64 macos-15 runner froze whole in every v70-v71 run (no step limit fired)
+    runs-on: macos-15-intel
     timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
@@ -34,6 +35,15 @@ jobs:
         run: |
           pip3 install --break-system-packages selenium==4.27.1 >/dev/null
           sudo safaridriver --enable
+          # live log: every minute the log so far goes to the iphone-live branch, so a run that
+          # freezes still shows how far it got (read live-log.txt on that branch)
+          mkdir -p out /tmp/live && cd /tmp/live && git init -q -b iphone-live && cd - >/dev/null
+          ( while sleep 60; do
+              [ -f out/log.txt ] || continue
+              { echo "${GITHUB_SHA::7} at $(date -u +%H:%M:%S)"; cat out/log.txt; } > /tmp/live/live-log.txt
+              ( cd /tmp/live && git add -A && git -c user.name="Lamp iPhone test" -c user.email="actions@users.noreply.github.com" commit -q --amend --allow-empty -m live 2>/dev/null || git -c user.name="Lamp iPhone test" -c user.email="actions@users.noreply.github.com" commit -q -m live
+                git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" iphone-live ) >/dev/null 2>&1
+            done ) &
           # a hard 25-minute alarm too: twice the step limit alone did not stop a hung safaridriver
           perl -e 'alarm 1500; exec @ARGV' python3 .github/lamp-ios/run.py
       - name: Summary
