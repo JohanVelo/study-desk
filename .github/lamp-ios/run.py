@@ -11,7 +11,7 @@ LIVE = "https://johanvelo.github.io/study-desk/lamp/"
 log = []; fails = 0; T0 = time.time()
 # watchdog: if no check passes or fails for WATCH seconds, stop with the line it was stuck on
 # (a hung safaridriver or simctl call otherwise sits there until the job is cancelled, with no clue where)
-WATCH = 150
+WATCH = 300  # the Intel iPhone simulator is slow: single steps took up to 2 minutes there
 class Stuck(BaseException): pass  # not Exception, so wait()'s retry loop can't swallow it
 def _stuck(*_): raise Stuck(f"no progress for {WATCH}s")
 signal.signal(signal.SIGALRM, _stuck)
