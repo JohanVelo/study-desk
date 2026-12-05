@@ -13,7 +13,7 @@ jobs:
   iphone:
     # Intel Mac: the arm64 macos-15 runner froze whole in every v70-v71 run (no step limit fired)
     runs-on: macos-15-intel
-    timeout-minutes: 50
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - name: Pick and boot an iPhone
@@ -35,7 +35,7 @@ jobs:
           for i in 1 2 3 4 5 6 7 8 9 10; do curl -sI -m 10 http://localhost:8000/ | head -1 && break; sleep 3; done
       - name: Drive Mobile Safari
         # a step limit (not only the job limit) so a stuck simulator still leaves the log and screenshots
-        timeout-minutes: 30
+        timeout-minutes: 45
         run: |
           pip3 install --break-system-packages selenium==4.27.1 >/dev/null
           sudo safaridriver --enable
@@ -48,8 +48,8 @@ jobs:
               ( cd /tmp/live && git add -A && git -c user.name="Lamp iPhone test" -c user.email="actions@users.noreply.github.com" commit -q --amend --allow-empty -m live 2>/dev/null || git -c user.name="Lamp iPhone test" -c user.email="actions@users.noreply.github.com" commit -q -m live
                 git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" iphone-live ) >/dev/null 2>&1
             done ) &
-          # a hard 25-minute alarm too: twice the step limit alone did not stop a hung safaridriver
-          perl -e 'alarm 1500; exec @ARGV' python3 .github/lamp-ios/run.py
+          # a hard 42-minute alarm too (the Intel simulator is slow: all checks need about 35 min): twice the step limit alone did not stop a hung safaridriver
+          perl -e 'alarm 2500; exec @ARGV' python3 .github/lamp-ios/run.py
       - name: Summary
         if: always()
         run: cat out/log.txt >> $GITHUB_STEP_SUMMARY || true
