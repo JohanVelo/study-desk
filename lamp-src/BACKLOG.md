@@ -5,10 +5,10 @@ Ideas for the nightly improvement rounds (JJ, 28 Oct 2026: keep building and imp
 ## Ideas
 - Research notes (3 Nov): habit apps lean on streak freezes, friend streaks and home-screen widgets; Lamp has grace days and buddies. Next: a weekly email-free summary card for buddies.
 - Catch-up queue: skipped on purpose. Lamp's path is self-paced ("No catching up needed"), so a queue of missed days would contradict it. Ask JJ before building one.
-- Accuracy: check BOOKINFO summaries (labels v37, cited verses and NT dates v38, OT dates v40, minor prophets v42). History books 1 Chronicles to Esther v43. Gospels v55, Acts and Paul v56, Hebrews to Revelation v57, Law and Poetry v58, History v59, prophets v60, prophets' summaries v61, Gospels' labels v62, 38 Gospel parallels v63, Ezekiel, Daniel and Jeremiah dates v64, Psalms and Lamentations labels v65, minor prophets' summaries and Who said it 1–40 v66, Who said it 41–80 v67, 81–120 v69 (all 120 done). Who am I John to Paul v53, Abraham to Gideon v70, Deborah to Nebuchadnezzar v71 (all correct). Next: Who am I 50–79.
+- Accuracy: check BOOKINFO summaries (labels v37, cited verses and NT dates v38, OT dates v40, minor prophets v42). History books 1 Chronicles to Esther v43. Gospels v55, Acts and Paul v56, Hebrews to Revelation v57, Law and Poetry v58, History v59, prophets v60, prophets' summaries v61, Gospels' labels v62, 38 Gospel parallels v63, Ezekiel, Daniel and Jeremiah dates v64, Psalms and Lamentations labels v65, minor prophets' summaries and Who said it 1–40 v66, Who said it 41–80 v67, 81–120 v69 (all 120 done). Who am I John to Paul v53, Abraham to Gideon v70, Deborah to Nebuchadnezzar v71, Mary–Peter and Barnabas to Hezekiah v72 (all correct). Next: Who am I 65–79.
 - (Journal → Memorise already has its own 4-step practice and FSRS reviews, so 'Say it by heart for saved verses' is done.)
 - Sermon notes next: reactions on shared sermon notes; in the installed app (no Ask), offer 'Search the Bible' for a question instead.
-- Prayer next: (reminder time done v56, praying-for-you v67, thank you for praying v71) share a group's list with a prayer partner; 'answered' news to everyone who prayed for that request.
+- Prayer next: (reminder time done v56, praying-for-you v67, thank you for praying v71, answered news v72) share a group's list with a prayer partner; a 'Praise God' reply on an answered prayer.
 - Second chance for the chapter quiz too (group quick quiz done v44).
 - More bank questions for the books still without a book quiz (Chronicles, Song of Songs, most minor prophets, John's short letters).
 - Verse match next: a hard board with 8 pairs; a Verse match round in the group quick quiz.
@@ -23,9 +23,11 @@ Ideas for the nightly improvement rounds (JJ, 28 Oct 2026: keep building and imp
 - Parallels next: (OT parallels v68, side by side v69) Acts/letters parallels (Paul's conversion told three times: Acts 9, 22, 26); tap a shared word in Side by side to light it in every column.
 - Words of Jesus in red (researched 15 Nov): WEB (eng-web.usfx.xml `<wj>`, 2,263 spans) and KJV (eng-kjv.osis.xml `who="Jesus"`) in github.com/seven1m/open-bibles (raw.githubusercontent works; ebible.org is blocked here). The BSB file has no markup, and Lamp's WEB covers only path chapters (Matthew falls back to BSB), so red letters would show in some chapters and not others. Needs a plan before building.
 - Cheers next: a cheer for the group's prayer partners; a weekly 'who cheered you' line in Month in review.
+- In order next: a second daily set with harder (cross-book) timelines.
 - Learn the books next: a 'Books of the Bible' round in the group quick quiz; sync the learnt rounds.
 
 ## Shipped
+- v72 (5 Dec): answered prayer news (mark answered with how God answered; everyone who prayed sees it on Today with Psalm 66:20), In order picks fly into place, Who am I Mary to Hezekiah checked (all correct).
 - v71 (4 Dec): say thank you to the people praying for you (shows on their Today with Philippians 1:3–4), a new toast message bumps, Who am I Deborah to Nebuchadnezzar checked (all correct), iPhone test watchdog.
 - v70 (3 Dec): Play your year (a story of your year: chapters, days, fullest month, books, when you read, what you kept), the tapped tab's icon springs, Who am I Abraham to Gideon checked (3 clues reworded).
 - v69 (2 Dec): Side by side view for parallel accounts (shared words marked), page titles' small line readable over the painted sky, Who said it 81–120 checked.

@@ -2502,7 +2502,7 @@ button.chip{border:0;cursor:pointer;min-height:36px}button.wks-fl{border:0;curso
 .cn-t{min-height:62px;border-radius:12px;border:0;background:var(--sunk);font:700 min(.8rem,3.1vw)/1.15 var(--f-body);padding:6px 3px;text-transform:uppercase;letter-spacing:.01em;hyphens:auto;transition:transform .15s,background .15s}
 .cn-t.on{background:var(--ink);color:var(--bg);transform:scale(.97)}
 .cn-acts{justify-content:center}
-.ord-done{margin:0;padding-left:26px;display:flex;flex-direction:column;gap:6px}.ord-done li{font-family:var(--f-text);animation:fadeUp .3s var(--expo) both}
+.ord-done{margin:0;padding-left:26px;display:flex;flex-direction:column;gap:6px}.ord-done li{font-family:var(--f-text);animation:fadeUp .3s var(--expo) both}.ord-done li.ord-st{animation:none}
 .ecats{display:flex;flex-wrap:wrap;gap:8px}
 .ecats button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:10px 16px;min-height:44px;font-weight:600}
 .e-acts{justify-content:flex-end}
@@ -2624,6 +2624,22 @@ html:not(.plainbg) .view>div>.kicker:first-child{background:color-mix(in srgb,va
 .pfcard .sn-cbtns .btn{min-height:44px}
 @keyframes prBump{35%{scale:1.1}70%{scale:.97}}
 .praybtn.pr-bump{animation:prBump .38s cubic-bezier(.2,.8,.2,1)}
+.ancard{background:linear-gradient(160deg,color-mix(in srgb,var(--ok,#2E8B57) 11%,var(--surface)),var(--surface) 75%);transition:opacity .3s,scale .3s}
+@media (prefers-reduced-motion:no-preference){.ancard.cz-in{animation:czIn .5s var(--spring) both}}
+.an-l .face{margin-top:2px;flex:none}
+.an-when{white-space:nowrap;font-weight:500;color:var(--muted)}
+.an-how,.pr-an{margin:6px 0 0;padding:8px 12px;border-left:3px solid var(--ok,#2E8B57);background:color-mix(in srgb,var(--ok,#2E8B57) 7%,transparent);border-radius:0 10px 10px 0;line-height:1.45;overflow-wrap:anywhere}
+.an-how span,.pr-an span{display:block;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.an-v{margin:14px 0 4px;display:flex;flex-direction:column;gap:2px}
+.an-v q{font-family:var(--f-display);font-style:italic;line-height:1.4;quotes:"\201C" "\201D"}
+.an-v small{color:var(--muted)}
+.ancard .sn-cbtns .btn{min-height:44px}
+.pr-af{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.pr-af input{flex:1 1 220px;min-height:44px}
+.pr-afb{display:flex;gap:8px}
+.pr-afb .btn{min-height:44px}
+@keyframes prLand{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--gold,#C9962B) 55%,transparent)}40%{box-shadow:0 0 0 6px color-mix(in srgb,var(--gold,#C9962B) 30%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+.prcard.pr-land{animation:prLand 2.4s ease-out}
 .czcard{background:linear-gradient(160deg,color-mix(in srgb,#B03A55 9%,var(--surface)),var(--surface) 75%);transition:opacity .3s,scale .3s}
 @media (prefers-reduced-motion:no-preference){.czcard.cz-in{animation:czIn .5s var(--spring) both}}
 @keyframes czIn{from{opacity:0;transform:translateY(10px) scale(.98)}}
@@ -3598,9 +3614,18 @@ async function fWho(){const F=await loadFun();const box=$("#fun");if(!box)return
 /* In order: tap the events from first to last */
 async function fOrder(){const F=await loadFun();const box=$("#fun");if(!box)return;if(!F){box.innerHTML=funOff();return}
   const r=rngFor("order-"+funDay());const x=dayPick(F.order,"order",r);const ev=shufR(x.e.map((t,k)=>({t,k})),r);let st=dGet("order")||{pick:[],miss:0,done:false};
-  const draw=()=>{box.innerHTML=funHead("In order",st.done?x.t:`${x.t} · tap them from first to last`)+
-    `<ol class="ord-done">${st.pick.map(k=>`<li>${esc(x.e[k])}</li>`).join("")}</ol>`+(st.done?"":`<div class="ord-left">${ev.filter(o=>!st.pick.includes(o.k)).map(o=>`<button class="fo" data-ok="${o.k}">${esc(o.t)}</button>`).join("")}</div>`);
-    box.querySelectorAll("[data-ok]").forEach(b=>b.onclick=()=>{const k=+b.dataset.ok;if(k===st.pick.length){st.pick.push(k);buzz(8);if(st.pick.length===x.e.length)st.done=true}else{st.miss++;b.classList.add("wrong");buzz([30,40,30]);setTimeout(()=>b.classList.remove("wrong"),500);toast("Something else happened before that")}dSet("order",st);if(k===st.pick.length-1||st.done)draw()});
+  /* v72 feel: a right tap no longer redraws everything with a fade; the event flies into its place in the list and the rest glide up (FLIP), focus stays in the list */
+  const draw=fly=>{box.innerHTML=funHead("In order",st.done?x.t:`${x.t} · tap them from first to last`)+
+    `<ol class="ord-done">${st.pick.map((k,i)=>`<li${fly&&(i<st.pick.length-1||!reduced())?' class="ord-st"':""}>${esc(x.e[k])}</li>`).join("")}</ol>`+(st.done?"":`<div class="ord-left">${ev.filter(o=>!st.pick.includes(o.k)).map(o=>`<button class="fo" data-ok="${o.k}">${esc(o.t)}</button>`).join("")}</div>`);
+    box.querySelectorAll("[data-ok]").forEach(b=>b.onclick=()=>{const k=+b.dataset.ok;
+      if(k!==st.pick.length){st.miss++;b.classList.add("wrong");buzz([30,40,30]);setTimeout(()=>b.classList.remove("wrong"),500);toast("Something else happened before that");dSet("order",st);return}
+      const had=document.activeElement===b,from=b.getBoundingClientRect(),olds=new Map([...box.querySelectorAll("[data-ok]")].map(e=>[e.dataset.ok,e.getBoundingClientRect()]));
+      st.pick.push(k);buzz(8);if(st.pick.length===x.e.length)st.done=true;dSet("order",st);draw(true);
+      if(had)(box.querySelector("[data-ok]")||box.querySelector(".fun-end button,.fun-end a"))?.focus({preventScroll:true});
+      if(reduced())return;const li=box.querySelector(".ord-done li:last-child");
+      if(li){const to=li.getBoundingClientRect();li.animate([{transform:`translate(${from.left-to.left}px,${from.top-to.top}px)`,opacity:.55},{transform:"none",opacity:1}],{duration:400,easing:"cubic-bezier(.2,.8,.2,1)",id:"ofly"})}
+      box.querySelectorAll("[data-ok]").forEach(e=>{const o=olds.get(e.dataset.ok);if(!o)return;const n=e.getBoundingClientRect(),dx=o.left-n.left,dy=o.top-n.top;if(Math.abs(dx)+Math.abs(dy)<1)return;
+        e.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:"none"}],{duration:340,easing:"cubic-bezier(.2,.8,.2,1)",id:"oslide"})})});
     if(st.done&&!box.querySelector(".fun-end")){box.insertAdjacentHTML("beforeend",`<div class="wverse"><button class="linkbtn" id="orRead">Read it · ${esc(refLbl(x.ref))}</button></div>`);$("#orRead").onclick=()=>{const [b,c,v]=x.ref.split(".");$("#scrim")?.remove();openPassage(passFor(b,+c),false,+v)};
       funDone("order","In order",st.miss?`Done, with ${st.miss} slip${st.miss===1?"":"s"}.`:"Perfect order!",`Lamp · In order, day ${funDay()+1}: ${st.miss?st.miss+" slips":"⭐ perfect"}`)}};
   draw()}
@@ -4025,6 +4050,27 @@ function wirePf(){const c=$("#pfCard");if(!c)return;
 function paintPf(){const s=$("#pfSlot");if(!s)return;const was=!!$("#pfCard"),fo=document.activeElement?.closest?.("#pfCard [data-tyto]")?.dataset.tyto;s.outerHTML=pfToday();wirePf();
   if(fo)document.querySelector(`#pfCard [data-tyto="${CSS.escape(fo)}"]`)?.focus({preventScroll:true});const c=$("#pfCard");if(c&&!was&&!reduced())c.classList.add("cz-in")}
 function paintCz(){const s=$("#czSlot");if(!s)return;const was=!!$("#czCard");s.outerHTML=czToday();wireCz();const c=$("#czCard");if(c&&!was&&!reduced())c.classList.add("cz-in")}
+/* ===== v72: answered prayer news (like Echo Prayer's answered-prayer updates): when someone marks a group request answered, everyone who tapped I'll pray
+   sees it on Today for 7 days, with how God answered if they shared it, and Psalm 66:20. gm pr[k].ans is now the ISO time it was answered (older true still means answered, with no news) ===== */
+const AN_DAYS=7,AN_X="lamp-an-x",AN_V=["Blessed be God, who has not rejected my prayer or withheld from me His loving devotion!","Psalm 66:20"];
+function anXs(){try{const a=JSON.parse(localStorage.getItem(AN_X)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function anIn(){if(!G.on)return[];const me=myKey(),x=new Set(anXs()),now=Date.now(),my=mine().praying||{},L=[];
+  for(const id of members()){if(id===me)continue;for(const [k,p] of Object.entries(G.people[id]?.pr||{})){
+    if(!p||!p.t||typeof p.ans!=="string")continue;const key=id+":"+k,t=Date.parse(p.ans);
+    if(!my[key]||!(t>now-AN_DAYS*864e5&&t<=now+6e4))continue;const tok=key+"|"+p.ans;if(x.has(tok))continue;
+    L.push({id,k,t:p.t,an:typeof p.an==="string"?p.an.trim():"",anon:!!p.anon,at:p.ans,tok})}}
+  return L.sort((a,b)=>b.at.localeCompare(a.at))}
+function anToday(){const L=anIn();if(!L.length)return `<div id="anSlot"></div>`;
+  const short=t=>t.length>140?t.slice(0,137).replace(/\s+\S*$/,"")+"…":t,a0=L[0];
+  const h=L.length>1?`${L.length} prayers you prayed for were answered`:a0.anon?"A prayer you prayed for was answered":`${esc(pfirst(a0.id))}’s prayer was answered`;
+  return `<div id="anSlot"><section class="card ancard" id="anCard" aria-labelledby="anH"><div class="otd-h"><div><div class="kicker">Answered prayer</div><h2 id="anH">${h}</h2></div><button class="icon-btn otd-x" id="anX" aria-label="Hide ${L.length===1?"this answered prayer":"these answered prayers"}">${I.close}</button></div>
+    <ul class="pf-l an-l">${L.slice(0,3).map(a=>`<li>${a.anon?`<span class="face sm anon">?</span>`:face(a.id,"sm")}<div class="pf-t"><b>${a.anon?"Someone in the group":esc(pname(a.id))} <span class="an-when">· answered ${esc(ago(a.at))}</span></b><q>${esc(short(a.t))}</q>${a.an?`<p class="an-how"><span>How God answered</span>${esc(a.an)}</p>`:""}</div></li>`).join("")}</ul>
+    ${L.length>3?`<p class="muted plt-more">And ${plural(L.length-3,"more")}.</p>`:""}<p class="an-v"><q>${esc(AN_V[0])}</q><small>${esc(AN_V[1])}</small></p><div class="sn-cbtns"><button class="btn sm ghost" id="anGo">${I.hand}<span>See the prayer wall</span></button></div></section></div>`}
+function wireAn(){const c=$("#anCard");if(!c)return;
+  $("#anX").onclick=()=>{const a=[...new Set([...anXs(),...anIn().map(x=>x.tok)])].slice(-300);try{localStorage.setItem(AN_X,JSON.stringify(a))}catch(e){}
+    toast("Hidden. The next answered prayer will show here.");if(reduced())return c.remove();c.classList.add("otd-out");setTimeout(()=>c.remove(),320)};
+  $("#anGo").onclick=()=>{buzz(8);G.sub="prayer";setView("group")}}
+function paintAn(){const s=$("#anSlot");if(!s)return;const was=!!$("#anCard");s.outerHTML=anToday();wireAn();const c=$("#anCard");if(c&&!was&&!reduced())c.classList.add("cz-in")}
 function openCheer(id){if(!G.on||G.ro||!G.people[id]||id===myKey())return;const nm=pname(id),f=czFirst(id),cur=mine().cz?.[id];
   openSheet(`<div class="cz" id="cz"><div class="kicker">Cheer on</div><h2 class="cz-h">${face(id)}<span>${esc(nm)}</span></h2><p class="muted cz-p0">Pick one. ${esc(f)} will see it on their Today page for three days.${czSentToday(id)?` You cheered ${esc(f)} today: this one will replace it.`:""}</p>
     <div class="cz-o">${CZ.map((c,k)=>`<button class="cz-p${cur&&cur.k===k&&czSentToday(id)?" on":""}" data-czk="${k}"><b>${esc(c[0])}</b><span>“${esc(c[1])}”</span><small>${esc(c[2])}</small></button>`).join("")}</div>
@@ -4633,6 +4679,7 @@ function vToday(){
   ${snToday()}
   ${plToday()}
   ${czToday()}
+  ${anToday()}
   ${pfToday()}
   ${L?groupTeaser():""}
   <div class="tgrid"><div class="tmain">
@@ -5143,7 +5190,7 @@ function markDone(day,btn){
 }
 const after={
   today(){
-    srMigrate();fillDevo();wireTeaser();wireYTeaser();wireOtd();wireSn();wirePlt();wireCz();wirePf();
+    srMigrate();fillDevo();wireTeaser();wireYTeaser();wireOtd();wireSn();wirePlt();wireCz();wireAn();wirePf();
     document.querySelectorAll("[data-fresh]").forEach(wireFresh);
     const day=curDay();const p=PLAN[day-1];
     if(!GEO)idle(()=>loadGeo().then(()=>view==="today"&&refreshThumbs()));
@@ -6921,7 +6968,7 @@ function gBody(anim){
 /* repaint only the live slots, never the inputs someone may be typing in */
 function gPaint(part){
   if(view==="today"&&$("#gTeaser"))$("#gTeaser").outerHTML=groupTeaser();
-  if(view==="today"){stepGroupRefresh();paintGrpRef(curDay());paintCz();paintPf()}
+  if(view==="today"){stepGroupRefresh();paintGrpRef(curDay());paintCz();paintAn();paintPf()}
   gDots();if($("#meet"))meetPaint();
   if(view!=="group")return;
   gFaces();liveBanner();paintHere();paintRing();
@@ -7283,22 +7330,31 @@ function wPrayer(){
 }
 let prBump=null;
 function paintPrayer(){
-  paintPP();const el=$("#prList");if(!el||typingIn(el))return;const all=[];const fk=el.contains(document.activeElement)?document.activeElement.dataset?.pray:null;
+  paintPP();const el=$("#prList");if(!el||typingIn(el))return;const all=[];const fk=el.contains(document.activeElement)?document.activeElement.dataset?.pray:null,fp=el.contains(document.activeElement)?document.activeElement.dataset?.pans:null;
   for(const id of members())for(const [k,p] of Object.entries(G.people[id].pr||{}))if(p&&p.t)all.push({id,k,...p});
   all.sort((a,b)=>String(b.at).localeCompare(String(a.at)));
   const prayCount=key=>members().filter(id=>G.people[id].praying?.[key]).length;
   const card=p=>{const key=p.id+":"+p.k;const mineP=p.id===myKey();const n=prayCount(key);const me=!!mine().praying?.[key];
-    return `<article class="prcard ${p.ans?"ans":""}">${p.anon&&!mineP?`<span class="face sm anon">?</span>`:face(p.id,"sm")}<div class="prb"><div class="prmeta"><b>${p.anon&&!mineP?"Someone in the group":esc(pname(p.id))}${p.anon&&mineP?" (name hidden)":""}</b><span>${ago(p.at)}</span>${p.ans?`<span class="chip ok">Answered</span>`:""}</div><p>${esc(p.t)}</p>
+    return `<article class="prcard ${p.ans?"ans":""}">${p.anon&&!mineP?`<span class="face sm anon">?</span>`:face(p.id,"sm")}<div class="prb"><div class="prmeta"><b>${p.anon&&!mineP?"Someone in the group":esc(pname(p.id))}${p.anon&&mineP?" (name hidden)":""}</b><span>${ago(p.at)}</span>${p.ans?`<span class="chip ok">Answered</span>`:""}</div><p>${esc(p.t)}</p>${p.ans&&typeof p.an==="string"&&p.an.trim()?`<p class="pr-an"><span>How God answered</span>${esc(p.an)}</p>`:""}
       <div class="pract"><button class="praybtn ${me?"on":""}" data-pray="${esc(key)}" aria-pressed="${me}">🙏 ${me?"Praying":"I'll pray"}${n?` · ${n}`:""}</button>${mineP?`<button class="linkbtn" data-pans="${p.k}">${p.ans?"Mark as still praying":"Mark answered"}</button><button class="linkbtn danger" data-pdel="${p.k}">Remove</button>`:""}</div>${replyBlock("pr:"+key,p.id,p.anon&&!mineP)}</div></article>`};
   const open=all.filter(p=>!p.ans),done=all.filter(p=>p.ans);
-  const _pp=()=>{if(fk)el.querySelector(`[data-pray="${CSS.escape(fk)}"]`)?.focus({preventScroll:true});if(prBump&&Date.now()-prBump.t<380&&!reduced())el.querySelector(`[data-pray="${CSS.escape(prBump.k)}"]`)?.classList.add("pr-bump")};
+  const _pp=()=>{if(fk)el.querySelector(`[data-pray="${CSS.escape(fk)}"]`)?.focus({preventScroll:true});if(fp)el.querySelector(`[data-pans="${CSS.escape(fp)}"]`)?.focus({preventScroll:true});if(prBump&&Date.now()-prBump.t<380&&!reduced())el.querySelector(`[data-pray="${CSS.escape(prBump.k)}"]`)?.classList.add("pr-bump")};
   queueMicrotask(_pp);
   el.innerHTML=(open.length?open.map(card).join(""):`<p class="muted empty">No requests yet. Be the first to share one.</p>`)+(done.length?`<h3 class="prh">Answered prayers</h3>`+done.map(card).join(""):"");
   el.querySelectorAll("[data-pray]").forEach(b=>b.onclick=()=>{if(G.ro&&G.on)return toast("Saving to the group isn't available for you yet");const k=b.dataset.pray;const on=!mine().praying?.[k];gWrite({praying:{[k]:on||null}},1);if(on){burst(b,10);buzz(10)}
     /* v67 feel: update the button in place (focus and scroll stay put) and the count bumps */
     const n=prayCount(k);b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));b.textContent=`🙏 ${on?"Praying":"I'll pray"}${n?` · ${n}`:""}`;
     if(!reduced()){prBump={k,t:Date.now()};b.classList.remove("pr-bump");void b.offsetWidth;b.classList.add("pr-bump")}});
-  el.querySelectorAll("[data-pans]").forEach(b=>b.onclick=()=>{const k=b.dataset.pans;const on=!mine().pr?.[k]?.ans;gWrite({pr:{[k]:{ans:on||null}}},1);if(on){burst(b,30);toast("Praise God! Marked as answered")}paintPrayer()});
+  /* v72: marking answered asks how (optional) and saves when; everyone who prayed sees it on Today */
+  el.querySelectorAll("[data-pans]").forEach(b=>b.onclick=()=>{const k=b.dataset.pans;
+    if(mine().pr?.[k]?.ans){gWrite({pr:{[k]:{ans:null,an:null}}},1);toast("Moved back to the open requests");paintPrayer();return}
+    const pa=b.closest(".pract");pa.outerHTML=`<form class="plf pr-af" data-praf="${k}"><input class="search" maxlength="300" placeholder="How was it answered? (optional)" aria-label="How was it answered? (optional)"><span class="pr-afb"><button class="btn primary sm">Save</button><button type="button" class="btn sm ghost" data-prafx>Cancel</button></span></form>`;
+    const f=el.querySelector(`[data-praf="${k}"]`),inp=f.querySelector("input");inp.focus();
+    f.querySelector("[data-prafx]").onclick=()=>{paintPrayer();el.querySelector(`[data-pans="${k}"]`)?.focus({preventScroll:true})};
+    f.onsubmit=e=>{e.preventDefault();const an=inp.value.trim();const n=members().filter(id=>id!==myKey()&&G.people[id]?.praying?.[myKey()+":"+k]).length;
+      gWrite({pr:{[k]:{ans:new Date().toISOString(),an:an||null}}},1);burst(f,30);buzz([20,40,20]);chime?.(1);
+      toast(n?`Praise God! ${n===1?"The person who prayed":`The ${n} people who prayed`} will see it on Today.`:"Praise God! Marked as answered");inp.blur();paintPrayer();
+      const nb=el.querySelector(`[data-pans="${k}"]`);if(nb){nb.focus({preventScroll:true});const c=nb.closest(".prcard");if(c&&!reduced()){c.classList.add("pr-land");c.scrollIntoView({block:"nearest",behavior:"smooth"});setTimeout(()=>c.classList.remove("pr-land"),2600)}}}});
   el.querySelectorAll("[data-pdel]").forEach(b=>b.onclick=()=>{if(b.dataset.sure){gWrite({pr:{[b.dataset.pdel]:null}},1);paintPrayer()}else{b.dataset.sure=1;b.textContent="Tap again to remove"}});
 }
 

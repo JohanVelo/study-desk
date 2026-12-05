@@ -125,8 +125,12 @@ for(const [w,h,cs] of [[390,844,'light'],[1440,900,'dark'],[390,844,'dark'],[144
 for(const [w,h,rm] of [[390,844,'no-preference'],[1440,900,'no-preference'],[390,844,'reduce']]){const tag=(w<800?'phone':'desk')+' '+rm;
  const {ctx,p,errs}=await open({w,h,cs:'light',st:YST,now:'2026-11-26T09:00:00+02:00',rm});
  const bar=w<800?'#tabBtns':'#navBtns';
+ // record every animation started, so a slow machine that finishes the 540 ms spring before we look still counts it
+ await p.evaluate(()=>{const o=Element.prototype.animate;window.__an=[];Element.prototype.animate=function(...x){const a=o.apply(this,x);window.__an.push([this,a]);return a}});
  await p.click(`${bar} [data-v="learn"]`);await p.waitForTimeout(120);
- const a=await p.evaluate(b=>{const s=document.querySelector(`${b} [data-v="learn"] svg`);return s?s.getAnimations().filter(x=>x.id==='tb').length:-1},bar);
+ // the spring waits for the new screen; on a busy machine that can take longer than 120 ms, so wait up to 1.5 s for it to start
+ if(rm!=='reduce')await p.waitForFunction(b=>{const s=document.querySelector(`${b} [data-v="learn"] svg`);return s&&window.__an.some(([e,x])=>e===s&&x.id==='tb')},bar,{timeout:1500}).catch(()=>{});
+ const a=await p.evaluate(b=>{const s=document.querySelector(`${b} [data-v="learn"] svg`);return s?window.__an.filter(([e,x])=>e===s&&x.id==='tb').length:-1},bar);
  const cur=await p.evaluate(b=>document.querySelector(`${b} [aria-current]`)?.dataset.v,bar);
  if(rm==='reduce')ok(a===0&&cur==='learn',tag+': no spring with reduced motion, tab still changes');
  else{ok(a===1&&cur==='learn',tag+': the tapped tab\'s icon springs once ('+a+')');
