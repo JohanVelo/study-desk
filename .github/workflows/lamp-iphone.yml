@@ -65,7 +65,8 @@ jobs:
       - name: Shut down the iPhone
         # the Intel runner sat 25 minutes in "Complete job" with the simulator still up
         if: always()
-        timeout-minutes: 3
+        timeout-minutes: 4
+        continue-on-error: true
         run: |
-          pkill -f safaridriver || true
-          xcrun simctl shutdown all || true
+          pkill -9 -f safaridriver || true
+          perl -e 'alarm 150; exec @ARGV' xcrun simctl shutdown all || true

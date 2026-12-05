@@ -209,9 +209,8 @@ def run():
         ov = js(d, "return document.documentElement.scrollWidth<=innerWidth+1")
         note(ov, "no sideways scrolling")
     finally:
-        signal.alarm(30)
-        try: d.quit()
-        except Exception: pass
+        # no d.quit(): on the Intel runner it hung for 5 minutes and hid where the test really stopped;
+        # the workflow's last step shuts the simulator and safaridriver down instead
         signal.alarm(0)
 
 try:
