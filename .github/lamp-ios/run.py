@@ -28,6 +28,9 @@ def sim(*a, t=40):
 
 def shot(name):
     sim("io", UDID, "screenshot", f"{OUT}/{name}.png")
+    # a finished screenshot is progress too: steps between two checks (e.g. group answers, reply, keyboard)
+    # added up to more than WATCH on the slow Intel simulator even though each one was moving (6 Dec run)
+    print(f"shot {name}  [+{int(time.time() - T0)}s]", flush=True); signal.alarm(WATCH)
 
 def appearance(mode):
     sim("ui", UDID, "appearance", mode)

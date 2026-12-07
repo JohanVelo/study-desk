@@ -2709,6 +2709,12 @@ html:not(.plainbg) .view>div>.kicker:first-child{background:color-mix(in srgb,va
 .vm-more .btn{min-height:44px}
 .vm-tile.vm-no{border-color:var(--bad,#b3261e);background:color-mix(in srgb,var(--bad,#b3261e) 12%,var(--surface))}
 .vm-help{margin:0;font-size:.86rem;color:var(--muted)}
+.vm-size{display:inline-flex;align-self:flex-start;padding:4px;border-radius:12px;background:var(--sunk);gap:4px}
+.vm-size button{border:0;background:none;padding:8px 14px;min-height:44px;border-radius:9px;font:600 .92rem var(--f-body);color:var(--muted);cursor:pointer;transition:background-color .2s,color .2s,box-shadow .2s}
+.vm-size button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.vm-hd{font-weight:500}
+@media (min-width:700px){.vm-grid.vm-8{grid-template-columns:repeat(4,minmax(0,1fr))}.vm-8 .vm-tile{min-height:70px;font-size:.9rem}}
+@media (max-width:699px){.vm-8 .vm-tile{min-height:56px;padding:7px 9px;font-size:.86rem}.vm-8 .vm-tile.vm-r{font-size:.92rem}}
 .vm-res{display:flex;align-items:center;gap:16px;padding:6px 0}
 .vm-big{font:600 3rem/1 var(--f-display);font-variant-numeric:tabular-nums lining-nums;color:var(--accent);white-space:nowrap}
 .vm-big small{font-size:1.2rem;color:var(--muted)}
@@ -3587,18 +3593,33 @@ function fPic(){const box=$("#fun");const r=rngFor("pic-"+funDay());const ids=AR
   draw()}
 
 /* Connections */
+/* v74: arrow keys move between tiles in a game grid (like the NYT games' keyboard play); up and down pick the nearest tile in the next row */
+function gridKeys(g,sel){g.addEventListener("keydown",e=>{const k=e.key;if(!/^(Arrow(Left|Right|Up|Down)|Home|End)$/.test(k)||e.altKey||e.ctrlKey||e.metaKey)return;
+  const L=[...g.querySelectorAll(sel)].filter(b=>!b.disabled&&b.getAttribute("aria-hidden")!=="true"&&b.offsetParent),i=L.indexOf(document.activeElement);if(i<0)return;e.preventDefault();
+  let n=null;if(k==="Home")n=L[0];else if(k==="End")n=L[L.length-1];else if(k==="ArrowLeft")n=L[i-1];else if(k==="ArrowRight")n=L[i+1];
+  else{const c=L[i].getBoundingClientRect(),cx=c.left+c.width/2,cy=c.top+c.height/2,dn=k==="ArrowDown";let bd=1e9;
+    L.forEach(b=>{if(b===L[i])return;const r=b.getBoundingClientRect(),y=r.top+r.height/2,dy=dn?y-cy:cy-y;if(dy<c.height/3)return;const d=dy*4+Math.abs(r.left+r.width/2-cx);if(d<bd){bd=d;n=b}})}
+  if(n)n.focus({preventScroll:false})})}
+/* v74: a group's x lists words that also fit it (Matthew is an apostle as well as a Gospel name), so two groups never share a grid when a word of one fits the other */
+function cnPick(all,r){const groups=[],used=new Set(),fit=new Set();const lw=a=>(a||[]).map(w=>w.toLowerCase());
+  for(const g of shufR(all,r)){const w=lw(g.w),f=[...w,...lw(g.x)];if(w.some(x=>used.has(x)||fit.has(x))||f.some(x=>used.has(x)))continue;
+    groups.push(g);w.forEach(x=>used.add(x));f.forEach(x=>fit.add(x));if(groups.length===4)break}
+  return groups}
 async function fConn(){const F=await loadFun();const box=$("#fun");if(!box)return;if(!F){box.innerHTML=funOff();return}
-  const r=rngFor("conn-"+funDay());const groups=[];const used=new Set();for(const g of shufR(F.conn,r)){if(g.w.some(w=>used.has(w.toLowerCase())))continue;groups.push(g);g.w.forEach(w=>used.add(w.toLowerCase()));if(groups.length===4)break}
-  const tiles=shufR(groups.flatMap((g,gi)=>g.w.map(w=>({w,gi}))),r);let st=dGet("conn")||{found:[],miss:0,done:false,tries:[]};let sel=[];
-  const draw=()=>{const left=tiles.filter(t=>!st.found.includes(t.gi));
+  const r=rngFor("conn-"+funDay());const groups=cnPick(F.conn,r);
+  const tiles=shufR(groups.flatMap((g,gi)=>g.w.map(w=>({w,gi}))),r);const sig=groups.map(g=>g.t).join("|");let st=dGet("conn");if(!st||(st.sig&&st.sig!==sig))st={found:[],miss:0,done:false,tries:[]};st.sig=sig;let sel=[];
+  const refocus=q=>{const e=q&&box.querySelector(q);if(e)e.focus({preventScroll:true})};
+  const draw=(fq)=>{const left=tiles.filter(t=>!st.found.includes(t.gi));
     box.innerHTML=funHead("Connections",st.done?(st.found.length===4?"All four found":"Here's how they fit"):`Pick four that belong together · ${4-st.miss} mistakes left`)+
     `<div class="cn-found">${(st.done?[...st.found,...[0,1,2,3].filter(x=>!st.found.includes(x))]:st.found).map(gi=>`<div class="cn-g cn${gi}"><b>${esc(groups[gi].t)}</b><span>${groups[gi].w.map(esc).join(", ")}</span></div>`).join("")}</div>`+
     (st.done?"":`<div class="cn-grid">${left.map(t=>`<button class="cn-t${sel.includes(t.w)?" on":""}" data-cw="${esc(t.w)}" aria-pressed="${sel.includes(t.w)}">${esc(t.w)}</button>`).join("")}</div><div class="actions cn-acts"><button class="btn ghost sm" id="cnClear" ${sel.length?"":"disabled"}>Clear</button><button class="btn primary" id="cnGo" ${sel.length===4?"":"disabled"}>Check these four</button></div>`);
-    box.querySelectorAll("[data-cw]").forEach(b=>b.onclick=()=>{const w=b.dataset.cw;sel=sel.includes(w)?sel.filter(x=>x!==w):sel.length<4?[...sel,w]:sel;buzz(4);draw()});
-    $("#cnClear")?.addEventListener("click",()=>{sel=[];draw()});
+    box.querySelectorAll("[data-cw]").forEach(b=>b.onclick=()=>{const w=b.dataset.cw,kb=b===document.activeElement;sel=sel.includes(w)?sel.filter(x=>x!==w):sel.length<4?[...sel,w]:sel;buzz(4);draw(kb?`[data-cw="${CSS.escape(w)}"]`:null)});
+    const cg=box.querySelector(".cn-grid");if(cg)gridKeys(cg,".cn-t");
+    $("#cnClear")?.addEventListener("click",()=>{sel=[];draw(".cn-t")});
     $("#cnGo")?.addEventListener("click",()=>{const gs=sel.map(w=>tiles.find(t=>t.w===w).gi);const cnt={};gs.forEach(g=>cnt[g]=(cnt[g]||0)+1);const best=Math.max(...Object.values(cnt));st.tries.push(gs);
-      if(best===4){st.found.push(gs[0]);sel=[];buzz(20);if(st.found.length===4)st.done=true}else{st.miss++;toast(best===3?"One away…":"Not quite");buzz([30,40,30]);if(st.miss>=4)st.done=true}dSet("conn",st);draw()});
-    if(st.done&&!box.querySelector(".fun-end"))funDone("conn","Connections",st.found.length===4?`Solved with ${st.miss} mistake${st.miss===1?"":"s"}.`:"Four mistakes. Tomorrow's a fresh grid.",`Lamp · Connections, day ${funDay()+1}\n${st.tries.map(t=>t.map(g=>["🟨","🟩","🟦","🟪"][g]).join("")).join("\n")}`)};
+      if(best===4){st.found.push(gs[0]);sel=[];buzz(20);if(st.found.length===4)st.done=true}else{st.miss++;toast(best===3?"One away…":"Not quite");buzz([30,40,30]);if(st.miss>=4)st.done=true}dSet("conn",st);draw(st.done?null:".cn-t")});
+    if(st.done&&!box.querySelector(".fun-end"))funDone("conn","Connections",st.found.length===4?`Solved with ${st.miss} mistake${st.miss===1?"":"s"}.`:"Four mistakes. Tomorrow's a fresh grid.",`Lamp · Connections, day ${funDay()+1}\n${st.tries.map(t=>t.map(g=>["🟨","🟩","🟦","🟪"][g]).join("")).join("\n")}`);
+    refocus(fq)};
   draw()}
 
 /* Who am I */
@@ -4247,6 +4268,10 @@ function vnBlock(){const L=vnAll();if(!L.length)return"";
 /* ===== v55: Verse match (like Quizlet's Match): six verses and six places, tap the pairs against the clock ===== */
 const VM_FAM=["JHN.3.16","PSA.23.1","GEN.1.1","PRO.3.5","PHP.4.13","ROM.8.28","JER.29.11","ISA.40.31","MAT.11.28","JHN.14.6","ROM.3.23","ROM.6.23","EPH.2.8","2TI.3.16","HEB.11.1","JOS.1.9","PSA.119.105","MAT.28.19","1CO.13.4","GAL.5.22","PHP.4.6","1JN.1.9","JHN.1.1","ROM.12.2","MIC.6.8","LAM.3.22","PSA.46.10","2CO.5.17","MAT.6.33","ISA.53.5"];
 const VM_K="lamp-vm",VM_N=6;
+/* v74: a hard board with eight pairs (like Duolingo's harder Legendary rounds); its best times are kept apart from the six-pair ones */
+const VM_HK="lamp-vm-n";
+function vmSize(){try{return localStorage.getItem(VM_HK)==="8"?8:6}catch(e){return 6}}
+const vmBK=d=>vmSize()===8?d+"·8":d;
 /* v65: more Verse match decks (like Quizlet's themed sets); every ref's key words checked in the BSB by t80 */
 const VM_DECKS={fam:["Well-known verses",VM_FAM],
   prom:["God's promises",["ISA.41.10","DEU.31.6","JHN.14.27","PHP.4.19","ROM.8.1","1CO.10.13","JAS.1.5","2CO.12.9","ISA.43.2","PSA.34.18","MAT.7.7","JHN.10.28","1PE.5.7","REV.21.4","ISA.26.3"]],
@@ -4261,11 +4286,17 @@ const vmMine=()=>Object.values(state.saved||{}).filter(v=>v&&v.text&&v.ref).leng
 async function vmDeck(deck){if(deck==="mine")return Object.entries(state.saved||{}).filter(([,v])=>v&&v.text&&v.ref).map(([k,v])=>({k,ref:v.ref,text:String(v.text).replace(/\s+/g," ").trim()}));
   const L=VM_DECKS[deck]?.[1]||VM_FAM;const got={};await Promise.all(L.map(async k=>{const [b,c,v]=k.split(".");try{const bk=await loadBook("BSB",b);const t=bk?.[c-1]?.[v-1];if(typeof t==="string"&&t.trim())got[k]={k,ref:vmRef(k),text:t.replace(/\s+/g," ").trim()}}catch(e){}}));
   return L.filter(k=>got[k]).map(k=>got[k])}
-function vmCard(){const n=vmMine(),B=vmBest(),own=n>=4;
-  return `<section class="card vm-card" aria-labelledby="vmCardH"><div class="vm-c-t"><div class="kicker">${I.spark}Verse match</div><h2 id="vmCardH">Match each verse to where it's found</h2><p class="muted">Six pairs against the clock. A wrong pair adds a second.</p></div>
+function vmCard(){const n=vmMine(),B0=vmBest(),own=n>=4,z=vmSize(),B=new Proxy({},{get:(o,d)=>B0[d==="mine"&&n<8?d:vmBK(d)]});
+  return `<section class="card vm-card" aria-labelledby="vmCardH"><div class="vm-c-t"><div class="kicker">${I.spark}Verse match</div><h2 id="vmCardH">Match each verse to where it's found</h2><p class="muted">${z===8?"Eight":"Six"} pairs against the clock. A wrong pair adds a second.</p></div>
+    <div class="vm-size" role="group" aria-label="Board size"><button data-vmn="6" aria-pressed="${z===6}">6 pairs</button><button data-vmn="8" aria-pressed="${z===8}">8 pairs<span class="vm-hd"> · hard</span></button></div>
     <div class="vm-c-b">${own?`<button class="btn primary" data-vm="mine">Your verses${B.mine?` <span class="vm-best">best ${vmS(B.mine)}</span>`:""}</button>`:""}<button class="btn ${own?"ghost":"primary"}" data-vm="fam">Well-known verses${B.fam?` <span class="vm-best">best ${vmS(B.fam)}</span>`:""}</button></div>
     <div class="vm-more" role="group" aria-labelledby="vmMoreL"><span id="vmMoreL">More decks</span>${["prom","psa","jes"].map(d=>`<button class="btn sm ghost" data-vm="${d}">${esc(VM_DECKS[d][0])}${B[d]?` <span class="vm-best">${vmS(B[d])}</span>`:""}</button>`).join("")}</div>
     ${own?"":`<p class="vm-c-n">Save ${4-n} more ${4-n===1?"verse":"verses"} while you read to play with your own.</p>`}</section>`}
+function vmWire(){document.querySelectorAll("[data-vm]").forEach(b=>b.onclick=()=>openVMatch(b.dataset.vm));
+  document.querySelectorAll("[data-vmn]").forEach(b=>b.onclick=()=>{const z=b.dataset.vmn;if(String(vmSize())===z)return;try{localStorage.setItem(VM_HK,z)}catch(e){}
+    const c=b.closest(".vm-card");if(!c)return;const t=document.createElement("div");t.innerHTML=vmCard();const nc=t.firstElementChild;c.replaceWith(nc);vmWire();
+    const nb=nc.querySelector(`[data-vmn="${z}"]`);nb?.focus({preventScroll:true});buzz(6);
+    if(!reduced())nc.querySelectorAll(".vm-c-b .btn,.vm-more .btn").forEach((e,i)=>e.animate([{opacity:.35,transform:"translateY(4px)"},{opacity:1,transform:"none"}],{duration:260,delay:i*35,easing:"cubic-bezier(.16,1,.3,1)",fill:"backwards"}))})}
 function vmJoin(a,b){if(reduced())return;const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect(),mx=(ra.left+ra.right+rb.left+rb.right)/4,my=(ra.top+ra.bottom+rb.top+rb.bottom)/4;
   [[a,ra],[b,rb]].forEach(([e,r])=>{const dx=(mx-(r.left+r.width/2))*.55,dy=(my-(r.top+r.height/2))*.55;e.style.zIndex=2;
     e.animate([{transform:"none",opacity:1},{transform:`translate(${dx*.4}px,${dy*.4}px) scale(1.04)`,opacity:1,offset:.35},{transform:`translate(${dx}px,${dy}px) scale(.82)`,opacity:0}],{duration:460,easing:"cubic-bezier(.4,0,.2,1)",fill:"forwards"})});
@@ -4273,15 +4304,15 @@ function vmJoin(a,b){if(reduced())return;const ra=a.getBoundingClientRect(),rb=b
   g.animate([{opacity:0,transform:"translate(-50%,-50%) scale(.3)"},{opacity:1,transform:"translate(-50%,-50%) scale(1)",offset:.55},{opacity:0,transform:"translate(-50%,-50%) scale(1.5)"}],{duration:560,delay:200,easing:"ease-out",fill:"both"}).onfinish=()=>g.remove()}
 async function openVMatch(deck){const all=await vmDeck(deck);
   if(all.length<4){toast(deck!=="mine"?"The verses need a signal the first time. Try again when you're online.":"Save at least four verses to play with your own.");return}
-  const P=shuffle(all).slice(0,Math.min(VM_N,all.length)),N=P.length;
+  const P=shuffle(all).slice(0,Math.min(vmSize(),all.length)),N=P.length,hard=N===8,bk=hard?deck+"·8":deck;
   const tiles=shuffle([...P.map((x,i)=>({i,s:"r",t:x.ref})),...P.map((x,i)=>({i,s:"v",t:vmSnip(x.text)}))]);
   let sel=null,got=0,miss=0,t0=0,tick=null,busy=false;
   openSheet(`<div class="vm" id="vm"></div>`,"Verse match");const box=$("#vm");const live=()=>box.isConnected;
   const tm=()=>(t0?(Date.now()-t0)/1000:0)+miss;
   const head=k=>`<div class="kicker">${k}</div><h2 class="vm-h">${esc(vmTitle(deck))}</h2>`;
-  const end=()=>{if(!live())return;clearInterval(tick);const t=+tm().toFixed(1),B=vmBest(),old=B[deck],nb=!old||t<old;
-    if(nb){B[deck]=t;try{localStorage.setItem(VM_K,JSON.stringify(B))}catch(e){}}
-    box.innerHTML=head("Verse match · all six found".replace("six",N===6?"six":String(N)))+`<div class="vm-res" role="status"><div class="vm-big">${t.toFixed(1)}<small> s</small></div><p>${nb&&old?`A new best, down from ${vmS(old)}.`:nb?"Your first time. Play again to beat it.":`Your best is ${vmS(old)}.`} ${miss?`That includes ${miss} ${miss===1?"second":"seconds"} for wrong pairs.`:"No wrong pairs."}</p></div>
+  const end=()=>{if(!live())return;clearInterval(tick);const t=+tm().toFixed(1),B=vmBest(),old=B[bk],nb=!old||t<old;
+    if(nb){B[bk]=t;try{localStorage.setItem(VM_K,JSON.stringify(B))}catch(e){}}
+    box.innerHTML=head(`Verse match · all ${["four","five","six","seven","eight"][N-4]||N} found${hard?" · hard":""}`)+`<div class="vm-res" role="status"><div class="vm-big">${t.toFixed(1)}<small> s</small></div><p>${nb&&old?`A new best, down from ${vmS(old)}.`:nb?"Your first time. Play again to beat it.":`Your best is ${vmS(old)}.`} ${miss?`That includes ${miss} ${miss===1?"second":"seconds"} for wrong pairs.`:"No wrong pairs."}</p></div>
       <ul class="vm-list">${P.map(x=>`<li><b>${esc(x.ref)}</b><p>${esc(x.text)}</p><div class="vm-la"><button class="btn sm ghost" data-vmr="${esc(x.k)}">${I.open}Read</button>${deck!=="mine"?(state.saved[x.k]?`<span class="vm-sv">In your verses</span>`:`<button class="btn sm ghost" data-vms="${esc(x.k)}">Save to memorise</button>`):""}</div></li>`).join("")}</ul>
       <div class="vm-acts"><button class="btn" id="vmAgain">Play again</button><button class="btn primary" id="vmDone">Done</button></div>`;
     if(!reduced()){box.querySelector(".vm-big").animate([{opacity:0,transform:"scale(.7)"},{opacity:1,transform:"none"}],{duration:520,easing:"cubic-bezier(.34,1.56,.64,1)"});if(nb)burst(box.querySelector(".vm-big"),miss?16:30)}
@@ -4290,10 +4321,11 @@ async function openVMatch(deck){const all=await vmDeck(deck);
     box.querySelectorAll("[data-vms]").forEach(b=>b.onclick=()=>{const k=b.dataset.vms,x=P.find(p=>p.k===k);if(!x||state.saved[k])return;const it={ref:x.ref,text:x.text,tr:"BSB",day:null,v:+k.split(".")[2],at:new Date().toISOString()};
       state.saved[k]=it;queue({saved:{[k]:it}});b.outerHTML=`<span class="vm-sv">In your verses</span>`;toast(`${x.ref} saved. Practise it in Memorise.`)});
     $("#vmAgain").onclick=()=>openVMatch(deck);$("#vmDone").onclick=()=>{$("#scrim")?.remove();if(view==="journal")render()};$("#vmDone").focus({preventScroll:true})};
-  box.innerHTML=head("Verse match")+`<div class="vm-bar"><span class="vm-t" id="vmT">0.0 s</span><span class="vm-s" id="vmS">${N} pairs to find</span></div>
-    <div class="vm-grid" id="vmG" role="group" aria-label="Places and verses">${tiles.map((x,j)=>`<button class="vm-tile ${x.s==="r"?"vm-r":"vm-v"}" data-j="${j}" aria-pressed="false">${x.s==="r"?`<span class="sr">Place: </span>`:`<span class="sr">Verse: </span>`}${esc(x.t)}</button>`).join("")}</div>
+  box.innerHTML=head(hard?"Verse match · hard":"Verse match")+`<div class="vm-bar"><span class="vm-t" id="vmT">0.0 s</span><span class="vm-s" id="vmS">${N} pairs to find</span></div>
+    <div class="vm-grid${hard?" vm-8":""}" id="vmG" role="group" aria-label="Places and verses">${tiles.map((x,j)=>`<button class="vm-tile ${x.s==="r"?"vm-r":"vm-v"}" data-j="${j}" aria-pressed="false">${x.s==="r"?`<span class="sr">Place: </span>`:`<span class="sr">Verse: </span>`}${esc(x.t)}</button>`).join("")}</div>
     <p class="sr" id="vmL" aria-live="polite"></p><p class="vm-help">Tap a place, then the verse that goes with it.</p>`;
   if(!reduced())box.querySelectorAll(".vm-tile").forEach((b,i)=>b.animate([{opacity:0,transform:"translateY(10px) scale(.96)"},{opacity:1,transform:"none"}],{duration:360,delay:i*28,easing:"cubic-bezier(.16,1,.3,1)",fill:"backwards"}));
+  gridKeys($("#vmG"),".vm-tile");
   tick=setInterval(()=>{if(!live()){clearInterval(tick);return}const e=$("#vmT");if(e)e.textContent=vmS(tm())},100);
   const say=t=>{const l=$("#vmL");if(l)l.textContent=t};
   const pick=(b,on)=>{b.setAttribute("aria-pressed",on?"true":"false")};
@@ -5278,7 +5310,7 @@ const after={
     peek();
     if($("#mNext"))$("#mNext").onclick=()=>{memoLv++;reb()};
     if($("#mPuz"))$("#mPuz").onclick=()=>openPuzzle(memoKey);
-    document.querySelectorAll("[data-vm]").forEach(b=>b.onclick=()=>openVMatch(b.dataset.vm));
+    vmWire();
     if($("#mBack"))$("#mBack").onclick=()=>{memoLv--;reb()};
     if($("#mShow"))$("#mShow").onclick=()=>{const v=state.saved[memoKey];$("#memoBody").innerHTML=`<p class="memo-text">${String(v.text).split(/\s+/).map(w=>`<span class="mrv">${esc(w)}</span>`).join(" ")}</p>`;
       if(!reduced())document.querySelectorAll("#memoBody .mrv").forEach((e,i)=>e.animate([{opacity:0,filter:"blur(4px)"},{opacity:1,filter:"none"}],{duration:360,delay:Math.min(i,60)*30,easing:"ease-out",fill:"backwards"}))};
