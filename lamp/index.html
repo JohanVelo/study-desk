@@ -19,10 +19,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Noto+Serif+Hebrew:wght@400;600&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
-<link rel="stylesheet" href="app.css?v=20261207005850">
+<link rel="stylesheet" href="app.css?v=20261208005828">
 <script>window.LAMP_CONFIG={"url": "https://pplkhksununielfnatcq.supabase.co", "key": "sb_publishable_DT7oc8y_Sn_9i7Sm_rRE_Q_qjitJ18L"};</script>
 <script src="supabase.js"></script>
-<script src="app.js?v=20261207005850"></script>
+<script src="app.js?v=20261208005828"></script>
 </head>
 <body>
 <style>
@@ -1592,6 +1592,9 @@ html.rfclear .scripture,html.rfclear .devo-s p{font-family:"Atkinson Hyperlegibl
 .pract{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .praybtn{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:6px 13px;font-weight:600;font-size:.86rem;transition:all .25s var(--spring)}
 .praybtn.on{background:color-mix(in srgb,var(--gold) 20%,var(--bg));border-color:var(--gold)}
+.prz-b.on{background:color-mix(in srgb,var(--ok,#2E8B57) 14%,var(--bg));border-color:var(--ok,#2E8B57)}
+.prz-n{font-size:.86rem;font-weight:600;color:var(--muted)}
+@media (pointer:coarse){.praybtn{min-height:44px}}
 .prh{font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:10px}
 .chip.ok{background:color-mix(in srgb,var(--ok,#2E8B57) 16%,transparent);color:var(--ok,#2E8B57)}
 .empty{text-align:center;padding:20px}
@@ -2672,6 +2675,7 @@ html:not(.plainbg) .view>div>.kicker:first-child{background:color-mix(in srgb,va
 .cz-t b{font-size:1rem}
 .cz-t q{font-family:var(--f-display);font-size:1.02rem;line-height:1.4;quotes:"\201C" "\201D"}
 .cz-t small{color:var(--muted);font-size:.8rem}
+.cz-for{display:block;font-size:.86rem;color:var(--muted);margin:1px 0 3px;overflow-wrap:anywhere}
 .cz-back{flex:none;min-height:44px;padding:0 14px;align-self:center}
 @media (max-width:480px){.cz-l li{flex-wrap:wrap}.cz-t{flex:1 1 calc(100% - 40px)}.cz-back{margin-left:34px}}
 .cz-h{display:flex;align-items:center;gap:10px;margin:4px 0 6px}
@@ -2852,7 +2856,9 @@ html:not(.plainbg) .view>div>.kicker:first-child{background:color-mix(in srgb,va
 .sbs-t .sbs-tr{font-size:.78rem;color:var(--muted);font-family:var(--f-body)}
 .sbs-note{font-size:.8rem;margin:0}.sbs-tap{display:none}.sbs-on .sbs-tap{display:inline}
 .sbs-t mark.sbw{cursor:pointer;border-radius:4px;transition:background-color .2s,box-shadow .2s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sbs-t mark.sbw:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .sbs-t mark.sbw.lit{background:color-mix(in srgb,var(--gold) 34%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 34%,transparent);text-decoration-color:transparent}
+.sbs-kb{display:none}@media (hover:hover) and (pointer:fine){.sbs-kb{display:inline}}
 .sbs-live{margin:-6px 0 0;min-height:1.3em;font-size:.86rem;font-weight:600;color:var(--ink)}
 .sbs-live:empty{min-height:0;margin:0}
 @media (min-width:900px){.sbs-tabs,.sbs-sw{display:none}.sbs-cols{grid-auto-columns:minmax(260px,1fr)}.sbs-note{}}
@@ -4055,12 +4061,16 @@ const CZ=[["Keep going!","Let us not grow weary in well-doing, for in due time w
 const I_CZ=`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M19.5 2.5v3M18 4h3"/></svg>`;
 const czFirst=id=>(pname(id)||"Someone").split(" ")[0];
 function czSentToday(id){const c=mine().cz?.[id];return !!(c&&c.at&&hereDay(new Date(c.at))===hereDay())}
+const PRZ=["Praised God with you","Magnify the LORD with me; let us exalt His name together.","Psalm 34:3"];
+const czKey=(id,z)=>z.pz?"pz:"+id+":"+z.k:(z.ty?"ty:":"")+id;
 function czXs(){try{return JSON.parse(localStorage.getItem(CZ_X)||"{}")||{}}catch(e){return{}}}
 function czIn(){if(!G.on)return[];const me=myKey(),x=czXs(),fresh=t=>t&&Date.now()-Date.parse(t)<CZ_DAYS*864e5&&Date.parse(t)<=Date.now()+6e4;
   const ch=members().filter(id=>id!==me).map(id=>[id,G.people[id]?.cz?.[me]]).filter(([id,c])=>c&&CZ[c.k]&&c.at&&fresh(c.at)&&x[id]!==c.at);
   /* v71: a thank-you for praying (gm/<them>.ty[me] = when) arrives the same way, as an item with ty:true */
   const ty=members().filter(id=>id!==me).map(id=>[id,{ty:true,at:G.people[id]?.ty?.[me]}]).filter(([id,c])=>typeof c.at==="string"&&fresh(c.at)&&x["ty:"+id]!==c.at);
-  return [...ch,...ty].sort((a,b)=>Date.parse(b[1].at)-Date.parse(a[1].at))}
+  /* v75: someone praised God with me for an answered request (gm/<them>.pz[me:key] = when), only while the request is still marked answered */
+  const pz=[];for(const [k,p] of Object.entries(mine().pr||{})){if(!p||!p.ans)continue;for(const id of members()){if(id===me)continue;const at=G.people[id]?.pz?.[me+":"+k];if(typeof at==="string"&&fresh(at)&&x[czKey(id,{pz:true,k})]!==at)pz.push([id,{pz:true,k,at,t:p.t}])}}
+  return [...ch,...ty,...pz].sort((a,b)=>Date.parse(b[1].at)-Date.parse(a[1].at))}
 /* ===== v71: say thank you to the people praying for you (like giving kudos back on Strava): from the 'praying for you' card on Today.
    Saved as my gm doc ty[them] = ISO time; they see it on Today for 3 days with Philippians 1:3–4 ===== */
 const TY=["Thank you for praying for me","I thank my God every time I remember you. In every prayer for all of you, I always pray with joy…","Philippians 1:3–4"];
@@ -4072,10 +4082,10 @@ function sendTy(id,b){if(!G.on||G.ro||!G.people[id]||id===myKey())return;const f
   if(b){b.outerHTML=tyBtn(id);const nb=document.querySelector(`[data-tyto="${CSS.escape(id)}"]`);if(nb){nb.focus({preventScroll:true});if(!reduced()){burst(nb,12);nb.classList.add("cz-pop")}}}
   toast(`Sent. ${f} will see your thank-you on Today.`)}
 document.addEventListener("click",e=>{const b=e.target.closest?.("[data-tyto]");if(!b)return;sendTy(b.dataset.tyto,b)});
-function czToday(){const L=czIn();if(!L.length)return `<div id="czSlot"></div>`;const n=new Set(L.map(x=>x[0])).size,allTy=L.every(x=>x[1].ty);
-  return `<div id="czSlot"><section class="card czcard" id="czCard" aria-labelledby="czH"><div class="otd-h"><div><div class="kicker">From your group</div><h2 id="czH">${allTy?(n===1?`${esc(czFirst(L[0][0]))} thanked you for praying`:`${n} people thanked you for praying`):n===1?`${esc(czFirst(L[0][0]))} cheered you on`:`${n} people cheered you on`}</h2></div><button class="icon-btn otd-x" id="czX" aria-label="Hide ${L.length===1?(allTy?"this thank-you":"this cheer"):(allTy?"these thank-yous":"these cheers")}">${I.close}</button></div>
-    <ul class="cz-l">${L.slice(0,3).map(([id,c])=>{const w=c.ty?TY:CZ[c.k];return `<li${c.ty?' class="cz-ty"':""}>${face(id,"sm")}<div class="cz-t"><b>${esc(w[0])}</b><q>${esc(w[1])}</q><small>${esc(w[2])} · from ${esc(pname(id))}</small></div>${G.ro?"":`<button class="btn cz-back" data-czto="${esc(id)}">${czSentToday(id)?"Cheered":"Cheer back"}</button>`}</li>`}).join("")}</ul>${L.length>3?`<p class="muted plt-more">And ${plural(L.length-3,"more")}.</p>`:""}</section></div>`}
-function wireCz(){const c=$("#czCard");if(!c)return;$("#czX").onclick=()=>{const x=czXs();czIn().forEach(([id,z])=>x[(z.ty?"ty:":"")+id]=z.at);try{localStorage.setItem(CZ_X,JSON.stringify(x))}catch(e){}
+function czToday(){const L=czIn();if(!L.length)return `<div id="czSlot"></div>`;const n=new Set(L.map(x=>x[0])).size,allTy=L.every(x=>x[1].ty),allPz=L.every(x=>x[1].pz);
+  return `<div id="czSlot"><section class="card czcard" id="czCard" aria-labelledby="czH"><div class="otd-h"><div><div class="kicker">From your group</div><h2 id="czH">${allPz?(n===1?`${esc(czFirst(L[0][0]))} praised God with you`:`${n} people praised God with you`):allTy?(n===1?`${esc(czFirst(L[0][0]))} thanked you for praying`:`${n} people thanked you for praying`):n===1?`${esc(czFirst(L[0][0]))} cheered you on`:`${n} people cheered you on`}</h2></div><button class="icon-btn otd-x" id="czX" aria-label="Hide ${L.length===1?(allPz?"this":allTy?"this thank-you":"this cheer"):(allPz?"these":allTy?"these thank-yous":"these cheers")}">${I.close}</button></div>
+    <ul class="cz-l">${L.slice(0,3).map(([id,c])=>{const w=c.pz?PRZ:c.ty?TY:CZ[c.k];return `<li${c.pz?' class="cz-ty cz-pz"':c.ty?' class="cz-ty"':""}>${face(id,"sm")}<div class="cz-t"><b>${esc(w[0])}</b>${c.pz?`<span class="cz-for">For: ${esc(c.t.length>70?c.t.slice(0,68)+"…":c.t)}</span>`:""}<q>${esc(w[1])}</q><small>${esc(w[2])} · from ${esc(pname(id))}</small></div>${G.ro?"":`<button class="btn cz-back" data-czto="${esc(id)}">${czSentToday(id)?"Cheered":"Cheer back"}</button>`}</li>`}).join("")}</ul>${L.length>3?`<p class="muted plt-more">And ${plural(L.length-3,"more")}.</p>`:""}</section></div>`}
+function wireCz(){const c=$("#czCard");if(!c)return;$("#czX").onclick=()=>{const x=czXs();czIn().forEach(([id,z])=>x[czKey(id,z)]=z.at);try{localStorage.setItem(CZ_X,JSON.stringify(x))}catch(e){}
   toast("Hidden. New cheers will still show here.");if(reduced())return c.remove();c.classList.add("otd-out");setTimeout(()=>c.remove(),320)}}
 /* ===== v67: "praying for you" on Today (like Echo Prayer's and PrayerMate's 'someone prayed for you'): who tapped I'll pray on my open requests, and my prayer partner once they've prayed this week.
    Shows only when something is new since it was last hidden (localStorage lamp-pf-x = seen tokens) ===== */
@@ -7396,21 +7406,32 @@ function wPrayer(){
 }
 let prBump=null;
 function paintPrayer(){
-  paintPP();const el=$("#prList");if(!el||typingIn(el))return;const all=[];const fk=el.contains(document.activeElement)?document.activeElement.dataset?.pray:null,fp=el.contains(document.activeElement)?document.activeElement.dataset?.pans:null;
+  paintPP();const el=$("#prList");if(!el||typingIn(el))return;const all=[];const fk=el.contains(document.activeElement)?document.activeElement.dataset?.pray:null,fz=el.contains(document.activeElement)?document.activeElement.dataset?.praise:null,fp=el.contains(document.activeElement)?document.activeElement.dataset?.pans:null;
   for(const id of members())for(const [k,p] of Object.entries(G.people[id].pr||{}))if(p&&p.t)all.push({id,k,...p});
   all.sort((a,b)=>String(b.at).localeCompare(String(a.at)));
   const prayCount=key=>members().filter(id=>G.people[id].praying?.[key]).length;
+  /* v75: Praise God with you on answered prayers (like Echo Prayer's praise reports and Instapray's 'Amen' on answered requests): gm/<uid>.pz[owner:key] = when, null = undone */
+  const pzOn=(id,key)=>typeof G.people[id]?.pz?.[key]==="string",pzCount=key=>members().filter(id=>pzOn(id,key)).length;
   const card=p=>{const key=p.id+":"+p.k;const mineP=p.id===myKey();const n=prayCount(key);const me=!!mine().praying?.[key];
     return `<article class="prcard ${p.ans?"ans":""}">${p.anon&&!mineP?`<span class="face sm anon">?</span>`:face(p.id,"sm")}<div class="prb"><div class="prmeta"><b>${p.anon&&!mineP?"Someone in the group":esc(pname(p.id))}${p.anon&&mineP?" (name hidden)":""}</b><span>${ago(p.at)}</span>${p.ans?`<span class="chip ok">Answered</span>`:""}</div><p>${esc(p.t)}</p>${p.ans&&typeof p.an==="string"&&p.an.trim()?`<p class="pr-an"><span>How God answered</span>${esc(p.an)}</p>`:""}
-      <div class="pract"><button class="praybtn ${me?"on":""}" data-pray="${esc(key)}" aria-pressed="${me}">🙏 ${me?"Praying":"I'll pray"}${n?` · ${n}`:""}</button>${mineP?`<button class="linkbtn" data-pans="${p.k}">${p.ans?"Mark as still praying":"Mark answered"}</button><button class="linkbtn danger" data-pdel="${p.k}">Remove</button>`:""}</div>${replyBlock("pr:"+key,p.id,p.anon&&!mineP)}</div></article>`};
+      <div class="pract">${p.ans?pzPart(p,key,mineP,n):`<button class="praybtn ${me?"on":""}" data-pray="${esc(key)}" aria-pressed="${me}">🙏 ${me?"Praying":"I'll pray"}${n?` · ${n}`:""}</button>`}${mineP?`<button class="linkbtn" data-pans="${p.k}">${p.ans?"Mark as still praying":"Mark answered"}</button><button class="linkbtn danger" data-pdel="${p.k}">Remove</button>`:""}</div>${replyBlock("pr:"+key,p.id,p.anon&&!mineP)}</div></article>`};
+  const pzLbl=(on,z)=>`🙌 ${on?"Praised God":"Praise God"}${z?` · ${z}`:""}`;
+  /* answered: others get a Praise God button (count when read-only); the person who asked sees how many prayed and praised */
+  const pzPart=(p,key,mineP,n)=>{const z=pzCount(key);if(mineP)return n||z?`<span class="prz-n">${n?`🙏 ${n} ${n===1?"person":"people"} prayed`:""}${n&&z?" · ":""}${z?`🙌 ${z} praised God with you`:""}</span>`:"";
+    if(G.ro&&G.on)return z?`<span class="prz-n">🙌 ${z} praised God</span>`:"";const on=pzOn(myKey(),key);return `<button class="praybtn prz-b ${on?"on":""}" data-praise="${esc(key)}" aria-pressed="${on}">${pzLbl(on,z)}</button>`};
   const open=all.filter(p=>!p.ans),done=all.filter(p=>p.ans);
-  const _pp=()=>{if(fk)el.querySelector(`[data-pray="${CSS.escape(fk)}"]`)?.focus({preventScroll:true});if(fp)el.querySelector(`[data-pans="${CSS.escape(fp)}"]`)?.focus({preventScroll:true});if(prBump&&Date.now()-prBump.t<380&&!reduced())el.querySelector(`[data-pray="${CSS.escape(prBump.k)}"]`)?.classList.add("pr-bump")};
+  const _pp=()=>{if(fk)el.querySelector(`[data-pray="${CSS.escape(fk)}"]`)?.focus({preventScroll:true});if(fz)el.querySelector(`[data-praise="${CSS.escape(fz)}"]`)?.focus({preventScroll:true});if(fp)el.querySelector(`[data-pans="${CSS.escape(fp)}"]`)?.focus({preventScroll:true});if(prBump&&Date.now()-prBump.t<380&&!reduced())el.querySelector(`[data-pray="${CSS.escape(prBump.k)}"],[data-praise="${CSS.escape(prBump.k)}"]`)?.classList.add("pr-bump")};
   queueMicrotask(_pp);
   el.innerHTML=(open.length?open.map(card).join(""):`<p class="muted empty">No requests yet. Be the first to share one.</p>`)+(done.length?`<h3 class="prh">Answered prayers</h3>`+done.map(card).join(""):"");
   el.querySelectorAll("[data-pray]").forEach(b=>b.onclick=()=>{if(G.ro&&G.on)return toast("Saving to the group isn't available for you yet");const k=b.dataset.pray;const on=!mine().praying?.[k];gWrite({praying:{[k]:on||null}},1);if(on){burst(b,10);buzz(10)}
     /* v67 feel: update the button in place (focus and scroll stay put) and the count bumps */
     const n=prayCount(k);b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));b.textContent=`🙏 ${on?"Praying":"I'll pray"}${n?` · ${n}`:""}`;
     if(!reduced()){prBump={k,t:Date.now()};b.classList.remove("pr-bump");void b.offsetWidth;b.classList.add("pr-bump")}});
+  el.querySelectorAll("[data-praise]").forEach(b=>b.onclick=()=>{if(G.ro&&G.on)return toast("Saving to the group isn't available for you yet");const k=b.dataset.praise;const on=!pzOn(myKey(),k);
+    gWrite({pz:{[k]:on?new Date().toISOString():null}},1);if(on){burst(b,14);buzz([12,40,12]);chime?.()}
+    const z=pzCount(k);b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));b.textContent=pzLbl(on,z);
+    if(!reduced()){prBump={k,t:Date.now()};b.classList.remove("pr-bump");void b.offsetWidth;b.classList.add("pr-bump")}
+    if(on){const o=k.slice(0,k.indexOf(":")),pr=G.people[o]?.pr?.[k.slice(k.indexOf(":")+1)];toast(pr?.anon?"Praise God! They'll see it on Today.":`Praise God! ${pfirst(o)} will see it on Today.`)}});
   /* v72: marking answered asks how (optional) and saves when; everyone who prayed sees it on Today */
   el.querySelectorAll("[data-pans]").forEach(b=>b.onclick=()=>{const k=b.dataset.pans;
     if(mine().pr?.[k]?.ans){gWrite({pr:{[k]:{ans:null,an:null}}},1);toast("Moved back to the open requests");paintPrayer();return}
@@ -8211,13 +8232,13 @@ async function sbsVerses(x,tr){tr=tr||state.settings.rt||"WEB";
   if(tr==="WEB"){await loadBible();const b=BIBLE?.[x.b]?.[String(x.c)];if(b){const m=vmapOf(b),o=[];for(let v=x.a;v<=x.z;v++)if(m.get(v))o.push([v,m.get(v)]);if(o.length)return{tr:"WEB",vs:o}}}
   const t=tr==="WEB"?"BSB":tr,bk=await loadBook(t,x.b),arr=bk?.[x.c-1];if(!arr)return{tr:t,vs:[]};
   const o=[];for(let v=x.a;v<=x.z;v++)if(arr[v-1])o.push([v,arr[v-1]]);return{tr:t,vs:o}}
-function sbsHtml(txt,shared){if(!shared)return esc(txt);return txt.split(/([\p{L}][\p{L}’']*)/u).map((w,i)=>i%2&&shared.has(sbsNorm(w))?`<mark class="sbw" data-sw="${esc(sbsNorm(w))}">${esc(w)}</mark>`:esc(w)).join("")}
+function sbsHtml(txt,shared){if(!shared)return esc(txt);return txt.split(/([\p{L}][\p{L}’']*)/u).map((w,i)=>i%2&&shared.has(sbsNorm(w))?`<mark class="sbw" data-sw="${esc(sbsNorm(w))}" role="button" tabindex="-1" aria-pressed="false">${esc(w)}</mark>`:esc(w)).join("")}
 async function openSbs(i,opener){const e=gpFor(R?.p)[i];if(!e)return;const A=[e.here,...e.other],gos=["MAT","MRK","LUK","JHN"].includes(e.here.b);
   openSheet(`<div class="sbs" id="sbs"><div class="kicker">Side by side</div><h2 class="sbs-h">${esc(e.t)}</h2>
     <div class="sbs-tabs" id="sbsT" role="group" aria-label="Accounts">${A.map((x,j)=>`<button class="chip" data-sbt="${j}" aria-pressed="${j===0}">${esc(gpLbl(x))}</button>`).join("")}</div>
     <label class="sbs-mk"><input type="checkbox" id="sbsM" ${state.settings.sbsMark===false?"":"checked"}> Mark the words they share</label><p class="sbs-live" id="sbsLive" role="status" aria-live="polite"></p>
     <div class="sbs-cols" id="sbsC" style="--n:${A.length}" tabindex="0" aria-label="The accounts, side by side">${A.map((x,j)=>`<section class="sbs-c${j===0?" here":""}" data-sbc="${j}" aria-labelledby="sbsH${j}"><header><h3 id="sbsH${j}">${esc(gpLbl(x))}</h3>${j===0?`<span class="sbs-you">You are reading this</span>`:`<button class="linkbtn" data-sbo="${x.r}">Open</button>`}</header><div class="sbs-t"><span class="thinking"><i></i><i></i><i></i></span></div></section>`).join("")}</div>
-    <p class="muted sbs-note">${gos?"The Gospel writers tell events in their own words and order, so the same moment can read differently.":e.src==="q"?"The later writers quote these words, each for a reason of their own: read what comes before and after.":e.src==="n"?"Each passage tells it in its own words, so put them side by side to see what is the same and what is added.":"Chronicles often repeats Samuel and Kings word for word, then adds or leaves out parts."}<span class="sbs-tap"> Tap a marked word to light it up in every passage.</span><span class="sbs-sw"> Swipe or tap a name to move between accounts.</span></p></div>`,"Side by side");
+    <p class="muted sbs-note">${gos?"The Gospel writers tell events in their own words and order, so the same moment can read differently.":e.src==="q"?"The later writers quote these words, each for a reason of their own: read what comes before and after.":e.src==="n"?"Each passage tells it in its own words, so put them side by side to see what is the same and what is added.":"Chronicles often repeats Samuel and Kings word for word, then adds or leaves out parts."}<span class="sbs-tap"> Tap a marked word to light it up in every passage.<span class="sbs-kb"> With a keyboard, use the arrow keys and Enter.</span></span><span class="sbs-sw"> Swipe or tap a name to move between accounts.</span></p></div>`,"Side by side");
   $("#scrim").classList.add("sbs-scrim");
   /* one translation for every column, so the wording can be compared: WEB covers only path chapters, so fall back to BSB for all */
   let T=await Promise.all(A.map(x=>sbsVerses(x)));if(T.some(t=>t.tr!==T[0].tr))T=await Promise.all(A.map(x=>sbsVerses(x,"BSB")));if(!$("#sbs"))return;
@@ -8229,13 +8250,19 @@ async function openSbs(i,opener){const e=gpFor(R?.p)[i];if(!e)return;const A=[e.
     c.querySelector(".sbs-t").innerHTML=t.vs.length?t.vs.map(([v,x])=>`<p><sup>${v}</sup>${sbsHtml(x,sh)}</p>`).join("")+(T.some(o=>o.tr!==t.tr)||t.tr!==(state.settings.rt||"WEB")?`<p class="sbs-tr">${esc(TRN[t.tr]||t.tr)}</p>`:""):`<p class="muted">This passage isn't available offline yet.</p>`})};
   /* v73: tap a marked word and it lights up in every column at once (like Logos's and STEP Bible's linked-word highlighting); tap it again, or another word, to change */
   let lit="";const light=w=>{lit=w;const ms=[...document.querySelectorAll("#sbsC mark.sbw")],on=ms.filter(m=>m.dataset.sw===w);
-    ms.forEach(m=>m.classList.toggle("lit",!!w&&m.dataset.sw===w));
+    ms.forEach(m=>{const o=!!w&&m.dataset.sw===w;m.classList.toggle("lit",o);m.setAttribute("aria-pressed",String(o))});
     if(w&&!reduced())on.forEach((m,k)=>m.animate([{boxShadow:"0 0 0 2px color-mix(in srgb,var(--gold) 34%,transparent)"},{boxShadow:"0 0 0 7px color-mix(in srgb,var(--gold) 28%,transparent)",offset:.35},{boxShadow:"0 0 0 2px color-mix(in srgb,var(--gold) 34%,transparent)"}],{duration:420,delay:Math.min(k,8)*30,easing:"ease-out"}));
     const cols=new Set(on.map(m=>m.closest("[data-sbc]")?.dataset.sbc)).size,L=$("#sbsLive");
     if(L)L.textContent=w?`“${on[0]?.textContent||w}” is in ${cols===A.length?"all "+cols+" passages":cols+" of "+A.length+" passages"}, ${on.length} time${on.length===1?"":"s"}`:""};
-  const paint0=paint;const paintL=()=>{paint0();$("#sbs")?.classList.toggle("sbs-on",!!$("#sbsM")?.checked);if(lit)light(lit)};
+  /* v75 feel: keyboard reach for tap-to-light (roving tabindex like a toolbar): Tab lands on one marked word per passage, arrows move between words, Enter or Space lights it */
+  const sbsRove=()=>document.querySelectorAll("#sbsC [data-sbc]").forEach(c=>{const ms=[...c.querySelectorAll("mark.sbw")];ms.forEach((m,k)=>m.tabIndex=k?-1:0)});
+  const paint0=paint;const paintL=()=>{paint0();sbsRove();$("#sbs")?.classList.toggle("sbs-on",!!$("#sbsM")?.checked);if(lit)light(lit)};
   paintL();
   $("#sbsC").addEventListener("click",ev=>{const m=ev.target.closest?.("mark.sbw");if(!m)return;buzz?.(6);light(lit===m.dataset.sw?"":m.dataset.sw)});
+  $("#sbsC").addEventListener("keydown",ev=>{const m=ev.target.closest?.("mark.sbw");if(!m)return;
+    if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();light(lit===m.dataset.sw?"":m.dataset.sw);return}
+    const ms=[...m.closest("[data-sbc]").querySelectorAll("mark.sbw")],i=ms.indexOf(m),k={ArrowRight:i+1,ArrowDown:i+1,ArrowLeft:i-1,ArrowUp:i-1,Home:0,End:ms.length-1}[ev.key];
+    if(k===undefined)return;ev.preventDefault();const n=ms[Math.max(0,Math.min(ms.length-1,k))];if(!n||n===m)return;m.tabIndex=-1;n.tabIndex=0;n.focus({preventScroll:true});n.scrollIntoView({block:"nearest",inline:"nearest"})});
   $("#sbsM").onchange=()=>{setSetting("sbsMark",$("#sbsM").checked);if(!$("#sbsM").checked)lit="";paintL();if(!lit&&$("#sbsLive"))$("#sbsLive").textContent=""};
   const C=$("#sbsC"),tabs=[...document.querySelectorAll("#sbsT [data-sbt]")];
   const TR=$("#sbsT"),mark=j=>{tabs.forEach((b,k)=>b.setAttribute("aria-pressed",String(k===j)));const b=tabs[j];if(b&&TR.clientWidth){const l=b.offsetLeft-TR.offsetLeft,r=l+b.offsetWidth;if(l<TR.scrollLeft)TR.scrollTo({left:l-4});else if(r>TR.scrollLeft+TR.clientWidth)TR.scrollTo({left:r-TR.clientWidth+4})}};

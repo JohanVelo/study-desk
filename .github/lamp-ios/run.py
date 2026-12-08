@@ -68,6 +68,11 @@ def wait(d, cond, t=12):
         time.sleep(0.3)
     return False
 
+def later(d, code):
+    # run page code on the page's next turn and return at once: on the slow Intel simulator a synchronous call that
+    # re-renders a whole screen could outlast the driver's 120 s read timeout (7 Dec run, quiet-time step)
+    js(d, "setTimeout(()=>{try{" + code + "}catch(e){window.__laterErr=String(e)}},0)")
+
 def tap(d, sel):
     js(d, "const e=document.querySelector(arguments[0]);e.scrollIntoView({block:'center'});e.click()", sel)
 
@@ -150,7 +155,8 @@ def run():
         js(d, "closeMeet()"); time.sleep(0.6)
 
         # quiet time
-        js(d, "setSetting('allOpen',true);setView('today')"); time.sleep(1.2); tap(d, ".qtcard"); time.sleep(2); shot("16b-quiet-time")
+        later(d, "setSetting('allOpen',true);setView('today')"); wait(d, "document.querySelector('.qtcard')", 30)
+        later(d, "const e=document.querySelector('.qtcard');e.scrollIntoView({block:'center'});e.click()"); wait(d, "document.querySelector('#qtNext')", 30); time.sleep(1); shot("16b-quiet-time")
         tap(d, "#qtNext"); time.sleep(6); shot("16c-quiet-time-read")
         note(wait(d, "QT.text.length>10", 5), "quiet time loads the verse")
         js(d, "closeQT()"); time.sleep(0.8)
