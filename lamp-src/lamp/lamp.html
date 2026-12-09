@@ -277,6 +277,24 @@ p,li,figcaption,dd{text-wrap:pretty}
 .mr-up{margin:0;display:flex;gap:8px;align-items:center;color:var(--ok);font-weight:600;font-size:.9rem}.mr-up svg{width:18px;height:18px;flex:none}
 #mrShare{align-self:flex-start}
 .mr-empty{margin:0}
+.wkrev{background:linear-gradient(160deg,color-mix(in srgb,var(--gold) 12%,var(--surface)),var(--surface) 65%)}
+.wkr-d{margin:2px 0 0;color:var(--muted);font-size:.9rem}
+.wkr-dots{list-style:none;display:flex;gap:8px;margin:14px 0 4px;padding:0}
+.wkr-dots li{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;max-width:44px}
+.wkr-dots i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:#1B140A}
+.wkr-dots i svg{width:16px;height:16px;stroke-width:3}
+.wkr-dots li.on i{background:var(--gold);border-color:var(--gold)}
+.wkr-dots li.wq i{background:color-mix(in srgb,var(--gold) 35%,var(--surface));border-color:var(--gold);color:var(--ink)}
+.wkr-dots span{font-size:.72rem;font-weight:700;color:var(--muted)}
+.wkr-st{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,170px));gap:10px;margin:12px 0}
+.wkr-st div{display:flex;flex-direction:column}.wkr-st b{font:600 1.6rem/1.1 var(--f-display)}.wkr-st span{font-size:.82rem;color:var(--muted)}
+.wkr-g{display:flex;align-items:center;gap:6px;margin:0;font-weight:600}.wkr-g.ok{color:var(--ok,#2E8B57)}.wkr-g svg{width:18px;height:18px;flex:none}
+.wkr-up{display:flex;align-items:center;gap:6px;margin:6px 0 0;font-size:.9rem}.wkr-up svg{width:16px;height:16px;color:var(--gold);flex:none}
+.wkr-v{margin:14px 0;padding:0 0 0 12px;border-left:3px solid var(--gold)}.wkr-v p{margin:0;font:1.05rem/1.45 var(--f-display)}.wkr-v cite{display:block;margin-top:4px;font-style:normal;font-size:.8rem;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.wkrev.wkr-in .wkr-dots i{animation:wkrPop .42s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--i)*70ms + 120ms)}.wkrev{transition:opacity .3s,scale .3s}.wkrev.otd-out{opacity:0;scale:.97}
+  .wks-d li.now:not(.on) i{animation:wksCall 2.4s ease-in-out 1.2s 3}}
+@keyframes wkrPop{from{scale:.4;opacity:0}to{scale:1;opacity:1}}
+@keyframes wksCall{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--gold) 0%,transparent)}45%{box-shadow:0 0 0 7px color-mix(in srgb,var(--gold) 32%,transparent)}}
 .mteaser{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;background:linear-gradient(135deg,var(--gold-soft),var(--surface) 70%)}
 .mteaser h2{margin:2px 0 4px;font:600 1.25rem var(--f-display)}.mteaser p{margin:0}
 .mt-act{display:flex;gap:8px;flex-wrap:wrap}
@@ -4719,6 +4737,7 @@ function vToday(){
   ${installTip()}
   ${welcomeBack()}
   ${monTeaser()}
+  ${wkrCard()}
   ${yrTeaser()}
   ${advCard()}
   ${otdCard()}
@@ -4869,6 +4888,38 @@ function monTeaser(){const now=new Date();if(now.getDate()>7)return"";const pv=y
 function wireTeaser(){const t=$("#mTeaser");if(!t)return;const pv=ymShift(ymOf(new Date()),-1);const seen=()=>{try{localStorage.setItem("lamp-mr-seen-"+pv,"1")}catch(e){}};
   $("#mtGo").onclick=()=>{seen();MR=pv;setView("path");setTimeout(()=>$("#monCard")?.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"center"}),reduced()?0:380)};
   $("#mtX").onclick=()=>{seen();if(reduced()){t.remove();return}t.animate([{opacity:1},{opacity:0,transform:"scale(.97)"}],{duration:200,easing:"ease-in"}).onfinish=()=>t.remove()}}
+/* ===== v76: Your week (like Strava's weekly summary and Duolingo's weekly progress report): on Sunday from 14:00 the week so far, on Monday the week just gone.
+   Worked out on the device from done, qt, notes, pl and ex; X hides it for that week (localStorage lamp-wkr-x = Monday key) ===== */
+const WKR_X="lamp-wkr-x",WKR_V=["So teach us to number our days, that we may present a heart of wisdom.","Psalm 90:12"],WKR_F=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+function wkrMon(now=new Date()){const d=new Date(now);d.setHours(12,0,0,0);const wd=(d.getDay()+6)%7;
+  if(wd===6&&now.getHours()>=14){d.setDate(d.getDate()-6);return{mon:d,so:true}}
+  if(wd===0){d.setDate(d.getDate()-7);return{mon:d,so:false}}return null}
+function wkrKeys(mon){return Array.from({length:7},(_,i)=>{const x=new Date(mon);x.setDate(mon.getDate()+i);return hereDay(x)})}
+function wkrData(mon){const ks=wkrKeys(mon),K=new Set(ks),inW=t=>{if(!t)return false;const d=new Date(t);return !isNaN(d)&&K.has(hereDay(d))};
+  const rk=myReadKeys(),days=ks.map(k=>rk.has(k)),chDays=new Set(Object.values(state.done||{}).filter(inW).map(t=>hereDay(new Date(t))));
+  return{ks,days,chDays,n:days.filter(Boolean).length,ch:Object.values(state.done||{}).filter(inW).length,
+    qt:ks.filter(k=>state.qt?.[k]).length,
+    notes:Object.values(state.notes||{}).filter(x=>x&&inW(x.at)&&Object.entries(x).some(([k,v])=>k!=="at"&&typeof v==="string"&&v.trim())).length,
+    pr:Object.values(state.pl||{}).filter(p=>p&&p.t&&inW(p.last)).length,ex:ks.filter(k=>state.ex?.[k]).length}}
+function wkrRange(ks){const a=new Date(ks[0]+"T12:00"),b=new Date(ks[6]+"T12:00"),m=d=>d.toLocaleDateString("en-GB",{month:"long"});
+  return a.getMonth()===b.getMonth()?`${a.getDate()}–${b.getDate()} ${m(b)}`:`${a.getDate()} ${m(a)} – ${b.getDate()} ${m(b)}`}
+function wkrCard(){if(monTeaser())return"";const w=wkrMon();if(!w)return"";const mk=hereDay(w.mon);try{if(localStorage.getItem(WKR_X)===mk)return""}catch(e){}
+  const d=wkrData(w.mon);if(!d.n&&!d.ch)return"";const g=weekGoal(),pm=new Date(w.mon);pm.setDate(pm.getDate()-7);const pv=wkrData(pm);
+  const st=[[d.ch,"Chapter","Chapters"],[d.qt,"Quiet time","Quiet times"],[d.pr,"Prayer prayed for","Prayers prayed for"],[d.notes,"Note written","Notes written"],[d.ex,"Examen","Examens"]].filter((x,i)=>!i||x[0]).slice(0,4);
+  const read=d.ks.map((k,i)=>d.days[i]?WKR_F[i]:"").filter(Boolean);
+  return `<section class="card wkrev" id="wkRev" aria-labelledby="wkrH"><div class="otd-h"><div><div class="kicker">${w.so?"Your week so far":"Your week"}</div><h2 id="wkrH">${plural(d.n,"reading day")}</h2><p class="wkr-d">${esc(wkrRange(d.ks))}</p></div><button class="icon-btn otd-x" id="wkrX" aria-label="Hide your week">${I.close}</button></div>
+    <ol class="wkr-dots" aria-label="${read.length?"Read on "+read.join(", ").replace(/, ([^,]*)$/," and $1"):"No reading days"}">${d.ks.map((k,i)=>`<li class="${d.chDays.has(k)?"on":d.days[i]?"wq":""}" style="--i:${i}" aria-hidden="true"><i>${d.days[i]?I.check:""}</i><span>${WKR_F[i][0]}</span></li>`).join("")}</ol>
+    <div class="wkr-st">${st.map(([n,a,b])=>`<div><b data-wkn="${n}">${n}</b><span>${n===1?a:b}</span></div>`).join("")}</div>
+    <p class="wkr-g${d.n>=g?" ok":""}">${d.n>=g?`${I.check}<span>Weekly goal met: ${d.n} of ${g} days</span>`:`<span>${d.n} of your ${g} days.${w.so?"":" This is a fresh week."}</span>`}</p>
+    ${pv.n&&d.n>pv.n?`<p class="wkr-up">${I.spark}<span>${plural(d.n-pv.n,"more reading day")} than the week before</span></p>`:""}
+    <blockquote class="wkr-v"><p>${WKR_V[0]}</p><cite>${WKR_V[1]}</cite></blockquote>
+    <button class="btn sm" id="wkrShare">${I.send}Share my week</button></section>`}
+function wkrText(d){return `My week in Lamp (${wkrRange(d.ks)}): ${plural(d.ch,"chapter")} on ${plural(d.n,"day")}${d.qt?`, ${plural(d.qt,"quiet time")}`:""}. ${LAMP_URL}`}
+function wireWkr(){const c=$("#wkRev");if(!c)return;const w=wkrMon();if(!w)return;
+  c.querySelectorAll("[data-wkn]").forEach(b=>countUp(b,+b.dataset.wkn));
+  if(!reduced())c.classList.add("wkr-in");
+  $("#wkrX").onclick=()=>{try{localStorage.setItem(WKR_X,hereDay(w.mon))}catch(e){}toast("Hidden. Your next week shows on Sunday afternoon.");if(reduced())return c.remove();c.classList.add("otd-out");setTimeout(()=>c.remove(),320)};
+  $("#wkrShare").onclick=async()=>{const t=wkrText(wkrData(w.mon));if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e?.name==="AbortError")return}}window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank","noopener")}}
 /* ===== v64: year in review ===== */
 const YR_M=["J","F","M","A","M","J","J","A","S","O","N","D"];
 function yearData(y){y=String(y);const ms=[];for(let m=1;m<=12;m++)ms.push(monthData(`${y}-${String(m).padStart(2,"0")}`));
@@ -5236,7 +5287,7 @@ function markDone(day,btn){
 }
 const after={
   today(){
-    srMigrate();fillDevo();wireTeaser();wireYTeaser();wireOtd();wireSn();wirePlt();wireCz();wireAn();wirePf();
+    srMigrate();fillDevo();wireTeaser();wireWkr();wireYTeaser();wireOtd();wireSn();wirePlt();wireCz();wireAn();wirePf();
     document.querySelectorAll("[data-fresh]").forEach(wireFresh);
     const day=curDay();const p=PLAN[day-1];
     if(!GEO)idle(()=>loadGeo().then(()=>view==="today"&&refreshThumbs()));
