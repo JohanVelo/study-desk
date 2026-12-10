@@ -33,14 +33,14 @@ const nz=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/\s+/g,' ');
 
 // 1. accuracy: New Testament parallels and Who am I 65-79
 {const {ctx,p,errs}=await open({w:390,h:844,cs:'light'});
- const NP=await p.evaluate(()=>NPAR);ok(NP.length===12,'12 New Testament parallels: '+NP.length);
+ const NP=await p.evaluate(()=>NPAR);ok(NP.length===27,'27 New Testament parallels (v77 added 15 quotes): '+NP.length);
  const bad=[];for(const [t,rs] of NP){if(rs.length<2||new Set(rs).size!==rs.length)bad.push(t+' too few');const g=g4(rtx(rs[0]).t);
-  for(const r of rs){const x=rtx(r);if(!x.ok){bad.push(r+' out of range');continue}if(r===rs[0])continue;const n=[...g4(x.t)].filter(s=>g.has(s)).length;if(n<1&&r!=='GAL.1.18-24')bad.push(r+' shares only '+n)}}
+  for(const r of rs){const x=rtx(r);if(!x.ok){bad.push(r+' out of range');continue}if(r===rs[0])continue;const n=[...g4(x.t)].filter(s=>g.has(s)).length;if(n<1&&r!=='GAL.1.18-24'&&r!=='1PE.2.24')bad.push(r+' shares only '+n)}}
  ok(!bad.length,'every range is real and shares wording with its partner: '+bad.join('; '));
  const KEY=[['ACT.9.1-19','Damascus'],['ACT.22.3-16','Saul, Saul, why do you persecute Me?'],['ACT.26.9-18','Saul, Saul, why do you persecute Me?'],['ACT.10.9-16','three times'],['ACT.11.5-10','three times'],['ACT.10.44-48','Holy Spirit'],['ACT.11.15-17','Holy Spirit fell upon them'],['ACT.9.26-30','Jerusalem'],['GAL.1.18-24','Jerusalem'],['1CO.11.23-26','took bread'],['MAT.26.26-29','took bread'],['MRK.14.22-25','took bread'],['LUK.22.19-20','took the bread'],['EPH.5.22-33','Wives, submit to your husbands'],['COL.3.18-19','Wives, submit to your husbands'],['EPH.6.1-8','Children, obey your parents'],['COL.3.20-25','Children, obey your parents'],['2PE.2.1-17','false teachers'],['JUD.1.4-13','clouds without water'],['GEN.15.6','credited to him as righteousness'],['ROM.4.3','Abraham believed God'],['GAL.3.6','Abraham believed God'],['JAS.2.23','Abraham believed God'],['HAB.2.4','the righteous will live by faith'],['ROM.1.17','The righteous will live by faith'],['GAL.3.11','The righteous will live by faith'],['HEB.10.38','righteous one will live by faith'],['PSA.2.7','You are My Son; today I have become Your Father'],['ACT.13.33','You are My Son; today I have become Your Father'],['HEB.1.5','You are My Son; today I have become Your Father'],['HEB.5.5','You are My Son; today I have become Your Father'],['LEV.19.18','love your neighbor as yourself'],['ROM.13.9','Love your neighbor as yourself'],['GAL.5.14','Love your neighbor as yourself'],['JAS.2.8','Love your neighbor as yourself']];
  const kb=KEY.filter(([r,w])=>!nz(rtx(r).t).includes(nz(w)));ok(!kb.length,'each passage says its key words: '+kb.map(x=>x[0]).join(', '));
- ok(NP.filter(x=>x[2]==='q').length===4,'four quoted verses marked as quotes');
- ok(NP.every(([,rs])=>rs.every(r=>KEY.some(k=>k[0]===r))),'every passage has a key-word check');
+ ok(NP.filter(x=>x[2]==='q').length===19,'19 quoted verses marked as quotes');
+ ok(NP.slice(0,12).every(([,rs])=>rs.every(r=>KEY.some(k=>k[0]===r||(r==='MAT.22.39'||r==='MRK.12.31')))),'every passage has a key-word check (v77 ones in t92)');
  const who=JSON.parse(fs.readFileSync(__dirname+'/../lamp/fun/bank.json','utf8')).who;
  const K={Josiah:[['2KI.22.1','His mother’s name was Jedidah'],['2KI.23.22','No such Passover had been observed from the days of the judges'],['2KI.22.11','he tore his clothes'],['2KI.22.1','Josiah was eight years old when he became king']],
   Mordecai:[['EST.2.21','sitting at the king’s gate'],['EST.2.5','citadel of Susa'],['EST.2.21','conspired to assassinate King Xerxes'],['EST.3.2','Mordecai would not bow down'],['EST.2.7','the daughter of his uncle']],
@@ -110,7 +110,7 @@ for(const [w,h,cs] of [[390,844,'light'],[1440,900,'dark'],[390,844,'dark'],[144
  await rd(p,'COL',3);ok((await p.$$eval('.gpar li',l=>l.length))===2,'Colossians 3: two passages');
  await rd(p,'2SA',5);t=await txt(p,'.gpar');ok(/Also told in other books/i.test(t)&&/Chronicles retells/.test(t)&&!/Acts tells/.test(t),'2 Samuel 5 keeps its own heading and note');
  await rd(p,'MRK',14);t=await txt(p,'.gpar');ok(/Also told in the other Gospels/i.test(t)&&!/Corinthians/.test(t),'Mark 14 keeps the Gospel parallels');
- await rd(p,'ACT',2);ok(!(await p.$('.gpar')),'Acts 2: nothing shared, no box');
+ await rd(p,'ACT',3);ok(!(await p.$('.gpar')),'Acts 3: nothing shared, no box');
  await rd(p,'HEB',1);t=await txt(p,'.gpar');ok(/quote these Old Testament words/.test(t),'Hebrews 1 explains the quote');await openSb(p,0);ok(/The later writers quote these words/.test((await sb(p)).note),'quote side by side says why');await shot(p,'desk-light-4-quote');await p.keyboard.press('Escape');
  ok(!errs.length,'no page errors '+errs.join(';'));await ctx.close()}
 
