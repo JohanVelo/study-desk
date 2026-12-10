@@ -145,7 +145,9 @@ def run():
         js(d, "document.querySelector('#go-0 .rpf').requestSubmit()"); time.sleep(1)
         note("Amen to that" in js(d, "return document.querySelector('#go-0').textContent"), "reply sends and shows")
         tap(d, "[data-gt='prayer']"); time.sleep(1); shot("14-prayer")
-        tap(d, "#prNow"); time.sleep(1.5); shot("14b-pray-through"); js(d, "closePN()"); time.sleep(0.5)
+        # 10 Dec run: a synchronous click here outlasted the 120 s read timeout, so open and close Pray now on the next turn
+        later(d, "const e=document.querySelector('#prNow');e.scrollIntoView({block:'center'});e.click()"); wait(d, "document.querySelector('#pn')", 30); time.sleep(1.5); shot("14b-pray-through")
+        later(d, "closePN()"); time.sleep(1.5)
         # meeting mode
         js(d, "scrollTo(0,0)"); tap(d, "#gMeet"); time.sleep(1.5); shot("15-meeting-welcome")
         note(wait(d, "document.querySelector('#meet .qr path')", 4), "meeting mode QR shows")
