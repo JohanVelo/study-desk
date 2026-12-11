@@ -9,7 +9,9 @@ on:
 jobs:
   ping:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
+    permissions:
+      contents: write
     env:
       URL: https://pplkhksununielfnatcq.supabase.co
       KEY: sb_publishable_DT7oc8y_Sn_9i7Sm_rRE_Q_qjitJ18L
@@ -33,3 +35,24 @@ jobs:
           done
           echo "Successful rounds: $ok of 3"
           [ "$ok" -gt 0 ] || { echo "::error title=Lamp database did not answer::The project exists but did not answer. If it shows as paused in Supabase, press Restore project."; exit 1; }
+      - name: Check that sign-in (Supabase Auth) is up
+        run: |
+          code=$(curl -sS -o /dev/null -w "%{http_code}" --retry 3 --retry-delay 10 --retry-all-errors "$URL/auth/v1/health" -H "apikey: $KEY")
+          echo "Sign-in service answered: $code"
+          [ "$code" = "200" ] || { echo "::error title=Lamp sign-in is down::Supabase Auth answered $code. The database may still be starting; wait 5 minutes and run this again."; exit 1; }
+      - name: Stop GitHub from switching this schedule off
+        # GitHub turns off scheduled workflows after 60 days with no commits in a public repo.
+        # If the repo has been quiet for 45 days, this makes one tiny commit.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          last=$(gh api "repos/${{ github.repository }}/commits?per_page=1" --jq '.[0].commit.committer.date')
+          age=$(( ( $(date +%s) - $(date -d "$last" +%s) ) / 86400 ))
+          echo "Last commit $age days ago"
+          if [ "$age" -ge 45 ]; then
+            gh api -X PUT "repos/${{ github.repository }}/contents/.github/keepalive-stamp" \
+              -f message="Keep the Lamp keep-alive schedule switched on" \
+              -f content="$(date -u +%FT%TZ | base64)" \
+              $(gh api "repos/${{ github.repository }}/contents/.github/keepalive-stamp" --jq '"-f sha=" + .sha' 2>/dev/null || true) >/dev/null
+            echo "Made a keep-alive commit."
+          fi
