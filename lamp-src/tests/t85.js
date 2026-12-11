@@ -65,26 +65,27 @@ for(const [w,h,cs] of [[390,844,'light'],[1440,900,'dark'],[390,844,'dark'],[144
  ok(await p.evaluate(()=>document.activeElement?.id==='lstory'),tag+': focus moves into the story');
  const S=await walk(p);
  if(tag==='phone-light'){
-  ok(S.length===8&&S[0].bars===8,'eight slides with eight progress bars: '+S.map(s=>s.k).join(' / '));
+  ok(S.length===9&&S[0].bars===9,'nine slides with nine progress bars (v78 adds the verse of the year): '+S.map(s=>s.k).join(' / '));
   ok(S[0].k==='Your 2026 with Lamp'&&S[0].h==='Your year so far'&&/4 months with time in God's word so far/.test(S[0].p),'opening: '+S[0].h+' · '+S[0].p);
   ok(S[1].k==='Chapters read in 2026'&&S[1].n==='26'&&/About 1 hours|About 2 hours|About 104 minutes/.test(S[1].h),'chapters: '+S[1].n+' · '+S[1].h);
   ok(S[2].k==='Days with the Bible'&&S[2].n==='27'&&S[2].h==='Your longest run: 12 days in a row','days: '+S[2].n+' · '+S[2].h);
   ok(S[3].k==='Your fullest month'&&S[3].h==='October'&&/12 reading days/.test(S[3].p)&&S[3].yb===12&&S[3].top==='O'&&/s9/.test(S[3].cls),'fullest month: '+S[3].h+' · '+S[3].p+' · bars '+S[3].yb+' top '+S[3].top);
   const bk=S[4];ok(bk.k==='Books you read in'&&+bk.n>=1&&/Most of all|All in/.test(bk.h),'books: '+bk.n+' · '+bk.h+' · '+bk.p);
   ok(S[5].k==='When you read'&&S[5].h==='You were a morning reader'&&/100% of this year's chapters were read before noon/.test(S[5].p),'when: '+S[5].h+' · '+S[5].p);
-  ok(S[6].k==='What you kept'&&S[6].chips.join(',')==='1 quiet time,1 verse saved','kept: '+S[6].chips.join(', '));
-  ok(S[7].k==='Keep walking'&&S[7].h==='They are new every morning; great is Your faithfulness!'&&S[7].p==='Lamentations 3:23','last slide: '+S[7].k+' · '+S[7].h+' · '+S[7].p);
+  ok(S[6].k==='Your verse of 2026'&&S[6].h==='The verse you practised most','verse of the year (t93 checks it): '+S[6].h);
+  ok(S[7].k==='What you kept'&&S[7].chips.join(',')==='1 quiet time,1 verse saved','kept: '+S[7].chips.join(', '));
+  ok(S[8].k==='Keep walking'&&S[8].h==='They are new every morning; great is Your faithfulness!'&&S[8].p==='Lamentations 3:23','last slide: '+S[8].k+' · '+S[8].h+' · '+S[8].p);
  }
  // screenshots of three slides
  if(tag==='phone-light'||tag==='desk-dark'||tag==='phone-dark'){await p.keyboard.press('Escape');await p.waitForTimeout(300);await p.click('#yrPlay');await p.waitForTimeout(500);
-  const names=['1-open','2-chapters','3-days','4-month','5-books','6-when','7-kept','8-end'];
-  for(let i=0;i<8;i++){const ax=await axe(p,'#lstory');if(ax.length)ok(false,tag+' axe slide '+i+': '+ax.join(' | '));
-   if([0,3,4,6,7].includes(i)||tag==='phone-light')await shot(p,tag+'-'+names[i]);if(i<7){await p.keyboard.press('ArrowRight');await p.waitForTimeout(200)}}
+  const names=['1-open','2-chapters','3-days','4-month','5-books','6-when','6b-verse','7-kept','8-end'];
+  for(let i=0;i<9;i++){const ax=await axe(p,'#lstory');if(ax.length)ok(false,tag+' axe slide '+i+': '+ax.join(' | '));
+   if([0,3,4,6,7,8].includes(i)||tag==='phone-light')await shot(p,tag+'-'+names[i]);if(i<8){await p.keyboard.press('ArrowRight');await p.waitForTimeout(200)}}
   ok(true,tag+': every slide checked with axe');
   await p.evaluate(()=>{window.__sh=null;navigator.canShare=()=>true;navigator.share=async o=>{window.__sh=o}});
   await p.click('#stShare');await p.waitForTimeout(2500);
   const sh=await p.evaluate(()=>window.__sh&&{t:window.__sh.text,f:window.__sh.files?.[0]?.name,s:window.__sh.files?.[0]?.size});
-  ok(sh&&/^My 2026 in Lamp: 26 chapters on 27 days in 2 books of the Bible, and a run of 12 days in a row\. http/.test(sh.t)&&sh.f==='lamp-milestone.png'&&sh.s>20000,tag+': Share makes a picture of the year '+JSON.stringify(sh));
+  ok(sh&&/^My 2026 in Lamp: 26 chapters on 27 days in 2 books of the Bible, and a run of 12 days in a row\. My verse of the year: John 3:16\. http/.test(sh.t)&&sh.f==='lamp-milestone.png'&&sh.s>20000,tag+': Share makes a picture of the year '+JSON.stringify(sh));
   await p.click('#stDone');await p.waitForTimeout(300);ok(!(await p.$('#lstory'))&&!(await p.evaluate(()=>document.documentElement.classList.contains('meeting'))),tag+': Done closes the story')}
  else{await p.keyboard.press('Escape');await p.waitForTimeout(300);ok(!(await p.$('#lstory')),tag+': Escape closes the story')}
  ok(errs.length===0,tag+': no page errors '+errs.join(';'));await ctx.close()}

@@ -19,10 +19,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Noto+Serif+Hebrew:wght@400;600&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
-<link rel="stylesheet" href="app.css?v=20261210010825">
+<link rel="stylesheet" href="app.css?v=20261211011020">
 <script>window.LAMP_CONFIG={"url": "https://pplkhksununielfnatcq.supabase.co", "key": "sb_publishable_DT7oc8y_Sn_9i7Sm_rRE_Q_qjitJ18L"};</script>
 <script src="supabase.js"></script>
-<script src="app.js?v=20261210010825"></script>
+<script src="app.js?v=20261211011020"></script>
 </head>
 <body>
 <style>
@@ -2329,7 +2329,12 @@ html:not(.plainbg) .wks-sub{background:color-mix(in srgb,var(--bg) 74%,transpare
 .st-act{display:flex;gap:10px;margin-top:18px;position:relative;z-index:5}.st-act .btn{min-width:130px}.st-act .btn:not(.primary){background:rgba(255,255,255,.1);color:#FFF8EA;border-color:rgba(255,255,255,.25)}.st-act .btn.primary{background:#F6DE9E;color:#1B140A;border-color:#F6DE9E}
 .st-nav{position:absolute;top:70px;bottom:0;width:35%;z-index:2;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}.st-nav.prev{left:0}.st-nav.next{right:0;width:65%}
 .story.s8 .st-stage{z-index:3}
-.story.s9{background:linear-gradient(165deg,#24506B,#0c1c26)}
+.story.s9{background:linear-gradient(165deg,#24506B,#0c1c26)}.story.s10{background:linear-gradient(165deg,#6B3A24,#1f120b)}
+.yr-v{margin:14px 0 4px;padding:12px 14px;border-radius:14px;background:var(--sunk);border-left:3px solid var(--gold)}.yr-v blockquote{margin:6px 0 8px;font:1.08rem/1.45 var(--f-display);color:var(--ink);text-wrap:pretty}
+.yr-v figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:.86rem;color:var(--muted)}.yr-v .linkbtn{color:var(--ink);min-height:44px}
+/* v78 feel: the found word in Lamp word is swept in with a highlighter */
+@media (prefers-reduced-motion:no-preference){.wverse mark.wv-m{background:linear-gradient(var(--gold-soft),var(--gold-soft)) no-repeat 0 0/0% 100%;animation:wvSweep .7s cubic-bezier(.3,.7,.2,1) .35s forwards}}
+@keyframes wvSweep{to{background-size:100% 100%}}
 .st-yb{display:flex;align-items:flex-end;gap:6px;height:120px;margin:8px 0 2px;width:min(100%,340px)}
 .st-yb span{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;font:700 .7rem var(--f-body);color:rgba(255,248,234,.6)}
 .st-yb i{display:block;width:100%;height:calc(var(--h)*92px + 3px);border-radius:4px 4px 2px 2px;background:rgba(255,248,234,.22);transform-origin:bottom}
@@ -3602,8 +3607,8 @@ async function fWord(){const F=await loadFun();const box=$("#fun");if(!box)retur
       st.g.push(cur);cur="";if(st.g[st.g.length-1]===A||st.g.length===6)st.done=true;dSet("word",st);draw();return}
     if(cur.length<5){cur+=c;buzz(4);draw()}};
   const shake=m=>{toast(m);const r=box.querySelector(".wrow.now");if(r&&!reduced())r.animate([{transform:"translateX(0)"},{transform:"translateX(-7px)"},{transform:"translateX(7px)"},{transform:"translateX(0)"}],{duration:260})};
-  const end=async()=>{const won=st.g[st.g.length-1]===A;const vt=await versesOf(...ans.ref.split(".").map((x,i)=>i?+x:x),+ans.ref.split(".")[2]).catch(()=>"");if(!$("#fun")||box.querySelector(".fun-end"))return;
-    box.insertAdjacentHTML("beforeend",`<div class="wverse"><div class="kicker">${won?"You found it":"Today's word was"} · ${esc(A)}</div><p>“${esc(vt).replace(new RegExp(`\\b(${A})\\b`,"i"),"<mark>$1</mark>")}”</p><button class="linkbtn" id="wRead">${esc(refLbl(ans.ref))}</button></div>`);
+  const end=async()=>{const won=st.g[st.g.length-1]===A;const vt=await wordVerse(ans.ref).catch(()=>"");if(!$("#fun")||box.querySelector(".fun-end"))return;
+    box.insertAdjacentHTML("beforeend",`<div class="wverse"><div class="kicker">${won?"You found it":"Today's word was"} · ${esc(A)}</div><p>“${esc(vt).replace(new RegExp(`\\b(${A})\\b`,"i"),'<mark class="wv-m">$1</mark>')}”</p><button class="linkbtn" id="wRead">${esc(refLbl(ans.ref))} · BSB</button></div>`);
     $("#wRead").onclick=()=>{const [b,c,v]=ans.ref.split(".");$("#scrim")?.remove();openPassage(passFor(b,+c),false,+v)};
     const grid=st.g.map(g=>score(g).map(s=>({g:"🟩",y:"🟨",x:"⬜"})[s]).join("")).join("\n");
     funDone("word","Lamp word",won?`Solved in ${st.g.length} of 6.`:"Not this time. Tomorrow's a new word.",`Lamp word, day ${funDay()+1}: ${won?st.g.length:"X"}/6\n${grid}`)};
@@ -4617,6 +4622,8 @@ async function passageText(p,tr){
   return{tr,blocks:arrBlocks(p.book,p.ch,arr)};
 }
 function vmapOf(blocks){const m=new Map();let cur=0;for(const blk of blocks){if(blk[0]==="h")continue;for(let i=1;i<blk.length;i++){if(blk[i][0])cur=blk[i][0];if(cur)m.set(cur,((m.get(cur)||"")+" "+blk[i][1]).replace(/\s+/g," ").trim())}}return m}
+/* v78: the word's verse is always the BSB's, since every daily word was picked from that verse (checked in t93) */
+async function wordVerse(ref){const [b,c,v]=ref.split(".");const t=await loadBook("BSB",b);return (t?.[+c-1]?.[+v-1])||""}
 async function versesOf(code,ch,vs,ve){const tr=state.settings.rt==="WEB"?"BSB":(state.settings.rt||"BSB");
   if(state.settings.rt==="WEB"){await loadBible();const b=BIBLE?.[code]?.[String(ch)];if(b){const m=vmapOf(b);const o=[];for(let v=vs;v<=(ve||vs);v++)if(m.get(v))o.push(m.get(v));if(o.length)return o.join(" ")}}
   const bk=await loadBook(tr,code);const arr=bk?.[ch-1];if(!arr)return"";return arr.slice(vs-1,(ve||vs)).join(" ")}
@@ -4965,6 +4972,10 @@ function yearData(y){y=String(y);const ms=[];for(let m=1;m<=12;m++)ms.push(month
   const lx=b=>BCODES.indexOf(b),books=Object.keys(bc).sort((a,b)=>lx(a)-lx(b));
   let top=null;ms.forEach(m=>{if(m.days&&(!top||m.days>top.days))top=m});
   return{y,ms,ch:sum("ch"),days:days.length,best,qt:sum("qt"),notes:sum("notes"),saved:sum("saved"),ans:sum("ans"),ex:sum("ex"),tp:sum("tp"),books,bc,top,mon:ms.filter(m=>m.days).length,any:ms.some(m=>m.any)}}
+/* v78: your verse of the year (like Spotify Wrapped's top song and YouVersion's year-end recap of your top verse): of the verses saved that year, the one practised most (memorise steps m + FSRS reviews r), earliest saved on a tie */
+function yrVerse(y){y=String(y);const L=Object.entries(state.saved||{}).filter(([,v])=>v&&v.text&&v.ref&&v.at&&String(new Date(v.at).getFullYear())===y)
+  .map(([k,v])=>({k,ref:v.ref,text:v.text,at:v.at,n:(v.m||0)+(v.r||0)})).sort((a,b)=>b.n-a.n||String(a.at).localeCompare(String(b.at)));return L[0]||null}
+function yrVLine(v){const d=new Date(v.at),dt=d.toLocaleDateString("en-GB",{day:"numeric",month:"long"});return v.n?`Saved on ${dt}. You practised it ${v.n===1?"once":plural(v.n,"time")}.`:`The first verse you kept this year, saved on ${dt}.`}
 let YR=null;
 function yrDefault(){const now=new Date(),y=now.getFullYear();return now.getMonth()===0&&now.getDate()<=14&&yearData(y-1).any?y-1:y}
 function yrBars(d){const now=new Date(),cy=now.getFullYear(),cm=now.getMonth(),mx=Math.max(1,...d.ms.map(m=>m.days));
@@ -4981,9 +4992,10 @@ function yearCard(){const cy=new Date().getFullYear();if(!YR||YR>cy)YR=yrDefault
       ${extra?`<div class="mr-chips">${extra}</div>`:""}
       ${d.top&&d.mon>1?`<p class="mr-books">Your fullest month was ${esc(ymName(d.top.ym))}, with ${plural(d.top.days,"reading day")}.</p>`:""}
       ${nm.length?`<p class="mr-books">You read in ${plural(nm.length,"book")}: ${esc(bl)}.${nm.length>1&&topB?` Most of all ${esc(bookName(topB))}, ${plural(d.bc[topB],"chapter")}.`:""}</p>`:""}
+      ${yrVHtml(y)}
       <div class="yr-act">${d.ch?`<button class="btn sm primary" id="yrPlay">${I.spark}Play your year</button>`:""}<button class="btn sm" id="yrShare">${I.send}Share my year</button></div></div></div>`
       :`<p class="muted mr-empty">${y===cy?"Nothing yet this year. Today's chapter is a good start.":"Nothing read that year."}</p>`}</section>`}
-function yearText(d){return `My ${d.y} in Lamp: ${plural(d.ch,"chapter")} on ${plural(d.days,"day")}${d.books.length?` in ${plural(d.books.length,"book")} of the Bible`:""}${d.best>1?`, and a run of ${d.best} days in a row`:""}. ${LAMP_URL}`}
+function yearText(d){const yv=yrVerse(d.y);return `My ${d.y} in Lamp: ${plural(d.ch,"chapter")} on ${plural(d.days,"day")}${d.books.length?` in ${plural(d.books.length,"book")} of the Bible`:""}${d.best>1?`, and a run of ${d.best} days in a row`:""}.${yv?` My verse of the year: ${yv.ref}.`:""} ${LAMP_URL}`}
 function slideIn(el,dir){if(!el||reduced())return;el.animate([{opacity:0,transform:`translateX(${dir*22}px)`},{opacity:1,transform:"none"}],{duration:340,easing:"cubic-bezier(.16,1,.3,1)"})}
 function wireYear(dir){const c=$("#yrCard");if(!c)return;
   const mv=n=>{YR=+YR+n;c.outerHTML=yearCard();wireYear(n);buzz(8);const b=$(n<0?"#yrPrev":"#yrNext");(b&&!b.disabled?b:$(n<0?"#yrNext":"#yrPrev"))?.focus()};
@@ -5022,6 +5034,9 @@ function storySlides(){const d=storyData(),S=[],h=d.mins>=90?`${Math.round(d.min
 function yrWhen(y){const D=Object.values(state.done||{}).filter(Boolean).map(t=>new Date(t)).filter(d=>!isNaN(d)&&d.getFullYear()===+y);const n=D.length;if(n<3)return null;
   const morn=D.filter(d=>d.getHours()<12).length,eve=D.filter(d=>d.getHours()>=17).length,aft=n-morn-eve;
   const w=morn>=eve&&morn>=aft?["morning","before noon",morn]:eve>=aft?["evening","after 5 pm",eve]:["afternoon","in the afternoon",aft];return{w,pct:Math.round(w[2]/n*100)}}
+function yrVHtml(y){const v=yrVerse(y);if(!v)return"";const t=v.text.length>220?v.text.slice(0,210).replace(/\s+\S*$/,"")+"…":v.text;
+  return `<figure class="yr-v" id="yrV"><div class="kicker">Your verse of ${esc(String(y))}</div><blockquote>“${esc(t)}”</blockquote><figcaption><button class="linkbtn" data-yrv="${esc(v.k)}">${esc(v.ref)}</button><span>${esc(yrVLine(v))}</span></figcaption></figure>`}
+document.addEventListener("click",e=>{const b=e.target.closest?.("[data-yrv]");if(!b)return;const [bk,c,v]=b.dataset.yrv.split(".");if(!bk||!+c)return;buzz?.(8);openPassage(passFor(bk,+c),false,+v)});
 function yearSlides(y){const d=yearData(y),cy=new Date().getFullYear(),now=+y===cy&&new Date().getMonth()<11,S=[],m=d.ch*4,h=m>=90?`${Math.round(m/60)} hours`:`${m} minutes`;
   S.push({c:"s1",k:`Your ${y} with Lamp`,big:I.logo,t:now?"Your year so far":"A year with the Bible",p:d.mon?`${plural(d.mon,"month")} with time in God's word${+y===cy?" so far":""}.`:"",y});
   S.push({c:"s2",k:`Chapters read in ${y}`,n:d.ch,t:`About ${h} in God's word`,p:"Chapter by chapter, it adds up."});
@@ -5032,6 +5047,7 @@ function yearSlides(y){const d=yearData(y),cy=new Date().getFullYear(),now=+y===
   if(d.books.length){const top=d.books.slice().sort((a,b)=>d.bc[b]-d.bc[a])[0],nm=d.books.map(bookName),bl=nm.length>6?nm.slice(0,5).join(", ")+` and ${nm.length-5} more`:nm.join(", ").replace(/, ([^,]*)$/," and $1");
     S.push({c:"s5",k:"Books you read in",n:d.books.length,t:d.books.length>1?`Most of all ${bookName(top)}: ${plural(d.bc[top],"chapter")}`:`All in ${bookName(top)}`,p:d.books.length>1?bl+".":""})}
   const wh=yrWhen(y);if(wh)S.push({c:"s4",k:"When you read",big:wh.w[0]==="evening"?"☾":"☀",t:`You were ${wh.w[0]==="afternoon"?"an":"a"} ${wh.w[0]} reader`,p:`${wh.pct}% of this year's chapters were read ${wh.w[1]}.`});
+  const yv=yrVerse(y);if(yv)S.push({c:"s10",k:`Your verse of ${y}`,big:"",t:yv.n?"The verse you practised most":"The first verse you kept",q:[yv.text.length>260?yv.text.slice(0,250).replace(/\s+\S*$/,"")+"…":yv.text,yv.ref],p:yrVLine(yv)});
   const kept=[[d.qt,"quiet time"],[d.notes,"note"," written"],[d.saved,"verse"," saved"],[d.ans,"prayer"," answered"],[d.ex,"evening Examen"]].filter(x=>x[0]);
   if(kept.length)S.push({c:"s7",k:"What you kept",big:"♡",t:"Time with God, kept on your device",html:`<div class="st-chips">${kept.map(([n,w,t])=>`<span>${plural(n,w)}${t||""}</span>`).join("")}</div>`});
   S.push({c:"s8",k:now?"Keep walking":`Into ${+y+1}`,big:I.logo,t:"They are new every morning; great is Your faithfulness!",p:"Lamentations 3:23",end:true,y,d});
