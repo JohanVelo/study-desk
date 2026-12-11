@@ -50,9 +50,10 @@ jobs:
           age=$(( ( $(date +%s) - $(date -d "$last" +%s) ) / 86400 ))
           echo "Last commit $age days ago"
           if [ "$age" -ge 45 ]; then
+            sha=$(gh api "repos/${{ github.repository }}/contents/.github/keepalive-stamp" --jq .sha 2>/dev/null || true)
+            extra=""; [[ "$sha" =~ ^[0-9a-f]{40}$ ]] && extra="-f sha=$sha"
             gh api -X PUT "repos/${{ github.repository }}/contents/.github/keepalive-stamp" \
               -f message="Keep the Lamp keep-alive schedule switched on" \
-              -f content="$(date -u +%FT%TZ | base64)" \
-              $(gh api "repos/${{ github.repository }}/contents/.github/keepalive-stamp" --jq '"-f sha=" + .sha' 2>/dev/null || true) >/dev/null
+              -f content="$(date -u +%FT%TZ | base64)" $extra >/dev/null
             echo "Made a keep-alive commit."
           fi
