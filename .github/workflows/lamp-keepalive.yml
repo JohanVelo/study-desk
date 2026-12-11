@@ -1,15 +1,35 @@
-# Keeps Lamp's free Supabase project awake: free projects pause after 7 days without use.
+# Keeps Lamp's free Supabase project awake: free projects pause after 7 days with too little
+# database activity ("a few requests a day" is Supabase's guide). One ping a day was not enough
+# (paused 4 Dec 2026), so this now runs every 4 hours and makes a few real database requests.
 name: Lamp keep-alive
 on:
   schedule:
-    - cron: "17 6 * * *"
+    - cron: "17 */4 * * *"
   workflow_dispatch:
 jobs:
   ping:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      URL: https://pplkhksununielfnatcq.supabase.co
+      KEY: sb_publishable_DT7oc8y_Sn_9i7Sm_rRE_Q_qjitJ18L
     steps:
-      - name: Ask the Lamp database a tiny question
+      - name: Ask the Lamp database a few tiny questions
         run: |
-          curl -sS -f -X POST "https://pplkhksununielfnatcq.supabase.co/rest/v1/rpc/lamp_is_member" \
-            -H "apikey: sb_publishable_DT7oc8y_Sn_9i7Sm_rRE_Q_qjitJ18L" \
-            -H "Content-Type: application/json" -d '{}'
+          if ! getent hosts pplkhksununielfnatcq.supabase.co >/dev/null; then
+            echo "::error title=Lamp database is paused::Supabase paused the Lamp project. Open https://supabase.com/dashboard/project/pplkhksununielfnatcq and press Restore project. This ping keeps it awake after that."
+            exit 1
+          fi
+          ok=0
+          for i in 1 2 3; do
+            # A cheap database function (must answer), then a table read (anonymous callers are refused, but it still reaches the database).
+            if curl -sS -f --retry 3 --retry-delay 10 --retry-all-errors -X POST "$URL/rest/v1/rpc/lamp_is_member" \
+                 -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}'; then
+              ok=$((ok+1))
+            fi
+            curl -sS -o /dev/null -w " docs:%{http_code}" "$URL/rest/v1/lamp_docs?select=path&limit=1" -H "apikey: $KEY" || true
+            echo
+            sleep 5
+          done
+          echo "Successful rounds: $ok of 3"
+          [ "$ok" -gt 0 ] || { echo "::error title=Lamp database did not answer::The project exists but did not answer. If it shows as paused in Supabase, press Restore project."; exit 1; }
