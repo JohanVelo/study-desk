@@ -19,10 +19,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Noto+Serif+Hebrew:wght@400;600&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
-<link rel="stylesheet" href="app.css?v=20261211011020">
+<link rel="stylesheet" href="app.css?v=20261212010751">
 <script>window.LAMP_CONFIG={"url": "https://pplkhksununielfnatcq.supabase.co", "key": "sb_publishable_DT7oc8y_Sn_9i7Sm_rRE_Q_qjitJ18L"};</script>
 <script src="supabase.js"></script>
-<script src="app.js?v=20261211011020"></script>
+<script src="app.js?v=20261212010751"></script>
 </head>
 <body>
 <style>
@@ -1825,6 +1825,12 @@ input[type=checkbox]:not([switch]){-webkit-appearance:none;appearance:none;flex:
 input[type=checkbox]:not([switch])::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15),0 1px 1px rgba(0,0,0,.16);transition:transform .3s var(--expo)}
 input[type=checkbox]:not([switch]):checked{background:var(--ok)}
 input[type=checkbox]:not([switch]):checked::after{transform:translateX(20px)}
+.gsm-r{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.gsm-rb{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;font-size:.88rem}
+.gsm-rb b{font-weight:700;color:var(--muted)}.gsm-rb.on{border-color:var(--gold);background:var(--gold-soft)}.gsm-rb.on b{color:var(--ink)}
+.gsm-rn{align-items:center;font-size:.9rem}.gsm-rc{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:var(--sunk);font-weight:600}
+/* v79 feel: like iOS, the pressed switch knob stretches smoothly instead of jumping (motion on only) */
+@media (prefers-reduced-motion:no-preference){input[type=checkbox]:not([switch])::after{transition:transform .3s var(--expo),width .2s var(--ease)}}
 input[type=checkbox]:not([switch]):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 input[type=checkbox]:not([switch]):active::after{width:31px}
 input[type=checkbox]:not([switch]):checked:active::after{transform:translateX(16px)}
@@ -3967,7 +3973,7 @@ function openSermon(id){const had=!!(id&&state.sn?.[id]);if(!had)id="s"+Date.now
     const now=new Date().toISOString();v.at=v.at||now;v.u=now;const rec={...v};if(v.qs.length)rec.qs=v.qs.map(q=>({...q}));else delete rec.qs;state.sn[id]=rec;queue({sn:{[id]:{...rec}}});snShare(id,rec);return true};
   const st=m=>{const e=$("#snS");if(e)e.textContent=m};
   const link=()=>{const box=$("#snRl");if(!box)return;const r=(v.ref||"").trim(),p=snRef(r);
-    box.innerHTML=p?`<button class="btn sm ghost" id="snGo">${I.open}<span>Read ${esc(bookName(p.b))} ${p.c}${p.v?":"+p.v:""}</span></button>`:r?`<p class="muted sn-hint">Type a book and chapter, like John 4, to get a link to read it.</p>`:"";
+    box.innerHTML=p?`<button class="btn sm ghost" id="snGo">${I.open}<span>Read ${esc(p.b==="PSA"?"Psalm":bookName(p.b))} ${p.c}${p.v?":"+p.v:""}</span></button>`:r?`<p class="muted sn-hint">Type a book and chapter, like John 4, to get a link to read it.</p>`:"";
     const g=$("#snGo");if(g)g.onclick=()=>{read();dirty=true;commit();$("#scrim")?.remove();openPassage(passFor(p.b,p.c),false,p.v||0)}};
   link();
   $("#sn_sh")?.addEventListener("change",e=>{v.sh=e.target.checked||undefined;if(!v.sh)delete v.sh;dirty=true;if(snHas(v)||state.sn[id]){commit();st(v.sh?"Shared with your group.":"Not shared. Only you can see these notes.");const d=$("#snDel");if(d)d.hidden=false}else st(v.sh?"Will be shared once you write something.":"Saves as you type.");buzz(8)});
@@ -4021,15 +4027,24 @@ function snShare(id,v){if(!G.on||G.ro)return;const has=!!mine().sm?.[id];
 function smList(){const L=[];for(const uid of members())for(const [k,x] of Object.entries(G.people[uid]?.sm||{}))if(x&&x.d&&snDays(x.d)<=SM_DAYS&&snDays(x.d)>=0&&(x.t||x.ref||x.body||x.act||(Array.isArray(x.qs)&&x.qs.length)))L.push({uid,k,...x});
   return L.sort((a,b)=>String(b.d).localeCompare(String(a.d))||String(b.at||"").localeCompare(String(a.at||"")))}
 const smQs=x=>Array.isArray(x?.qs)?x.qs.filter(q=>typeof q==="string"&&q.trim()).slice(0,8):[];
+/* v79: react to a friend's shared sermon notes (like YouVersion's and church apps' reactions on shared notes, and Slack's emoji reactions): one reaction per person, saved on my own gm doc as smr["<owner>:<key>"] */
+const SMR=[["a","🙏","Amen"],["h","❤️","Blessed by this"],["i","💡","Helpful"]];
+const smrOf=(id,key)=>{const v=G.people[id]?.smr?.[key];return typeof v==="string"&&SMR.some(r=>r[0]===v)?v:null};
+const smrCount=(key,r)=>members().filter(id=>smrOf(id,key)===r).length;
+function smrRow(x){const key=x.uid+":"+x.k,me=x.uid===myKey(),mine=smrOf(myKey(),key),tot=SMR.reduce((a,r)=>a+smrCount(key,r[0]),0);
+  if(me||(G.ro&&G.on)){if(!tot)return me?`<p class="gsm-r gsm-rn muted">No reactions yet.</p>`:"";
+    const who=members().filter(id=>id!==myKey()&&smrOf(id,key)).map(pfirst);
+    return `<p class="gsm-r gsm-rn">${SMR.filter(r=>smrCount(key,r[0])).map(r=>`<span class="gsm-rc" title="${esc(r[2])}"><span aria-hidden="true">${r[1]}</span> ${smrCount(key,r[0])}<span class="sr"> ${esc(r[2])}</span></span>`).join("")}${me&&who.length?`<span class="muted">${esc(who.length>3?who.slice(0,3).join(", ")+` and ${who.length-3} more`:who.join(", ").replace(/, ([^,]*)$/," and $1"))} reacted</span>`:""}</p>`}
+  return `<div class="gsm-r" role="group" aria-label="React to these notes">${SMR.map(([r,e,l])=>{const n=smrCount(key,r),on=mine===r;return `<button class="gsm-rb${on?" on":""}" data-smr="${esc(key)}" data-r="${r}" aria-pressed="${on}"><span aria-hidden="true">${e}</span><span>${esc(l)}</span>${n?`<b>${n}</b>`:""}</button>`}).join("")}</div>`}
 const smCopied=(uid,k)=>Object.values(state.sn||{}).some(x=>x&&x.src===uid+":"+k);
 function smCard(x,open){const me=x.uid===myKey(),p=snRef(x.ref),sub=[x.t&&x.ref?x.ref:"",x.who].filter(Boolean).join(" · ");
   return `<details class="card gsm-c" data-smk="${esc(x.uid+":"+x.k)}"${open?" open":""}><summary><span class="gsm-face" aria-hidden="true">${face(x.uid,"sm")}</span><span class="gsm-s"><span class="sn-date">${esc(snFmt(x.d))} · ${esc(me?"You":pname(x.uid))}</span><b class="sn-ti">${esc((x.t||"").trim()||(x.ref||"").trim()||"Sermon notes")}</b>${sub?`<span class="sn-sub">${esc(sub)}</span>`:""}</span>${I.chev}</summary>
     <div class="gsm-in">${x.act?`<div class="gsm-act"><span class="kicker">One thing to live out</span><p>${esc(x.act)}</p></div>`:""}${x.body?`<p class="gsm-b">${esc(x.body)}</p>`:""}${smQs(x).length?`<div class="gsm-qs"><span class="kicker">Questions to look into</span><ul>${smQs(x).map(q=>`<li>${esc(q)}</li>`).join("")}</ul></div>`:""}
-    <div class="gsm-btns">${p?`<button class="btn sm ghost" data-smread="${p.b}.${p.c}.${p.v||0}">${I.open}<span>Read ${esc(bookName(p.b))} ${p.c}${p.v?":"+p.v:""}</span></button>`:""}${me?`<button class="btn sm ghost" data-smmine="${esc(x.k)}">${I_PEN}<span>Edit your notes</span></button>`:smCopied(x.uid,x.k)?`<span class="gsm-have">${I.check}<span>In your journal</span></span>`:`<button class="btn sm ghost" data-smsave="${esc(x.uid+":"+x.k)}">${I_PLUS}<span>Save to my journal</span></button>`}</div></div></details>`}
+    <div class="gsm-btns">${p?`<button class="btn sm ghost" data-smread="${p.b}.${p.c}.${p.v||0}">${I.open}<span>Read ${esc(p.b==="PSA"?"Psalm":bookName(p.b))} ${p.c}${p.v?":"+p.v:""}</span></button>`:""}${me?`<button class="btn sm ghost" data-smmine="${esc(x.k)}">${I_PEN}<span>Edit your notes</span></button>`:smCopied(x.uid,x.k)?`<span class="gsm-have">${I.check}<span>In your journal</span></span>`:`<button class="btn sm ghost" data-smsave="${esc(x.uid+":"+x.k)}">${I_PLUS}<span>Save to my journal</span></button>`}</div>${smrRow(x)}</div></details>`}
 function paintSm(){const el=$("#gSm");if(!el)return;const L=G.on?smList():[];
   if(!L.length){el.hidden=true;el.innerHTML="";return}
   const was=new Set([...el.querySelectorAll("details[open]")].map(d=>d.dataset.smk)),first=!el.childElementCount;
-  if(el.contains(document.activeElement)&&el.childElementCount&&el.dataset.n===String(L.length))return;
+  if(el.contains(document.activeElement)&&el.childElementCount&&el.dataset.n===String(L.length)){smrRefresh(el,L);return}
   el.hidden=false;el.dataset.n=L.length;
   el.innerHTML=`<div class="ghead2"><h2 id="gSmH">Sermon notes from the group</h2><p class="muted">${L.length===1?"One person has":`${L.length} notes have been`} shared in the last two weeks. Missed church? Catch up here.</p></div>${L.map((x,i)=>smCard(x,first?i===0:was.has(x.uid+":"+x.k))).join("")}`;
   el.querySelectorAll("[data-smread]").forEach(b=>b.onclick=e=>{e.preventDefault();const [bk,c,vn]=b.dataset.smread.split(".");openPassage(passFor(bk,+c),false,+vn)});
@@ -4038,7 +4053,19 @@ function paintSm(){const el=$("#gSm");if(!el)return;const L=G.on?smList():[];
     const id="s"+Date.now().toString(36),now=new Date().toISOString(),v={d:x.d,t:x.t||"",ref:x.ref||"",who:x.who||"",body:x.body||"",act:x.act||"",src:uid+":"+k,from:pname(uid),at:now,u:now};const qs=smQs(x).map(t=>({t:t.slice(0,160)}));if(qs.length)v.qs=qs;
     state.sn[id]=v;queue({sn:{[id]:v}});burst(b,12);buzz(12);toast(`Saved to your journal. ${x.act?"The one thing will come back on Today.":""}`.trim());
     const s2=document.createElement("span");s2.className="gsm-have";s2.innerHTML=`${I.check}<span>In your journal</span>`;b.replaceWith(s2)});
-  el.querySelectorAll("details").forEach(d=>d.querySelector("summary").addEventListener("click",()=>buzz(6)))}
+  el.querySelectorAll("details").forEach(d=>d.querySelector("summary").addEventListener("click",()=>buzz(6)));
+  el.querySelectorAll("[data-smr]").forEach(b=>b.onclick=()=>smrTap(b))}
+/* focus is inside the list (so it isn't redrawn): still bring reaction counts up to date, leaving the row with focus alone */
+function smrRefresh(el,L){for(const x of L){const d=el.querySelector(`details[data-smk="${CSS.escape(x.uid+":"+x.k)}"]`),row=d?.querySelector(".gsm-r");
+    if(!d||row?.contains(document.activeElement))continue;const tmp=document.createElement("div");tmp.innerHTML=smrRow(x);const nr=tmp.firstElementChild;
+    if(row&&nr){if(row.outerHTML===nr.outerHTML)continue;row.replaceWith(nr)}else if(row)row.remove();else if(nr)d.querySelector(".gsm-btns")?.after(nr);else continue;
+    d.querySelectorAll("[data-smr]").forEach(b=>b.onclick=()=>smrTap(b))}}
+function smrTap(b){const key=b.dataset.smr,r=b.dataset.r,on=smrOf(myKey(),key)!==r,owner=key.slice(0,key.indexOf(":"));
+  gWrite({smr:{[key]:on?r:null}},1);const me=G.people[myKey()];if(me){me.smr=me.smr||{};me.smr[key]=on?r:null}
+  const row=b.closest(".gsm-r"),card=b.closest("details"),x=smList().find(y=>y.uid+":"+y.k===key);if(row&&x){const tmp=document.createElement("div");tmp.innerHTML=smrRow(x);row.replaceWith(tmp.firstElementChild)}
+  const nb=card?.querySelector(`[data-smr][data-r="${r}"]`);if(nb){nb.onclick=()=>smrTap(nb);nb.focus({preventScroll:true});card.querySelectorAll("[data-smr]").forEach(o=>o.onclick=()=>smrTap(o));
+    if(on&&!reduced()){nb.animate([{scale:1},{scale:1.14},{scale:1}],{duration:320,easing:"cubic-bezier(.34,1.56,.64,1)",id:"smrPop"});burst(nb.querySelector("span"),8)}}
+  buzz(on?[10,30,10]:8);if(on)toast(`${SMR.find(y=>y[0]===r)[2]}: ${pfirst(owner)} will see it on their notes.`)}
 
 /* ===== v51: Your Bible (like Bible-tracker apps): every chapter you've read, path days plus chapters ticked at the end of the reader (state.rc["BOOK.ch"] = {u}, null = unticked) ===== */
 const rcKey=p=>`${p.book}.${p.ch}`;
@@ -6327,6 +6354,8 @@ function openSettings(){
 }
 
 let hapEl=null;
+/* v79 feel: every settings-style switch gives a soft tick when it changes (the hidden iOS haptic switch is [switch], so it is skipped) */
+document.addEventListener("change",e=>{const t=e.target;if(t?.matches?.('input[type=checkbox]:not([switch])'))buzz(6)},true);
 function buzz(ms){try{if(reduced()||state.settings.haptics===false)return;if(navigator.vibrate){navigator.vibrate(ms);return}
   if(/iPhone|iPad/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent))){if(!hapEl){hapEl=document.createElement("label");hapEl.setAttribute("aria-hidden","true");hapEl.style.cssText="position:fixed;left:-200px;top:0;width:1px;height:1px;opacity:0;pointer-events:none";hapEl.innerHTML='<input type="checkbox" switch tabindex="-1">';document.body.appendChild(hapEl)}hapEl.click()}}catch(e){}}
 let chimeCtx=null;
