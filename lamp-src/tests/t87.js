@@ -109,7 +109,7 @@ for(const [w,h,cs] of [[390,844,'light'],[1440,900,'dark'],[390,844,'dark'],[144
   ok(/Hide these answered prayers/.test(await p.getAttribute('#anX','aria-label')),'the X says what it hides');
   await p.evaluate(()=>{delete G.people.u_b.pr.b1;paintAn()});await p.waitForTimeout(300);
   ok(/Sarah’s prayer was answered/.test(await an(p)),'one named: "Sarah’s prayer was answered" '+(await an(p)).slice(0,80));
-  await p.tap('#anX');await p.waitForTimeout(500);ok(!(await p.$('#anCard')),'X hides it');
+  await p.tap('#anX');await p.waitForTimeout(900);ok(!(await p.$('#anCard')),'X hides it');
   await p.reload();await p.waitForTimeout(2200);
   await p.evaluate(()=>{delete G.people.u_b.pr.b1;paintAn()});await p.waitForTimeout(300);ok(!(await p.$('#anCard')),'after a reload it stays hidden');
   await p.evaluate(()=>{G.people.u_b.pr.b1={t:'Healing for my back',anon:true,at:'2026-11-15T08:00:00Z',ans:new Date().toISOString()};paintAn()});await p.waitForTimeout(300);

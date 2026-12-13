@@ -53,7 +53,7 @@ for(const [w,h,cs] of [[390,844,'light'],[1440,900,'dark'],[390,844,'dark'],[144
  ok(!(await card(p)),'empty journal: no card');ok(!errs.length,'no errors (empty)');await ctx.close()}
 // motion on: fades away
 {const {ctx,p,errs}=await open({w:390,h:844,cs:'light',now:NOW,rm:'no-preference'});await p.click('#otdX');await p.waitForTimeout(60);
- ok(await p.evaluate(()=>document.querySelector('#otd')?.classList.contains('otd-out')),'motion on: the card fades out');await p.waitForTimeout(500);ok(await p.evaluate(()=>!document.querySelector('#otd')),'then it is gone');ok(!errs.length,'no errors (motion)');await ctx.close()}
+ ok(await p.evaluate(()=>document.querySelector('#otd')?.classList.contains('otd-out')),'motion on: the card fades out');await p.waitForTimeout(900);ok(await p.evaluate(()=>!document.querySelector('#otd')),'then it is gone');ok(!errs.length,'no errors (motion)');await ctx.close()}
 // ---- feel: each tab keeps its place ----
 for(const [w,h,sel] of [[390,844,'#tabBtns'],[1440,900,'#navBtns']]){const {ctx,p,errs}=await open({w,h,cs:'light',now:NOW});const tag=String(w);
  await p.click(`${sel} [data-v="learn"]`);await p.waitForTimeout(700);

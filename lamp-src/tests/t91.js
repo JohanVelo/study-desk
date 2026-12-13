@@ -44,7 +44,7 @@ for(const [w,h,cs,when,tag0] of [[390,844,'light','2026-11-22T15:00:00+02:00','s
  const ax=await axe(p,'#wkRev');ok(!ax.length,tag+' axe '+ax);
  ok(await p.evaluate(()=>document.querySelector('#wkRev .wkr-dots i').getAnimations().length>0||document.querySelector('#wkRev').classList.contains('wkr-in')),tag+' dots pop in');
  await shot(p,tag+'-1-week');
- if(w>800){await p.focus('#wkrX');await p.keyboard.press('Enter')}else await p.tap('#wkrX');await p.waitForTimeout(600);
+ if(w>800){await p.focus('#wkrX');await p.keyboard.press('Enter')}else await p.tap('#wkrX');await p.waitForFunction(()=>!document.querySelector('#wkRev'),null,{timeout:2500}).catch(()=>{});
  ok(!(await p.$('#wkRev'))&&(await p.evaluate(()=>localStorage.getItem('lamp-wkr-x')))==='2026-11-16',tag+' X hides it for that week');
  await p.reload();await p.waitForTimeout(2000);ok(!(await p.$('#wkRev')),tag+' still hidden after a reload');
  ok(!errs.length,tag+' no errors '+errs.join(' / '));await ctx.close()}

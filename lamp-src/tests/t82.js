@@ -51,7 +51,7 @@ for(const [w,h,cs] of [[390,844,'light'],[1440,900,'dark'],[390,844,'dark'],[144
  await p.evaluate(()=>document.querySelector('#pfCard').scrollIntoView({block:'center'}));await shot(p,tag+'-1-card');
  if(cs==='light'&&w<800){
   // hide, reload: stays hidden; someone new prays: it comes back
-  await p.click('#pfX');await p.waitForTimeout(500);ok(!(await p.$('#pfCard'))&&/comes back when someone new/.test(await txt(p,'#toast')),'X hides it with a toast');
+  await p.click('#pfX');await p.waitForTimeout(900);ok(!(await p.$('#pfCard'))&&/comes back when someone new/.test(await txt(p,'#toast')),'X hides it with a toast');
   await p.reload();await p.waitForTimeout(2200);ok(!(await p.$('#pfCard')),'after a reload it stays hidden');
   await p.evaluate(()=>{G.people.u_c.praying={'u_me:p2':true};paintPf()});await p.waitForTimeout(400);
   t=await pfT(p);ok(/3 people are praying for you/.test(t),'someone new prays: the card comes back '+t.slice(0,80));

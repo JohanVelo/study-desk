@@ -19,10 +19,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Noto+Serif+Hebrew:wght@400;600&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
-<link rel="stylesheet" href="app.css?v=20261212010751">
+<link rel="stylesheet" href="app.css?v=20261213011914">
 <script>window.LAMP_CONFIG={"url": "https://pplkhksununielfnatcq.supabase.co", "key": "sb_publishable_DT7oc8y_Sn_9i7Sm_rRE_Q_qjitJ18L"};</script>
 <script src="supabase.js"></script>
-<script src="app.js?v=20261212010751"></script>
+<script src="app.js?v=20261213011914"></script>
 </head>
 <body>
 <style>
@@ -312,6 +312,17 @@ p,li,figcaption,dd{text-wrap:pretty}
 .wkr-st div{display:flex;flex-direction:column}.wkr-st b{font:600 1.6rem/1.1 var(--f-display)}.wkr-st span{font-size:.82rem;color:var(--muted)}
 .wkr-g{display:flex;align-items:center;gap:6px;margin:0;font-weight:600}.wkr-g.ok{color:var(--ok,#2E8B57)}.wkr-g svg{width:18px;height:18px;flex:none}
 .wkr-up{display:flex;align-items:center;gap:6px;margin:6px 0 0;font-size:.9rem}.wkr-up svg{width:16px;height:16px;color:var(--gold);flex:none}
+.wkr-bud{margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--line)}.wkr-bud h3{margin:0 0 8px;font:600 1.05rem/1.3 var(--f-display)}
+.wkr-br{display:grid;grid-template-columns:minmax(0,72px) auto auto;justify-content:start;align-items:center;gap:10px;margin:6px 0}
+.wkr-bn{font-size:.85rem;font-weight:700;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wkr-br ol{list-style:none;display:flex;gap:4px;margin:0;padding:0}.wkr-br li{width:26px;display:flex;justify-content:center}
+.wkr-br i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:#1B140A}
+.wkr-br i svg{width:12px;height:12px;stroke-width:3}.wkr-br li.on i{border:2px solid var(--gold);color:var(--gold)}
+.wkr-br li.bo i{background:var(--gold);color:#1B140A;box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 30%,transparent)}
+.wkr-bc{font-weight:700;font-size:.95rem;min-width:1.2em;font-variant-numeric:tabular-nums}
+.wkr-bl{display:flex;align-items:center;gap:6px;margin:8px 0 10px;font-size:.92rem}.wkr-bl svg{width:16px;height:16px;color:var(--gold);flex:none}
+#wkrCz{min-height:44px}
+@media (prefers-reduced-motion:no-preference){.wkrev.wkr-in .wkr-br li.on i,.wkr-bud.wkr-bin li.on i{animation:wkrPop .42s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--i)*70ms + 360ms)}}
 .wkr-v{margin:14px 0;padding:0 0 0 12px;border-left:3px solid var(--gold)}.wkr-v p{margin:0;font:1.05rem/1.45 var(--f-display)}.wkr-v cite{display:block;margin-top:4px;font-style:normal;font-size:.8rem;color:var(--muted)}
 @media (prefers-reduced-motion:no-preference){.wkrev.wkr-in .wkr-dots i{animation:wkrPop .42s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--i)*70ms + 120ms)}.wkrev{transition:opacity .3s,scale .3s}.wkrev.otd-out{opacity:0;scale:.97}
   .wks-d li.now:not(.on) i{animation:wksCall 2.4s ease-in-out 1.2s 3}}
@@ -3914,7 +3925,7 @@ function otdCard(){let o;try{if(localStorage.getItem(OTD_K+hereDay()))return""}c
 function otdGo(g){if(g[0]==="p"){setView("journal");setTimeout(()=>jGo(g),60);return}jGo(g)}
 function wireOtd(){const c=$("#otd");if(!c)return;
   $("#otdX").onclick=()=>{try{localStorage.setItem(OTD_K+hereDay(),"1")}catch(e){}
-    toast("Hidden until tomorrow");const gone=()=>{c.remove()};if(reduced())return gone();c.classList.add("otd-out");setTimeout(gone,320)};
+    toast("Hidden until tomorrow");const gone=()=>{c.remove()};foldOut(c,gone)};
   c.querySelectorAll("[data-otd]").forEach(b=>b.onclick=()=>otdGo(b.dataset.otd))}
 
 /* ===== v46: sermon notes. Notes from church (date, passage, who preached, notes, one thing to live out) in state.sn, synced like prayers.
@@ -4007,10 +4018,10 @@ function snToday(){const day=hereDay(),L=snAll();
   const wd=new Date(v.d+"T12:00").toLocaleDateString("en-GB",{weekday:"long"});
   return card(`From ${esc(wd)}'s sermon`,"One thing to live out",`<p class="sn-act">${esc(v.act)}</p><p class="muted sn-csub">${esc(snTitle(v))}${v.who?" · "+esc(v.who):""}</p>`,`<div class="sn-cbtns"><button class="btn sm ghost" id="snCGo" data-sn="${esc(id)}">${I.open}<span>Open the notes</span></button></div>`,"Hide this reminder")}
 function wireSn(){const c=$("#snCard");if(!c)return;
-  const hide=(k,msg)=>{try{localStorage.setItem(SN_X+k,"1")}catch(e){}toast(msg);if(reduced())return c.remove();c.classList.add("otd-out");setTimeout(()=>c.remove(),320)};
+  const hide=(k,msg)=>{try{localStorage.setItem(SN_X+k,"1")}catch(e){}toast(msg);foldOut(c)};
   $("#snCX").onclick=()=>{const sun=new Date().getDay()===0,id=$("#snCGo")?.dataset.sn;hide(sun?"sun"+hereDay():id,sun?"Hidden until tomorrow":"Hidden. It won't come back for this sermon")};
   $("#snCGo").onclick=()=>openSermon($("#snCGo").dataset.sn||undefined);
-  const o=$("#snOff");if(o)o.onclick=()=>{setSetting("snSun",false);if(reduced())c.remove();else{c.classList.add("otd-out");setTimeout(()=>c.remove(),320)}toast("Lamp won't ask on Sundays. Sermon notes are still in Journal, Notes")}}
+  const o=$("#snOff");if(o)o.onclick=()=>{setSetting("snSun",false);foldOut(c);toast("Lamp won't ask on Sundays. Sermon notes are still in Journal, Notes")}}
 
 /* v66 feel: grow-as-you-write fallback for browsers without CSS field-sizing */
 if(!(window.CSS&&CSS.supports&&CSS.supports("field-sizing","content"))){
@@ -4165,7 +4176,7 @@ function pfToday(){const d=pfData(),x=new Set(pfXs());if(!d||!d.toks.some(t=>!x.
     ${d.reqs.length>3?`<p class="muted plt-more">And ${plural(d.reqs.length-3,"more request")}.</p>`:""}${G.ro?"":`<div class="ty-row" role="group" aria-label="Say thank you">${ppl.slice(0,4).map(tyBtn).join("")}</div>`}<div class="sn-cbtns"><button class="btn sm ghost" id="pfGo">${I.hand}<span>See the prayer wall</span></button></div></section></div>`}
 function wirePf(){const c=$("#pfCard");if(!c)return;
   $("#pfX").onclick=()=>{const d=pfData();const a=[...new Set([...pfXs(),...(d?d.toks:[])])].slice(-300);try{localStorage.setItem(PF_X,JSON.stringify(a))}catch(e){}
-    toast("Hidden. It comes back when someone new prays for you.");if(reduced())return c.remove();c.classList.add("otd-out");setTimeout(()=>c.remove(),320)};
+    toast("Hidden. It comes back when someone new prays for you.");foldOut(c)};
   $("#pfGo").onclick=()=>{buzz(8);G.sub="prayer";setView("group")}}
 function paintPf(){const s=$("#pfSlot");if(!s)return;const was=!!$("#pfCard"),fo=document.activeElement?.closest?.("#pfCard [data-tyto]")?.dataset.tyto;s.outerHTML=pfToday();wirePf();
   if(fo)document.querySelector(`#pfCard [data-tyto="${CSS.escape(fo)}"]`)?.focus({preventScroll:true});const c=$("#pfCard");if(c&&!was&&!reduced())c.classList.add("cz-in")}
@@ -4188,7 +4199,7 @@ function anToday(){const L=anIn();if(!L.length)return `<div id="anSlot"></div>`;
     ${L.length>3?`<p class="muted plt-more">And ${plural(L.length-3,"more")}.</p>`:""}<p class="an-v"><q>${esc(AN_V[0])}</q><small>${esc(AN_V[1])}</small></p><div class="sn-cbtns"><button class="btn sm ghost" id="anGo">${I.hand}<span>See the prayer wall</span></button></div></section></div>`}
 function wireAn(){const c=$("#anCard");if(!c)return;
   $("#anX").onclick=()=>{const a=[...new Set([...anXs(),...anIn().map(x=>x.tok)])].slice(-300);try{localStorage.setItem(AN_X,JSON.stringify(a))}catch(e){}
-    toast("Hidden. The next answered prayer will show here.");if(reduced())return c.remove();c.classList.add("otd-out");setTimeout(()=>c.remove(),320)};
+    toast("Hidden. The next answered prayer will show here.");foldOut(c)};
   $("#anGo").onclick=()=>{buzz(8);G.sub="prayer";setView("group")}}
 function paintAn(){const s=$("#anSlot");if(!s)return;const was=!!$("#anCard");s.outerHTML=anToday();wireAn();const c=$("#anCard");if(c&&!was&&!reduced())c.classList.add("cz-in")}
 function openCheer(id){if(!G.on||G.ro||!G.people[id]||id===myKey())return;const nm=pname(id),f=czFirst(id),cur=mine().cz?.[id];
@@ -4960,6 +4971,14 @@ function wireTeaser(){const t=$("#mTeaser");if(!t)return;const pv=ymShift(ymOf(n
 /* ===== v76: Your week (like Strava's weekly summary and Duolingo's weekly progress report): on Sunday from 14:00 the week so far, on Monday the week just gone.
    Worked out on the device from done, qt, notes, pl and ex; X hides it for that week (localStorage lamp-wkr-x = Monday key) ===== */
 const WKR_X="lamp-wkr-x",WKR_V=["So teach us to number our days, that we may present a heart of wisdom.","Psalm 90:12"],WKR_F=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+/* v80 feel: a hidden card fades, then folds its height away so the cards below glide up instead of jumping (like iOS list deletes); keyboard focus moves on to the next thing on the page */
+function foldNext(c){const q='a[href],button:not([disabled]),input:not([type=hidden]),textarea,select,[tabindex]:not([tabindex="-1"])';const all=[...document.querySelectorAll(q)].filter(e=>!c.contains(e)&&e.offsetParent&&!e.closest("[inert],[hidden]"));
+  return all.find(e=>c.compareDocumentPosition(e)&Node.DOCUMENT_POSITION_FOLLOWING&&e.closest("main,.view"))||all.reverse().find(e=>c.compareDocumentPosition(e)&Node.DOCUMENT_POSITION_PRECEDING&&e.closest("main,.view"))||null}
+function foldOut(c,done){const fin=()=>{const nx=c.contains(document.activeElement)?foldNext(c):null;if(done)done();else c.remove();if(nx)nx.focus({preventScroll:true})};
+  if(!c||!c.isConnected)return;if(reduced())return fin();c.classList.add("otd-out");
+  setTimeout(()=>{if(!c.isConnected)return;const cs=getComputedStyle(c),h=c.offsetHeight;c.style.overflow="hidden";
+    const a=c.animate([{height:h+"px",marginTop:cs.marginTop,marginBottom:cs.marginBottom,paddingTop:cs.paddingTop,paddingBottom:cs.paddingBottom,borderTopWidth:cs.borderTopWidth,borderBottomWidth:cs.borderBottomWidth},
+      {height:"0px",marginTop:"0px",marginBottom:"0px",paddingTop:"0px",paddingBottom:"0px",borderTopWidth:"0px",borderBottomWidth:"0px"}],{duration:280,easing:"cubic-bezier(.4,0,.2,1)",fill:"forwards",id:"fold"});a.onfinish=fin;a.oncancel=fin},300)}
 function wkrMon(now=new Date()){const d=new Date(now);d.setHours(12,0,0,0);const wd=(d.getDay()+6)%7;
   if(wd===6&&now.getHours()>=14){d.setDate(d.getDate()-6);return{mon:d,so:true}}
   if(wd===0){d.setDate(d.getDate()-7);return{mon:d,so:false}}return null}
@@ -4981,13 +5000,27 @@ function wkrCard(){if(monTeaser())return"";const w=wkrMon();if(!w)return"";const
     <div class="wkr-st">${st.map(([n,a,b])=>`<div><b data-wkn="${n}">${n}</b><span>${n===1?a:b}</span></div>`).join("")}</div>
     <p class="wkr-g${d.n>=g?" ok":""}">${d.n>=g?`${I.check}<span>Weekly goal met: ${d.n} of ${g} days</span>`:`<span>${d.n} of your ${g} days.${w.so?"":" This is a fresh week."}</span>`}</p>
     ${pv.n&&d.n>pv.n?`<p class="wkr-up">${I.spark}<span>${plural(d.n-pv.n,"more reading day")} than the week before</span></p>`:""}
+    <div id="wkrBud">${wkrBud(d)}</div>
     <blockquote class="wkr-v"><p>${WKR_V[0]}</p><cite>${WKR_V[1]}</cite></blockquote>
     <button class="btn sm" id="wkrShare">${I.send}Share my week</button></section>`}
+/* v80: your reading buddy's week beside yours (like Duolingo's Friend Streak and Strava's weekly comparisons with friends): only their shared reading days (gm rd), nothing else */
+function wkrBud(d){const b=buddyId();if(!b)return"";const R=G.people[b]?.rd||{};if(!Object.keys(R).length)return"";
+  const f=czFirst(b),th=d.ks.map(k=>!!R[k]),both=d.ks.filter((k,i)=>d.days[i]&&th[i]).length,tn=th.filter(Boolean).length,L=k=>k.map(i=>WKR_F[i]).join(", ").replace(/, ([^,]*)$/," and $1");
+  const row=(who,on,nm)=>`<div class="wkr-br"><span class="wkr-bn">${esc(nm)}</span><ol aria-hidden="true">${d.ks.map((k,i)=>`<li class="${on[i]?"on":""}${on[i]&&th[i]&&d.days[i]?" bo":""}" style="--i:${i}"><i>${on[i]?I.check:""}</i></li>`).join("")}</ol><b class="wkr-bc">${on.filter(Boolean).length}</b></div>`;
+  const myIdx=d.days.map((x,i)=>x?i:-1).filter(i=>i>=0),thIdx=th.map((x,i)=>x?i:-1).filter(i=>i>=0);
+  return `<div class="wkr-bud" role="group" aria-labelledby="wkrBudH"><h3 id="wkrBudH">You and ${esc(f)}</h3>
+    <p class="sr">You read on ${myIdx.length?L(myIdx):"no days"}. ${esc(f)} read on ${thIdx.length?L(thIdx):"no days"}.</p>
+    ${row("me",d.days,"You")}${row("b",th,f)}
+    <p class="wkr-bl">${both?`${I.group}<span>You both read on ${plural(both,"day")}${both===7?". Every day together!":""}</span>`:`<span>${tn?`${esc(f)} read on ${plural(tn,"day")}. No days together yet.`:`${esc(f)} hasn't read yet this week.`}</span>`}</p>
+    ${G.ro?"":`<button class="btn sm ghost" id="wkrCz" data-czto="${esc(b)}">${I_CZ}<span>Cheer ${esc(f)} on</span></button>`}</div>`}
+function paintWkrBud(){const s=$("#wkrBud"),w=wkrMon();if(!s||!w)return;const h=wkrBud(wkrData(w.mon));if((s._h??s.innerHTML)===h)return;s._h=h;const was=!!s.firstElementChild;
+  const fc=s.contains(document.activeElement)?document.activeElement.id:"";s.innerHTML=h;wireWkrBud();if(fc)(document.getElementById(fc)||$("#wkRev h2"))?.focus({preventScroll:true});if(!was&&h&&!reduced())s.firstElementChild.classList.add("wkr-bin")}
+function wireWkrBud(){} /* the Cheer button uses the page-wide [data-czto] handler */
 function wkrText(d){return `My week in Lamp (${wkrRange(d.ks)}): ${plural(d.ch,"chapter")} on ${plural(d.n,"day")}${d.qt?`, ${plural(d.qt,"quiet time")}`:""}. ${LAMP_URL}`}
 function wireWkr(){const c=$("#wkRev");if(!c)return;const w=wkrMon();if(!w)return;
   c.querySelectorAll("[data-wkn]").forEach(b=>countUp(b,+b.dataset.wkn));
-  if(!reduced())c.classList.add("wkr-in");
-  $("#wkrX").onclick=()=>{try{localStorage.setItem(WKR_X,hereDay(w.mon))}catch(e){}toast("Hidden. Your next week shows on Sunday afternoon.");if(reduced())return c.remove();c.classList.add("otd-out");setTimeout(()=>c.remove(),320)};
+  if(!reduced())c.classList.add("wkr-in");wireWkrBud();
+  $("#wkrX").onclick=()=>{try{localStorage.setItem(WKR_X,hereDay(w.mon))}catch(e){}toast("Hidden. Your next week shows on Sunday afternoon.");foldOut(c)};
   $("#wkrShare").onclick=async()=>{const t=wkrText(wkrData(w.mon));if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e?.name==="AbortError")return}}window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank","noopener")}}
 /* ===== v64: year in review ===== */
 const YR_M=["J","F","M","A","M","J","J","A","S","O","N","D"];
@@ -7150,7 +7183,7 @@ function gBody(anim){
 /* repaint only the live slots, never the inputs someone may be typing in */
 function gPaint(part){
   if(view==="today"&&$("#gTeaser"))$("#gTeaser").outerHTML=groupTeaser();
-  if(view==="today"){stepGroupRefresh();paintGrpRef(curDay());paintCz();paintAn();paintPf()}
+  if(view==="today"){stepGroupRefresh();paintGrpRef(curDay());paintCz();paintAn();paintPf();paintWkrBud()}
   gDots();if($("#meet"))meetPaint();
   if(view!=="group")return;
   gFaces();liveBanner();paintHere();paintRing();
