@@ -19,10 +19,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Noto+Serif+Hebrew:wght@400;600&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
-<link rel="stylesheet" href="app.css?v=20261213011914">
+<link rel="stylesheet" href="app.css?v=20261214010723">
 <script>window.LAMP_CONFIG={"url": "https://pplkhksununielfnatcq.supabase.co", "key": "sb_publishable_DT7oc8y_Sn_9i7Sm_rRE_Q_qjitJ18L"};</script>
 <script src="supabase.js"></script>
-<script src="app.js?v=20261213011914"></script>
+<script src="app.js?v=20261214010723"></script>
 </head>
 <body>
 <style>
@@ -261,6 +261,19 @@ h1,h2,h3,.kicker{text-wrap:balance}
 p,li,figcaption,dd{text-wrap:pretty}
 .scripture{hanging-punctuation:first}
 /* v64: year in review */
+.yr-vis{display:flex;flex-direction:column;gap:12px;min-width:0}.seg.yr-seg{align-self:flex-start;-webkit-mask-image:none;mask-image:none}
+.yr-days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 10px}
+@media (min-width:480px) and (max-width:719px){.yr-days{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.yd-m{display:flex;flex-direction:column;gap:5px;min-height:44px;padding:6px;margin:-6px;border:0;border-radius:12px;background:transparent;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.yd-m b{font-size:.78rem;font-weight:700;color:var(--muted)}.yd-m:not(:disabled):hover b{color:var(--ink)}
+.yd-m:focus-visible{outline:2px solid var(--accent);outline-offset:0}.yd-m.fut{cursor:default;opacity:.55}
+.yd-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.yd-g i,.yd-key i{aspect-ratio:1;border-radius:2.5px;background:var(--sunk)}.yd-g i.ydp{background:none}
+.yd-g i.ydr,.yd-key i.ydr{background:var(--gold)}.yd-g i.ydq,.yd-key i.ydq{background:color-mix(in srgb,var(--gold) 38%,var(--sunk))}
+.yd-g i.ydn{box-shadow:0 0 0 1.5px var(--accent)}.yd-g i.ydf{opacity:.45}
+.yd-key{display:flex;gap:14px;margin:0;font-size:.78rem;color:var(--muted)}.yd-key span{display:inline-flex;align-items:center;gap:5px}.yd-key i{display:inline-block;width:10px}
+#monCard{scroll-margin-top:84px}
+@media (prefers-reduced-motion:no-preference){.mrev.mr-land{animation:mrLand 1.6s ease-out}@keyframes mrLand{0%{box-shadow:var(--shadow),0 0 0 0 color-mix(in srgb,var(--gold) 0%,transparent)}25%{box-shadow:var(--shadow),0 0 0 6px color-mix(in srgb,var(--gold) 45%,transparent)}100%{box-shadow:var(--shadow),0 0 0 14px transparent}}}
 .yr-bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;align-items:end;height:168px;padding-top:4px}
 .yr-b{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:100%;min-width:0}
 .yr-b i{display:block;width:100%;max-width:26px;height:calc(6px + (100% - 44px)*var(--h));border-radius:7px 7px 4px 4px;background:var(--gold);transform-origin:bottom}
@@ -5042,13 +5055,26 @@ function yrBars(d){const now=new Date(),cy=now.getFullYear(),cm=now.getMonth(),m
   const said=d.ms.map((m,i)=>m.days?`${ymName(m.ym)} ${m.days}`:"").filter(Boolean);
   return `<div class="yr-bars" role="img" aria-label="Reading days each month: ${esc(said.length?said.join(", "):"none yet")}">${d.ms.map((m,i)=>{const fut=+d.y>cy||(+d.y===cy&&i>cm),now_=+d.y===cy&&i===cm;
     return `<div class="yr-b${fut?" fut":""}${now_?" now":""}${d.top===m?" top":""}" aria-hidden="true"><span class="yr-n">${m.days||""}</span><i style="--h:${(m.days/mx).toFixed(3)};--k:${i}"></i><b>${YR_M[i]}</b></div>`}).join("")}</div>`}
+/* v81: every day of the year at a glance (like GitHub's and Strava's year calendars, and Apple Fitness's month rings): 12 small months, a dot per day; tap a month to open it in Month in review */
+const YRV_K="lamp-yr-view";function yrView(){try{return localStorage.getItem(YRV_K)==="d"?"d":"m"}catch(e){return"m"}}
+function yrSeg(){const v=yrView();return `<div class="seg yr-seg" role="group" aria-label="Show the year as">${[["m","Months"],["d","Every day"]].map(([k,l])=>`<button type="button" data-yrs="${k}" aria-pressed="${v===k}"${v===k?' class="on"':""}>${l}</button>`).join("")}</div>`}
+function yrDays(d){const today=hereDay(),WD=["M","T","W","T","F","S","S"];
+  return `<div class="yr-days">${d.ms.map(m=>{const [y,mo]=m.ym.split("-").map(Number),n=new Date(y,mo,0).getDate(),lead=(new Date(y,mo-1,1).getDay()+6)%7,fut=m.ym+"-01">today;
+    let c="";for(let i=0;i<lead;i++)c+=`<i class="ydp"></i>`;
+    for(let i=1;i<=n;i++){const k=`${m.ym}-${String(i).padStart(2,"0")}`;c+=`<i class="${m.chDays.has(k)?"ydr":m.dset.has(k)?"ydq":""}${k===today?" ydn":""}${k>today?" ydf":""}"></i>`}
+    const nm=ymName(m.ym).split(" ")[0];
+    return `<button type="button" class="yd-m${fut?" fut":""}" data-yrm="${m.ym}" title="${esc(nm)}"${fut?" disabled":""}><b>${esc(nm.slice(0,3))}</b><span class="sr">${fut?", still to come":`, ${plural(m.days,"reading day")}. Open in Month in review`}</span><span class="yd-g" aria-hidden="true">${c}</span></button>`}).join("")}</div>
+    <p class="yd-key" aria-hidden="true"><span><i class="ydr"></i>Chapter read</span><span><i class="ydq"></i>Quiet time</span></p>`}
+function yrOpenMonth(ym){MR=ym;const mc=$("#monCard");if(!mc)return;mc.outerHTML=monthCard();wireMonth();const c=$("#monCard"),h=$("#mrH");buzz(8);
+  c.scrollIntoView({block:"start",behavior:reduced()?"auto":"smooth"});if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
+  if(!reduced()){c.classList.remove("mr-land");void c.offsetWidth;c.classList.add("mr-land");setTimeout(()=>c.classList.remove("mr-land"),1700)}}
 function yearCard(){const cy=new Date().getFullYear();if(!YR||YR>cy)YR=yrDefault();const y=YR,d=yearData(y),first=+monthFirst().slice(0,4);
   const extra=[[d.notes,"note","written"],[d.saved,"verse","saved"],[d.ans,"prayer","answered"],[d.ex,"evening Examen",""],[d.tp,"topic reading",""]].filter(x=>x[0]).map(([n,w,t])=>`<span class="chip">${plural(n,w)}${t?" "+t:""}</span>`).join("");
   const nm=d.books.map(bookName),bl=nm.length>6?nm.slice(0,5).join(", ")+` and ${nm.length-5} more`:nm.join(", ").replace(/, ([^,]*)$/," and $1");
   const topB=d.books.slice().sort((a,b)=>d.bc[b]-d.bc[a])[0];
   return `<section class="card mrev yrev" id="yrCard" aria-labelledby="yrH"><div class="mr-top"><div><div class="kicker">Year in review</div><h2 id="yrH">${y}${y===cy?` <small>so far</small>`:""}</h2></div>
     <div class="mr-nav"><button class="icon-btn" id="yrPrev" aria-label="Previous year"${y<=first?" disabled":""}>${I.left}</button><button class="icon-btn" id="yrNext" aria-label="Next year"${y>=cy?" disabled":""}>${I.right}</button></div></div>
-    ${d.any?`<div class="mr-body yr-body">${yrBars(d)}<div class="mr-side"><div class="mr-stats">${[[d.ch,d.ch===1?"Chapter":"Chapters"],[d.days,d.days===1?"Reading day":"Reading days"],[d.best,"Longest run"],[d.qt,d.qt===1?"Quiet time":"Quiet times"]].map(([n,l])=>`<div><b data-mrn="${n}">${n}</b><span>${l}</span></div>`).join("")}</div>
+    ${d.any?`<div class="mr-body yr-body"><div class="yr-vis">${yrSeg()}${yrView()==="d"?yrDays(d):yrBars(d)}</div><div class="mr-side"><div class="mr-stats">${[[d.ch,d.ch===1?"Chapter":"Chapters"],[d.days,d.days===1?"Reading day":"Reading days"],[d.best,"Longest run"],[d.qt,d.qt===1?"Quiet time":"Quiet times"]].map(([n,l])=>`<div><b data-mrn="${n}">${n}</b><span>${l}</span></div>`).join("")}</div>
       ${extra?`<div class="mr-chips">${extra}</div>`:""}
       ${d.top&&d.mon>1?`<p class="mr-books">Your fullest month was ${esc(ymName(d.top.ym))}, with ${plural(d.top.days,"reading day")}.</p>`:""}
       ${nm.length?`<p class="mr-books">You read in ${plural(nm.length,"book")}: ${esc(bl)}.${nm.length>1&&topB?` Most of all ${esc(bookName(topB))}, ${plural(d.bc[topB],"chapter")}.`:""}</p>`:""}
@@ -5062,7 +5088,12 @@ function wireYear(dir){const c=$("#yrCard");if(!c)return;
   $("#yrPrev").onclick=()=>mv(-1);$("#yrNext").onclick=()=>mv(1);$("#yrPlay")?.addEventListener("click",()=>openStory(+YR));
   $("#yrShare")?.addEventListener("click",async()=>{const t=yearText(yearData(YR));if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e?.name==="AbortError")return}}window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank","noopener")});
   c.querySelectorAll("[data-mrn]").forEach(b=>countUp(b,+b.dataset.mrn));
+  wireYrVis(c);
   if(dir)slideIn($("#yrCard .mr-body")||$("#yrCard .mr-empty"),dir)}
+function wireYrVis(c){c.querySelectorAll("[data-yrs]").forEach(b=>b.onclick=()=>{const v=b.dataset.yrs;if(v===yrView())return;try{localStorage.setItem(YRV_K,v)}catch(e){}wireYearVis2(c,v)});
+  c.querySelectorAll("[data-yrm]").forEach(b=>b.onclick=()=>yrOpenMonth(b.dataset.yrm))}
+function wireYearVis2(c,v){const vis=c.querySelector(".yr-vis");vis.innerHTML=yrSeg()+(v==="d"?yrDays(yearData(YR)):yrBars(yearData(YR)));buzz(6);vis.querySelector(`[data-yrs="${v}"]`)?.focus();wireYrVis(c);
+  if(!reduced())vis.children[1]?.animate([{opacity:0,translate:"0 6px"},{opacity:1,translate:"0 0"}],{duration:260,easing:"cubic-bezier(.16,1,.3,1)"})}
 function yrTeaserY(){const now=new Date(),m=now.getMonth(),dt=now.getDate();return m===11?now.getFullYear():m===0&&dt<=14?now.getFullYear()-1:null}
 function yrTeaser(){if(monTeaser())return"";const y=yrTeaserY();if(!y)return"";try{if(localStorage.getItem("lamp-yr-seen-"+y))return""}catch(e){}
   const d=yearData(y);if(!d.ch&&!d.days)return"";
