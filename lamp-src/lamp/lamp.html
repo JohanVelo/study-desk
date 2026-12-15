@@ -2857,6 +2857,12 @@ html:not(.plainbg) .view>div>.kicker:first-child{background:color-mix(in srgb,va
 /* v62 Advent together */
 .advg{margin-top:12px}.advg h3{font-family:var(--f-display);font-size:1.15rem;margin:2px 0 4px;text-wrap:balance}
 .advg>.rg-off{flex-basis:100%}.advg-n{margin:0 0 8px;color:var(--muted);font-size:.92rem}
+.gyr{padding:16px 18px;border:1px solid color-mix(in srgb,var(--gold) 38%,var(--line));background:linear-gradient(140deg,color-mix(in srgb,var(--gold) 13%,var(--surface)),var(--surface) 62%)}
+.gyr h3{font:600 1.35rem/1.2 var(--f-display);margin:2px 0 14px;text-wrap:balance}.gyr h3 small{font:500 .8rem var(--f-body);color:var(--muted)}
+.gyr .mr-stats{margin:0 0 14px}.gyr p{margin:0 0 10px;color:var(--muted);font-size:.95rem}.gyr-who{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:0 0 10px}.gyr-who p{margin:0}
+.gyr-v{font-style:italic;color:var(--ink)!important}.gyr-v cite{font-style:normal;color:var(--muted);font-size:.85rem;white-space:nowrap}
+.gyr-act{display:flex;gap:8px;flex-wrap:wrap}.gyr-act .btn{min-height:44px}
+@media (min-width:900px){.gyr .mr-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .advg-f{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .advg-f li{position:relative;display:inline-grid}.advg-f li:not(.on) .face{opacity:.45;filter:grayscale(.6)}
 .advg-f li.on i{position:absolute;right:-4px;bottom:-4px;width:15px;height:15px;border-radius:50%;background:#6E4BA3;color:#fff;display:grid;place-items:center;border:1.5px solid var(--surface)}
@@ -5068,7 +5074,9 @@ function wireYear(dir){const c=$("#yrCard");if(!c)return;
 function wireYrVis(c){c.querySelectorAll("[data-yrs]").forEach(b=>b.onclick=()=>{const v=b.dataset.yrs;if(v===yrView())return;try{localStorage.setItem(YRV_K,v)}catch(e){}wireYearVis2(c,v)});
   c.querySelectorAll("[data-yrm]").forEach(b=>b.onclick=()=>yrOpenMonth(b.dataset.yrm))}
 function wireYearVis2(c,v){const vis=c.querySelector(".yr-vis");vis.innerHTML=yrSeg()+(v==="d"?yrDays(yearData(YR)):yrBars(yearData(YR)));buzz(6);vis.querySelector(`[data-yrs="${v}"]`)?.focus();wireYrVis(c);
-  if(!reduced())vis.children[1]?.animate([{opacity:0,translate:"0 6px"},{opacity:1,translate:"0 0"}],{duration:260,easing:"cubic-bezier(.16,1,.3,1)"})}
+  if(reduced())return;const ms=v==="d"?vis.querySelectorAll(".yd-m"):[];
+  if(ms.length)ms.forEach((m,i)=>m.animate([{opacity:0,translate:"0 8px",scale:".96"},{opacity:1,translate:"0 0",scale:"1"}],{duration:320,delay:i*28,easing:"cubic-bezier(.16,1,.3,1)",fill:"backwards",id:"ydin"}));
+  else vis.children[1]?.animate([{opacity:0,translate:"0 6px"},{opacity:1,translate:"0 0"}],{duration:260,easing:"cubic-bezier(.16,1,.3,1)"})}
 function yrTeaserY(){const now=new Date(),m=now.getMonth(),dt=now.getDate();return m===11?now.getFullYear():m===0&&dt<=14?now.getFullYear()-1:null}
 function yrTeaser(){if(monTeaser())return"";const y=yrTeaserY();if(!y)return"";try{if(localStorage.getItem("lamp-yr-seen-"+y))return""}catch(e){}
   const d=yearData(y);if(!d.ch&&!d.days)return"";
@@ -7149,6 +7157,7 @@ function vGroup(){
   <div id="gRing"></div>
   <div id="gChal"></div>
   <div id="gAdv"></div>
+  <div id="gYr"></div>
   <div id="gBuddy"></div>
   <div id="gLive"></div>
   ${G.ro&&G.on?`<div class="gnote">${I.spark}<span>You can read everything here, but saving to the group needs your group leader to give you edit access. Your own reading still saves on this device.</span></div>`:""}
@@ -7915,7 +7924,7 @@ async function saveMeta(d,msg){if(!G.db){G.meta={...G.meta,...d};$("#scrim")?.re
 /* v62 feel: the reading ring shows first names (and a surname initial only when two first names match), so phones stop cutting names off */
 function shortName(id,ids){const full=pname(id).trim(),w=full.split(/\s+/),f=w[0]||full;if(w.length<2)return full;
   const clash=(ids||members()).some(o=>o!==id&&o!==myKey()&&pname(o).trim().split(/\s+/)[0]===f);return clash?`${f} ${w[w.length-1][0]}.`:f}
-function paintRing(){paintChal();paintAdvG();const el=$("#gRing");if(!el)return;if(!G.on){el.innerHTML="";return}if(!el.querySelector(".gring"))el._t0=Date.now();const firstPaint=Date.now()-(el._t0||0)<900;
+function paintRing(){paintChal();paintAdvG();paintGyr();const el=$("#gRing");if(!el)return;if(!G.on){el.innerHTML="";return}if(!el.querySelector(".gring"))el._t0=Date.now();const firstPaint=Date.now()-(el._t0||0)<900;
   ringShare();paintBuddy();
   const wk=ringWeek(),today=hereDay(),ti=wk.indexOf(today),ids=members(),n=Math.max(1,ids.length);
   const read=id=>wk.filter(k=>G.people[id].rd?.[k]);
@@ -8439,6 +8448,29 @@ function advShare(){if(!G.on||G.ro||state.settings.shareRead===false)return;cons
   for(const i of Object.keys(st)){const k=a.y+"-"+i;if(!have[k])patch[k]=true}
   for(const k of Object.keys(have))if(have[k]&&k.startsWith(a.y+"-")&&!st[k.slice(5)])patch[k]=null;
   if(Object.keys(patch).length)gWrite({av:patch})}
+/* v82: Our year together on the Group page (like Spotify Wrapped and Strava's year in sport, for the whole group): worked out from what members already share; December and 1 to 14 January */
+const GYR_V=["PSA.126.3","Psalm 126:3","The LORD has done great things for us; we are filled with joy."];
+function gyrData(y){const Y=String(y),inY=t=>typeof t==="string"&&t.slice(0,4)===Y,ids=members(),wk={},who=new Set();let ans=0,req=0,answ=0,news=0,prz=0;
+  for(const id of ids){const p=G.people[id]||{};
+    for(const [wid,qs] of Object.entries(p.aat||{}))for(const [q,t] of Object.entries(qs||{})){const a=p.ans?.[wid]?.[q];if(inY(t)&&typeof a==="string"&&a.trim()){ans++;wk[wid]=(wk[wid]||0)+1;who.add(id)}}
+    for(const r of Object.values(p.pr||{})){if(!r||typeof r!=="object")continue;if(inY(r.at)){req++;if(!r.anon)who.add(id)}if(inY(r.ans)){answ++;if(r.an)news++}}
+    for(const t of Object.values(p.pz||{}))if(inY(t)){prz++;who.add(id)}}
+  const top=Object.entries(wk).sort((a,b)=>b[1]-a[1])[0],tw=top&&ALLW.find(w=>w.id===top[0]);
+  return {y,ids,who:ids.filter(id=>who.has(id)),weeks:Object.keys(wk).length,ans,req,answ,news,prz,top:tw?{w:tw,n:top[1]}:null,any:ans+req>0}}
+function gyrText(d){const nm=G.meta.name||"our Bible study";return `Our ${d.y} in Lamp (${nm}): ${plural(d.weeks,"week")} studied together, ${plural(d.ans,"answer")} shared${d.req?`, ${plural(d.req,"prayer request")}`:""}${d.answ?` and ${plural(d.answ,"answered prayer")}`:""}. "${GYR_V[2]}" ${GYR_V[1]} ${LAMP_URL}`}
+function gyrHtml(d){const cy=new Date().getFullYear(),st=[[d.weeks,d.weeks===1?"Week studied":"Weeks studied"],[d.ans,d.ans===1?"Answer shared":"Answers shared"],[d.req,d.req===1?"Prayer request":"Prayer requests"],[d.answ,d.answ===1?"Prayer answered":"Prayers answered"]].filter((x,i)=>i<2||x[0]);
+  const w=d.who,me=myKey(),nm=id=>id===me?"You":pname(id);
+  return `<section class="card gyr" aria-labelledby="gyrH"><div class="kicker">Our year together</div><h3 id="gyrH">What we shared in ${d.y}${d.y===cy?` <small>so far</small>`:""}</h3>
+    <div class="mr-stats">${st.map(([n,l])=>`<div><b data-gyn="${n}">${n.toLocaleString("en-GB")}</b><span>${l}</span></div>`).join("")}</div>
+    ${w.length?`<div class="gyr-who"><ul class="advg-f">${w.slice(0,12).map(id=>`<li class="on"><span aria-hidden="true">${face(id,"sm")}</span><span class="sr">${esc(nm(id))}</span></li>`).join("")}${w.length>12?`<li class="more">+${w.length-12}</li>`:""}</ul><p>${w.length===1?"1 person":`${w.length} of you`} took part.</p></div>`:""}
+    ${d.top&&d.weeks>1?`<p>Your fullest week was ${esc(d.top.w.ref)}, “${esc(d.top.w.title)}”, with ${plural(d.top.n,"answer")}.</p>`:""}
+    ${d.answ?`<p>${d.answ===1?"One prayer was":`${d.answ} prayers were`} marked answered${d.news?`, ${d.news===d.answ?(d.news===1?"with":"all with"):`${d.news} with`} news of how God answered`:""}${d.prz?`, and the group praised God with them ${d.prz===1?"once":d.prz+" times"}`:""}.</p>`:""}
+    <p class="gyr-v">“${esc(GYR_V[2])}” <cite>${GYR_V[1]}</cite></p>
+    <div class="gyr-act"><button class="btn sm" id="gyrShare">${I.send}Share our year</button></div></section>`}
+function paintGyr(){const el=$("#gYr");if(!el)return;const y=yrTeaserY(),d=y&&G.on&&members().length>1?gyrData(y):null;
+  if(!d||!d.any){el.innerHTML="";el._h="";return}const h=gyrHtml(d);if(el._h===h)return;const first=!el._h,fa=document.activeElement,had=fa&&el.contains(fa)?fa.id:null;
+  el.innerHTML=h;el._h=h;$("#gyrShare").onclick=async()=>{const t=gyrText(gyrData(y));buzz(6);if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e?.name==="AbortError")return}}window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank","noopener")};
+  if(first)el.querySelectorAll("[data-gyn]").forEach(b=>countUp(b,+b.dataset.gyn));if(had)$("#"+had)?.focus({preventScroll:true})}
 function paintAdvG(){const el=$("#gAdv");if(!el)return;const a=advInfo();if(!G.on||!a||!a.day||members().length<2){el.innerHTML="";return}advShare();
   const fa=document.activeElement,fk=fa&&el.contains(fa)?focusKey(fa):null;
   const i=Math.min(25,a.day)-1,[,lbl,line]=ADV[i],k=a.y+"-"+i,ids=members(),me=!!advSt(a.key)[i],meOff=state.settings.shareRead===false;
