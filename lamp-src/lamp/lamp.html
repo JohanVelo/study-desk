@@ -5183,13 +5183,23 @@ async function shareMilestone(m){const c=document.createElement("canvas");c.widt
   const g=x.createRadialGradient(540,520,40,540,620,900);g.addColorStop(0,"#5A3F17");g.addColorStop(.45,"#2A1F12");g.addColorStop(1,"#120E09");x.fillStyle=g;x.fillRect(0,0,1080,1350);
   await fontsFor(['600 260px "Cormorant Garamond"','500 40px "Figtree"']);
   const disp=getComputedStyle(document.documentElement).getPropertyValue("--f-display")||"serif",ui=getComputedStyle(document.documentElement).getPropertyValue("--f-body")||"sans-serif";
-  x.textAlign="center";x.fillStyle="#F3DFA2";x.font=`600 300px ${disp}`;x.fillText(String(m.n),540,640);
+  x.textAlign="center";
+  if(m.rows){/* v83: a picture with up to four numbers (Our year together) */
+    x.fillStyle="rgba(243,223,162,.75)";x.font=`600 34px ${ui}`;x.letterSpacing="6px";x.fillText((m.k||"").toUpperCase(),540,190);x.letterSpacing="0px";
+    x.fillStyle="#F7F0E2";let fz=76,tt=m.t;x.font=`500 ${fz}px ${disp}`;while(fz>48&&x.measureText(tt).width>960){fz-=4;x.font=`500 ${fz}px ${disp}`}while(tt.length>4&&x.measureText(tt).width>960)tt=tt.slice(0,-2).trimEnd()+"…",tt=tt.replace(/…+$/,"…");x.fillText(tt,540,290);
+    m.rows.slice(0,4).forEach(([n,l],i)=>{const cx=i%2?770:310,cy=i<2?495:815;
+      x.fillStyle="rgba(243,223,162,.08)";x.beginPath();if(x.roundRect)x.roundRect(cx-215,cy-165,430,300,28);else x.rect(cx-215,cy-165,430,300);x.fill();
+      x.fillStyle="#F3DFA2";x.font=`600 150px ${disp}`;x.fillText(Number(n).toLocaleString("en-GB"),cx,cy+5);
+      x.fillStyle="rgba(243,223,162,.75)";x.font=`600 28px ${ui}`;x.letterSpacing="4px";x.fillText(String(l).toUpperCase(),cx,cy+100);x.letterSpacing="0px"});
+  }else{
+  x.fillStyle="#F3DFA2";x.font=`600 300px ${disp}`;x.fillText(String(m.n),540,640);
   x.fillStyle="rgba(243,223,162,.75)";x.font=`600 40px ${ui}`;x.letterSpacing="6px";x.fillText(m.unit.toUpperCase(),540,770);x.letterSpacing="0px";
-  x.fillStyle="#F7F0E2";x.font=`500 64px ${disp}`;x.fillText(m.t,540,860);
-  x.fillStyle="rgba(247,240,226,.7)";x.font=`italic 400 42px ${disp}`;x.fillText("“Your word is a lamp to my feet",540,1000);x.fillText("and a light to my path.”",540,1060);x.font=`500 34px ${ui}`;x.fillText(MS_VERSE[1]+"  ·  Lamp",540,1230);
-  const blob=canvasBlob(c,"image/png");const file=new File([blob],"lamp-milestone.png",{type:"image/png"});
+  x.fillStyle="#F7F0E2";x.font=`500 64px ${disp}`;x.fillText(m.t,540,860)}
+  const vv=m.v||["“Your word is a lamp to my feet","and a light to my path.”",MS_VERSE[1]];
+  const vy=m.rows?1040:1000;x.fillStyle="rgba(247,240,226,.7)";x.font=`italic 400 42px ${disp}`;x.fillText(vv[0],540,vy);x.fillText(vv[1],540,vy+60);x.font=`500 34px ${ui}`;x.fillText(vv[2]+"  ·  Lamp",540,1240-(m.rows?0:10));
+  const fn=m.f||"lamp-milestone.png",blob=canvasBlob(c,"image/png");const file=new File([blob],fn,{type:"image/png"});
   try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],text:m.s||`${m.t} on Lamp`});return}}catch(e){if(e?.name==="AbortError")return}
-  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="lamp-milestone.png";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("Picture saved")}
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("Picture saved")}
 
 /* ================= My prayers: a private list and the answers ================= */
 const plOpen=()=>Object.entries(state.pl||{}).filter(([,p])=>p&&p.t&&!p.ans).sort((a,b)=>String(b[1].at).localeCompare(String(a[1].at)));
@@ -8466,11 +8476,17 @@ function gyrHtml(d){const cy=new Date().getFullYear(),st=[[d.weeks,d.weeks===1?"
     ${d.top&&d.weeks>1?`<p>Your fullest week was ${esc(d.top.w.ref)}, “${esc(d.top.w.title)}”, with ${plural(d.top.n,"answer")}.</p>`:""}
     ${d.answ?`<p>${d.answ===1?"One prayer was":`${d.answ} prayers were`} marked answered${d.news?`, ${d.news===d.answ?(d.news===1?"with":"all with"):`${d.news} with`} news of how God answered`:""}${d.prz?`, and the group praised God with them ${d.prz===1?"once":d.prz+" times"}`:""}.</p>`:""}
     <p class="gyr-v">“${esc(GYR_V[2])}” <cite>${GYR_V[1]}</cite></p>
-    <div class="gyr-act"><button class="btn sm" id="gyrShare">${I.send}Share our year</button></div></section>`}
+    <div class="gyr-act"><button class="btn sm" id="gyrShare">${I.send}Share our year</button><button class="btn sm" id="gyrPic">${I_PIC_G}Share as a picture</button></div></section>`}
+const I_PIC_G=`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>`;
+function gyrPic(d){const st=[[d.weeks,d.weeks===1?"Week studied":"Weeks studied"],[d.ans,d.ans===1?"Answer shared":"Answers shared"],[d.req,d.req===1?"Prayer request":"Prayer requests"],[d.answ,d.answ===1?"Prayer answered":"Prayers answered"]].filter((x,i)=>i<2||x[0]);
+  return {rows:st,k:`Our year together · ${d.y}`,t:G.meta.name||"Our Bible study",v:["“The LORD has done great things for us;","we are filled with joy.”",GYR_V[1]],f:`lamp-our-${d.y}.png`,s:gyrText(d)}}
 function paintGyr(){const el=$("#gYr");if(!el)return;const y=yrTeaserY(),d=y&&G.on&&members().length>1?gyrData(y):null;
   if(!d||!d.any){el.innerHTML="";el._h="";return}const h=gyrHtml(d);if(el._h===h)return;const first=!el._h,fa=document.activeElement,had=fa&&el.contains(fa)?fa.id:null;
   el.innerHTML=h;el._h=h;$("#gyrShare").onclick=async()=>{const t=gyrText(gyrData(y));buzz(6);if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e?.name==="AbortError")return}}window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank","noopener")};
-  if(first)el.querySelectorAll("[data-gyn]").forEach(b=>countUp(b,+b.dataset.gyn));if(had)$("#"+had)?.focus({preventScroll:true})}
+  $("#gyrPic").onclick=async e=>{const b=e.currentTarget;if(b.dataset.busy)return;b.dataset.busy=1;b.setAttribute("aria-busy","true");buzz(6);try{await shareMilestone(gyrPic(gyrData(y)))}finally{delete b.dataset.busy;b.removeAttribute("aria-busy")}};
+  if(first){el.querySelectorAll("[data-gyn]").forEach(b=>countUp(b,+b.dataset.gyn));
+    if(!reduced())el.querySelectorAll(".gyr-who li").forEach((li,i)=>li.animate([{opacity:0,scale:".4"},{opacity:1,scale:"1.12",offset:.7},{opacity:1,scale:"1"}],{duration:420,delay:250+i*70,easing:"cubic-bezier(.34,1.56,.64,1)",fill:"backwards",id:"gyrf"}))}
+  if(had)$("#"+had)?.focus({preventScroll:true})}
 function paintAdvG(){const el=$("#gAdv");if(!el)return;const a=advInfo();if(!G.on||!a||!a.day||members().length<2){el.innerHTML="";return}advShare();
   const fa=document.activeElement,fk=fa&&el.contains(fa)?focusKey(fa):null;
   const i=Math.min(25,a.day)-1,[,lbl,line]=ADV[i],k=a.y+"-"+i,ids=members(),me=!!advSt(a.key)[i],meOff=state.settings.shareRead===false;
