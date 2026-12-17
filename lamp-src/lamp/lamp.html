@@ -1088,8 +1088,21 @@ html[data-dir="back"]::view-transition-old(root){animation-name:vtOutBack}
 .sres{display:flex;flex-direction:column;gap:6px;max-height:min(60vh,520px);overflow:auto}
 .sres button{display:block;width:100%;text-align:left;border:1px solid transparent;background:var(--bg);border-radius:12px;padding:10px 14px;line-height:1.45}
 @media (hover:hover){.sres button:hover{border-color:var(--accent)}}
-.sres b{display:block;color:var(--gold);font-size:.85rem}
+.sres b{display:block;color:var(--gold);color:color-mix(in srgb,var(--gold) 78%,var(--ink));font-size:.85rem}
 .sres mark{background:var(--gold-soft);color:var(--ink);border-radius:3px;padding:0 1px}
+.sscope{position:relative;display:inline-flex;padding:4px;border-radius:12px;background:var(--sunk);gap:4px;align-self:flex-start;margin:2px 0 4px}
+.sscope button{position:relative;z-index:1;border:0;background:none;padding:8px 14px;min-height:44px;border-radius:9px;font-weight:600;font-size:.92rem;color:var(--muted)}
+.sscope button[aria-pressed="true"]{color:var(--ink)}
+.sscope i{position:absolute;top:4px;bottom:4px;left:0;border-radius:9px;background:var(--surface);box-shadow:var(--shadow);pointer-events:none;transition:transform .34s cubic-bezier(.32,.72,0,1),width .34s cubic-bezier(.32,.72,0,1)}
+.wbprog{display:flex;flex-direction:column;gap:8px;padding:10px 2px;color:var(--muted);font-size:.92rem}
+.wbbar{height:6px;border-radius:6px;background:var(--sunk);overflow:hidden}
+.wbbar>span{display:block;height:100%;width:0;background:var(--gold);border-radius:6px;transition:width .25s ease-out}
+.wbchips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 4px}
+.sres .wbchips button{display:inline-flex;width:auto;align-items:center;gap:6px;min-height:44px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:.86rem;font-weight:600;color:var(--ink);line-height:1.2}
+.sres .wbchips button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.wbchips small{font-weight:500;opacity:.75}
+.wbnote{font-size:.86rem;color:var(--muted);margin:2px 2px 0}
+@media (prefers-reduced-motion:reduce){.sscope i,.wbbar>span{transition:none}}
 .sres .grp{font-size:.76rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:8px 2px 2px}
 
 /* Reader */
@@ -6322,23 +6335,63 @@ function showChapters(c,close){
   $("#bkBack").onclick=()=>showBooks(close);
   box.querySelectorAll("[data-ch]").forEach(b=>b.onclick=()=>{close();openPassage(passFor(c,+b.dataset.ch),false,0)});
 }
+/* Whole-Bible search (v84): every verse of the BSB, loaded book by book and kept by the service worker */
+const WB={},WBL={};let WBP=null;
+const wbNorm=t=>t.toLowerCase().replace(/[‘’]/g,"'").replace(/[“”]/g,'"');
+function wbLoad(onProg){if(WBP)return WBP;let done=0;
+  WBP=(async()=>{const q=[...BCODES];const work=async()=>{while(q.length){const c=q.shift();const a=await loadBook("BSB",c);if(Array.isArray(a)){WB[c]=a;WBL[c]=a.map(ch=>(ch||[]).map(v=>wbNorm(v||"")))}done++;onProg&&onProg(done)}};
+    await Promise.all(Array.from({length:6},work));const miss=BCODES.filter(c=>!WB[c]);if(miss.length)WBP=null;return miss})();
+  return WBP}
+function wbFind(q){const out=[];for(const c of BCODES){const L=WBL[c];if(!L)continue;for(let i=0;i<L.length;i++){const ch=L[i];for(let j=0;j<ch.length;j++)if(ch[j].includes(q))out.push([c,i+1,j+1])}}return out}
+function wbHl(t,q){const i=wbNorm(t).indexOf(q);if(i<0)return esc(t);return esc(t.slice(0,i))+"<mark>"+esc(t.slice(i,i+q.length))+"</mark>"+esc(t.slice(i+q.length))}
+function srchIn(box){if(reduced())return;box.querySelectorAll(":scope>button,:scope>.grp,:scope>.wbchips").forEach((el,k)=>{if(k>13)return;el.animate([{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:260,delay:k*28,easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards",id:"srin"})})}
+function scopeInd(sc,anim){const on=sc.querySelector('[aria-pressed="true"]');let i=sc.querySelector("i");if(!i){i=document.createElement("i");i.setAttribute("aria-hidden","true");sc.prepend(i)}
+  if(!anim)i.style.transition="none";i.style.width=on.offsetWidth+"px";i.style.transform=`translateX(${on.offsetLeft}px)`;if(!anim){void i.offsetWidth;i.style.transition=""}}
 function openSearch(){
   $("#scrim")?.remove();
   $("#layer").insertAdjacentHTML("beforeend",`<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="srchH">
     <div style="display:flex;justify-content:space-between;align-items:center"><h2 id="srchH">Search the Bible</h2><button class="icon-btn" id="srchX" aria-label="Close search">${I.close}</button></div>
     <label for="srchQ" class="sr">Search words or names</label>
     <input id="srchQ" class="search" type="search" placeholder="Try shepherd, Moses, forgive or bread" autocomplete="off">
+    <div class="sscope" role="group" aria-label="Search in"><button data-scope="path" aria-pressed="${localStorage.getItem("lamp-srch-all")!=="1"}">Reading path</button><button data-scope="all" aria-pressed="${localStorage.getItem("lamp-srch-all")==="1"}">Whole Bible</button></div>
     <div class="sres" id="sres">${browseIntro()}</div>
   </div></div>`);
   const close=()=>$("#scrim")?.remove();
   $("#srchX").onclick=close;$("#scrim").onclick=e=>{if(e.target.id==="scrim")close()};
   const inp=$("#srchQ");inp.focus();wireBrowse(close);
+  const sc=$("#scrim .sscope");requestAnimationFrame(()=>scopeInd(sc,false));let wbBook=null,tok=0;
+  sc.querySelectorAll("[data-scope]").forEach(b=>b.onclick=()=>{const all=b.dataset.scope==="all";localStorage.setItem("lamp-srch-all",all?"1":"0");sc.querySelectorAll("[data-scope]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));scopeInd(sc,!reduced());wbBook=null;inp.placeholder=all?"Search every verse, Genesis to Revelation":"Try shepherd, Moses, forgive or bread";inp.oninput()});
+  if(localStorage.getItem("lamp-srch-all")==="1")inp.placeholder="Search every verse, Genesis to Revelation";
+  const wbRun=async(q,raw,jump,my)=>{const box=$("#sres");
+    const jumpH=jump?`<div class="grp">Go to</div><button data-jump="${jump.b}.${jump.c}.${jump.v||0}"><b>${esc(refName({book:jump.b,ch:jump.c}))}${jump.v?":"+jump.v:""}</b>Open this chapter in the reader</button>`:"";
+    let miss=[];
+    if(Object.keys(WB).length<66){box.innerHTML=jumpH+`<div class="wbprog" role="status"><span id="wbTxt">Getting the whole Bible ready… 0 of 66 books</span><div class="wbbar" role="progressbar" aria-label="Books ready" aria-valuemin="0" aria-valuemax="66" aria-valuenow="0"><span></span></div></div>`;
+      miss=await wbLoad(n=>{if(my!==tok)return;const tx=$("#wbTxt"),bar=$("#sres .wbbar");if(tx)tx.textContent=`Getting the whole Bible ready… ${n} of 66 books`;if(bar){bar.setAttribute("aria-valuenow",n);bar.firstElementChild.style.width=(n/66*100)+"%"}})}
+    if(my!==tok||!$("#sres"))return;
+    const note=miss.length?`<p class="wbnote" role="status">${miss.length===66?"The whole Bible isn't on this phone yet.":miss.length+" of 66 books aren't on this phone yet, so they weren't searched."} Connect to the internet and search again to add them. Lamp keeps them for next time.</p>`:"";
+    const hits=wbFind(q);const per={};hits.forEach(h=>per[h[0]]=(per[h[0]]||0)+1);const books=Object.keys(per);
+    if(wbBook&&!per[wbBook])wbBook=null;
+    const top=books.length>1?[...books].sort((a,b)=>per[b]-per[a]||BCODES.indexOf(a)-BCODES.indexOf(b)).slice(0,6).sort((a,b)=>BCODES.indexOf(a)-BCODES.indexOf(b)):[];
+    if(wbBook&&!top.includes(wbBook))top.push(wbBook);
+    const list=(wbBook?hits.filter(h=>h[0]===wbBook):hits);const shown=list.slice(0,100);
+    const nb=books.length;
+    box.innerHTML=jumpH+note+(hits.length?`<div class="grp">Verses · ${hits.length.toLocaleString("en-ZA")} in ${nb} book${nb===1?"":"s"}${list.length>100?", showing 100":""}</div>`
+      +(top.length?`<div class="wbchips" role="group" aria-label="Show one book"><button data-wbb="" aria-pressed="${!wbBook}">All</button>${top.map(c=>`<button data-wbb="${c}" aria-pressed="${wbBook===c}">${esc(bookName(c))} <small>${per[c]}</small></button>`).join("")}</div>`:"")
+      +shown.map(([c,ch,v])=>`<button data-wb="${c}.${ch}.${v}"><b>${esc(refName({book:c,ch}))}:${v}</b>${wbHl(WB[c][ch-1][v-1],q)}</button>`).join("")
+      :(miss.length===66?"":`<p class="muted">Nothing in the whole Bible for "${esc(raw)}". Try a shorter word or another spelling.</p>`));
+    box.scrollTop=0;
+    box.querySelector("[data-jump]")?.addEventListener("click",e=>{const [b,c,v]=e.currentTarget.dataset.jump.split(".");close();openPassage(passFor(b,+c),false,+v||0)});
+    box.querySelectorAll("[data-wb]").forEach(b=>b.onclick=()=>{const [c,ch,v]=b.dataset.wb.split(".");close();openPassage(passFor(c,+ch),false,+v)});
+    box.querySelectorAll("[data-wbb]").forEach(b=>b.onclick=()=>{wbBook=b.dataset.wbb||null;wbRun(q,raw,jump,tok)});
+    srchIn(box)};
   let t=null;
   inp.oninput=()=>{clearTimeout(t);t=setTimeout(async()=>{
-    const q=inp.value.trim().toLowerCase();const box=$("#sres");if(!box)return;
+    const q=inp.value.trim().toLowerCase();const box=$("#sres");if(!box)return;const my=++tok;
     if(q.length<2){box.innerHTML=q.length?`<p class="muted" style="font-size:.9rem">Type at least two letters.</p>`:browseIntro();wireBrowse(close);return}
     const jump=parseRef(inp.value);
+    if(localStorage.getItem("lamp-srch-all")==="1"){wbBook=null;return wbRun(wbNorm(inp.value.trim()),inp.value.trim(),jump,my)}
     if(!BIBLE){box.innerHTML=`<span class="thinking"><i></i><i></i><i></i> Loading the text…</span>`;await loadBible();}
+    if(my!==tok)return;
     const idx=buildIndex()||[];
     const chap=PLAN.filter(p=>(p.title+" "+p.sum+" "+refName(p)).toLowerCase().includes(q)).slice(0,8);
     const all=idx.filter(x=>x.l.includes(q));const verses=all.slice(0,60);
@@ -6347,6 +6400,7 @@ function openSearch(){
       ||`<p class="muted">Nothing found for "${esc(inp.value.trim())}". Try a shorter word.</p>`;
     box.querySelector("[data-jump]")?.addEventListener("click",e=>{const [b,c,v]=e.currentTarget.dataset.jump.split(".");close();openPassage(passFor(b,+c),false,+v||0)});
     box.querySelectorAll("[data-sday]").forEach(b=>b.onclick=()=>{close();const d=+b.dataset.sday;if(b.dataset.sv)openReader(d,false,+b.dataset.sv);else{state.selected=d;lsWrite();setView("today")}});
+    srchIn(box);
   },160)};
 }
 
