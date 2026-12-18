@@ -1,8 +1,8 @@
 /* Lamp offline support: the app opens without a connection, and Bible text you've read stays available. */
-const V = "lamp-20261217011005";
+const V = "lamp-20261218011226";
 const DATA = "lamp-data-v1"; // Bible text, art and word data never change, so they survive app updates
 // people and places are rebuilt now and then, so they live in the per-build cache, never the long-lived one
-const FRESH = /\/bib\/(people|places)\.json$/;
+const FRESH = /\/bib\/(people|places|wj)\.json$/;
 const SHELL = ["./", "index.html", "app.js", "app.css", "supabase.js", "manifest.webmanifest", "bible.json", "tests.json", "geo.json", "fun/bank.json", "icons/icon-192.png"];
 // this month's and next month's "A word for today", so an update while offline never leaves it blank
 const devo = () => { const m = new Date().getMonth(); return [m, (m + 1) % 12].map(x => `fun/me/${String(x + 1).padStart(2, "0")}.json`); };

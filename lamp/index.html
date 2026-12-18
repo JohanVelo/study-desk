@@ -19,16 +19,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Noto+Serif+Hebrew:wght@400;600&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
-<link rel="stylesheet" href="app.css?v=20261217011005">
+<link rel="stylesheet" href="app.css?v=20261218011226">
 <script>window.LAMP_CONFIG={"url": "https://pplkhksununielfnatcq.supabase.co", "key": "sb_publishable_DT7oc8y_Sn_9i7Sm_rRE_Q_qjitJ18L"};</script>
 <script src="supabase.js"></script>
-<script src="app.js?v=20261217011005"></script>
+<script src="app.js?v=20261218011226"></script>
 </head>
 <body>
 <style>
 /* Layout: side rail on wide screens, bottom tab bar on phones; one calm reading column (max 780px); a full-screen reader sheet for scripture. */
 :root{
   --bg:#F2F3EE;          /* limestone */
+  --wj:#A3262B;          /* words of Jesus */
   --surface:#FFFFFF;
   --sunk:#E8EAE2;
   --ink:#1D2420;         /* olive ink */
@@ -57,11 +58,11 @@
   --r:16px;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#111512;--surface:#191F1B;--sunk:#212823;--ink:#E8ECE4;--muted:#9AA59B;--line:#2D3530;
+  --bg:#111512;--surface:#191F1B;--sunk:#212823;--ink:#E8ECE4;--muted:#9AA59B;--line:#2D3530;--wj:#F0A097;
   --accent:#93ABEE;--accent-soft:#1F2840;--gold:#E2B758;--gold-soft:#33291A;--sea:#17213A;--land:#1C231F;--on-accent:#0E1420;--ok:#6CC596;--c1:#93ABEE;--c2:#E2B758;--c3:#EC9471;--c4:#78C99D;--bronze:#D39A62;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.6);--shadow-lg:0 2px 6px rgba(0,0,0,.4),0 30px 70px -20px rgba(0,0,0,.8);color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#111512;--surface:#191F1B;--sunk:#212823;--ink:#E8ECE4;--muted:#9AA59B;--line:#2D3530;
+  --bg:#111512;--surface:#191F1B;--sunk:#212823;--ink:#E8ECE4;--muted:#9AA59B;--line:#2D3530;--wj:#F0A097;
   --accent:#93ABEE;--accent-soft:#1F2840;--gold:#E2B758;--gold-soft:#33291A;--sea:#17213A;--land:#1C231F;--on-accent:#0E1420;--ok:#6CC596;--c1:#93ABEE;--c2:#E2B758;--c3:#EC9471;--c4:#78C99D;--bronze:#D39A62;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.6);--shadow-lg:0 2px 6px rgba(0,0,0,.4),0 30px 70px -20px rgba(0,0,0,.8);color-scheme:dark}
 
@@ -243,6 +244,12 @@ button.js-it{cursor:pointer}button.js-it:hover{border-color:var(--accent)}
 .rres-go svg{width:18px;height:18px}
 .rres-x{width:44px;height:44px;border:0;border-radius:999px;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer;opacity:.75}.rres-x svg{width:16px;height:16px}
 .rres-go:hover,.rres-x:hover{background:color-mix(in srgb,var(--bg) 14%,transparent)}
+#scr .wj{color:var(--wj)}
+@media (prefers-reduced-motion:no-preference){#scr.wj-fade .wj{transition:color .6s ease}#scr.wj-fade.wj-pre .wj{color:inherit}}
+#scr.tr-out{opacity:0;transition:opacity .14s ease-out}
+#scr.tr-in{animation:trIn .32s ease-out}
+@keyframes trIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#scr.tr-out{transition:none}#scr.tr-in{animation:none}}
 #scr .v.rres-flash{background:color-mix(in srgb,var(--gold) 26%,transparent);border-radius:4px;transition:background 1.2s}
 @keyframes rresin{from{opacity:0;transform:translate(-50%,14px)}}
 @media (prefers-reduced-motion:no-preference){.js-list li{animation:jsin .36s var(--expo) backwards;animation-delay:calc(var(--k)*28ms)}@keyframes jsin{from{opacity:0;transform:translateY(6px)}}}
@@ -2094,8 +2101,8 @@ label:has(>input[type=checkbox]:not([switch])){display:flex;align-items:center;g
 .pz-stars{display:flex;gap:6px;font-size:2.2rem;line-height:1}.pz-stars span{color:color-mix(in srgb,var(--ink) 15%,transparent)}.pz-stars span.on{color:var(--gold);animation:pop2 .5s var(--spring) both}
 .pz-stars span:nth-child(2){animation-delay:.12s}.pz-stars span:nth-child(3){animation-delay:.24s}
 
-.reader.pg-paper{--bg:#F4ECDC;--surface:#FBF5E9;--sunk:#EDE3CF;--ink:#3B2F22;--muted:#7A6A55;--line:#E2D5BC;--accent:#2C4E9E;--accent-soft:#E8E3F0;--gold:#9A6F17;--gold-soft:#F0E2C2;--on-accent:#fff;--ok:#2F7D55;color:var(--ink);color-scheme:light}
-.reader.pg-night{--bg:#000;--surface:#0E0E0E;--sunk:#151515;--ink:#CFC6B4;--muted:#8A8273;--line:#222;--accent:#93ABEE;--accent-soft:#1A2236;--gold:#E2B758;--gold-soft:#2E2414;--on-accent:#0E1420;--ok:#6CC596;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -14px rgba(0,0,0,.7);color:var(--ink);color-scheme:dark}
+.reader.pg-paper{--wj:#9C2A24;--bg:#F4ECDC;--surface:#FBF5E9;--sunk:#EDE3CF;--ink:#3B2F22;--muted:#7A6A55;--line:#E2D5BC;--accent:#2C4E9E;--accent-soft:#E8E3F0;--gold:#9A6F17;--gold-soft:#F0E2C2;--on-accent:#fff;--ok:#2F7D55;color:var(--ink);color-scheme:light}
+.reader.pg-night{--wj:#DE9187;--bg:#000;--surface:#0E0E0E;--sunk:#151515;--ink:#CFC6B4;--muted:#8A8273;--line:#222;--accent:#93ABEE;--accent-soft:#1A2236;--gold:#E2B758;--gold-soft:#2E2414;--on-accent:#0E1420;--ok:#6CC596;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -14px rgba(0,0,0,.7);color:var(--ink);color-scheme:dark}
 .reader.pg-paper .rbar,.reader.pg-night .rbar{background:color-mix(in srgb,var(--bg) 92%,transparent)}
 .pg-opts button{display:inline-flex;align-items:center;gap:6px}
 .pg-sw{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.2);flex:none}
@@ -6035,23 +6042,35 @@ function openPassage(p,listen,jumpV,opt){
     else if(!jumpV&&!opt.range)rposOffer(p);
   });
 }
+/* Words of Jesus in red (v85): bib/wj.json from the KJV (OSIS who="Jesus") and WEB (<wj>) editions, built by lamp-src/data/build_wj.py.
+   Each verse key maps to [start,end] ranges in the verse text as Lamp shows it (WEB pieces joined by one space). */
+let WJ=null;function loadWJ(){if(!WJ)WJ=fetch("bib/wj.json").then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{WJ=null;return null});return WJ}
+const wjOn=()=>state.settings.wj!==false;
+async function wjFor(p,tr){if(!wjOn()||(tr!=="WEB"&&tr!=="KJV"))return null;const d=await loadWJ();const m=d?.[tr];if(!m)return null;const o={},pre=`${p.book}.${p.ch}.`;
+  for(const k in m)if(k.startsWith(pre))o[+k.slice(pre.length)]=m[k];return Object.keys(o).length?o:null}
+function wjSeg(t,rs,o){if(!rs)return esc(t);let out="",i=0;const e=o+t.length;
+  for(const [a,b] of rs){if(b<=o||a>=e)continue;const x=Math.max(a,o)-o,y=Math.min(b,e)-o;if(x>i)out+=esc(t.slice(i,x));out+=`<span class="wj">${esc(t.slice(x,y))}</span>`;i=y}
+  return out+esc(t.slice(i))}
+const vText=s=>[...s.childNodes].filter(n=>n.nodeName!=="SUP").map(n=>n.textContent).join("");
 async function loadText(){
   const p=R.p;const res=await passageText(p);
   if(!R||R.p!==p) return false;
+  const wj=res?await wjFor(p,res.tr):null;
+  if(!R||R.p!==p) return false;
   if(!res){ $("#scr").innerHTML=`<p class="note">The chapter text could not load. <a href="${readUrl(p)}" target="_blank" rel="noopener">Open ${esc(refName(p))} on Bible.com</a> instead.</p>`; return false; }
   R.tr=res.tr;R.vmap=vmapOf(res.blocks);
-  $("#scr").innerHTML=renderScripture(res.blocks);
+  $("#scr").innerHTML=renderScripture(res.blocks,wj);R.wj=!!wj;
   const t=$("#rTrN");if(t)t.textContent=TRN[res.tr];
   markSavedVerses();
   if(R.range)document.querySelectorAll("#scr .v").forEach(s=>{const n=+s.dataset.vn;s.classList.toggle("rng",n>=R.range[0]&&n<=R.range[1])});
   return true;
 }
-function renderScripture(blocks){
-  let cur=0,html="",first=true;
+function renderScripture(blocks,wj){
+  let cur=0,html="",first=true;const off={};
   for(const blk of blocks){
     const type=blk[0];
     if(type==="h"){html+=`<p class="ptitle">${esc(blk[1][1])}</p>`;continue}
-    const inner=blk.slice(1).map(([v,t])=>{ if(v) cur=v; const num=v&&!(v===1&&first&&type==="p")?`<sup>${v}</sup>`:""; return `<span class="v" data-vn="${cur}">${num}${esc(t)} </span>`; });
+    const inner=blk.slice(1).map(([v,t])=>{ if(v) cur=v; const num=v&&!(v===1&&first&&type==="p")?`<sup>${v}</sup>`:""; const o=off[cur]||0; off[cur]=o+t.length+1; return `<span class="v" data-vn="${cur}">${num}${wj?wjSeg(t,wj[cur],o):esc(t)} </span>`; });
     if(type==="q") html+=`<div class="poem blk">${inner.map(s=>`<span class="ln">${s}</span>`).join("")}</div>`;
     else html+=`<p class="blk${first?" first":""}">${inner.join("")}</p>`;
     first=false;
@@ -6199,14 +6218,27 @@ function toggleFontPop(){
     <div class="field"><span>Page</span><div class="opts pg-opts">${[["app","Match app"],["paper","Paper"],["night","Night"]].map(([k,l])=>`<button data-page="${k}" aria-pressed="${(s.page||"app")===k}"><i class="pg-sw pgs-${k}" aria-hidden="true"></i>${l}</button>`).join("")}</div></div>
     <div class="field"><span>Text size</span><div class="opts">${[["s","Small"],["m","Medium"],["l","Large"],["xl","Huge"]].map(([k,l])=>`<button data-size="${k}" aria-pressed="${s.size===k}">${l}</button>`).join("")}</div></div>
     <div class="field"><span>Letters</span><small>Clear letters are easier to read for many people, including with dyslexia.</small><div class="opts"><button data-rf="classic" aria-pressed="${s.rf!=="clear"}">Classic</button><button data-rf="clear" aria-pressed="${s.rf==="clear"}">Clear</button></div></div>
+    <div class="field"><span>Words of Jesus</span><small>Red in the WEB and KJV, following those editions. Where his words end is sometimes debated, as in John 3.</small><div class="opts"><button data-wj="1" aria-pressed="${s.wj!==false}">Red</button><button data-wj="0" aria-pressed="${s.wj===false}">Plain</button></div></div>
     <div class="field"><span>Verse numbers</span><div class="opts"><button data-nums="1" aria-pressed="${!!s.nums}">Show</button><button data-nums="0" aria-pressed="${!s.nums}">Hide</button></div></div>
     <div class="field"><span>Reading voice speed</span><div class="opts">${[[.85,"Slow"],[1,"Normal"],[1.2,"Fast"]].map(([k,l])=>`<button data-rate="${k}" aria-pressed="${s.rate==k}">${l}</button>`).join("")}</div></div>
   </div>`);
   const pop=$("#fontpop");
-  pop.querySelectorAll("[data-rt]").forEach(b=>b.onclick=async()=>{setSetting("rt",b.dataset.rt);pop.querySelectorAll("[data-rt]").forEach(x=>x.setAttribute("aria-pressed",x===b));stopSpeak();const sc=$("#rScroll"),top=sc.scrollTop;await loadText();sc.scrollTop=top;pop.remove()});
+  pop.querySelectorAll("[data-rt]").forEach(b=>b.onclick=async()=>{setSetting("rt",b.dataset.rt);pop.querySelectorAll("[data-rt]").forEach(x=>x.setAttribute("aria-pressed",x===b));stopSpeak();
+    /* keep the verse at the top of the screen in place, and fade the new wording in */
+    const sc=$("#rScroll"),top=sc.scrollTop,v=rposTop(),ve=v&&$(`#scr .v[data-vn="${v}"]`),dy=ve?ve.getBoundingClientRect().top:0,an=!reduced(),scr=$("#scr");
+    if(an){scr.classList.add("tr-out");await new Promise(r=>setTimeout(r,150))}
+    await loadText();const nv=v&&$(`#scr .v[data-vn="${v}"]`);if(nv)sc.scrollTop+=nv.getBoundingClientRect().top-dy;else sc.scrollTop=top;
+    const s2=$("#scr");s2.classList.remove("tr-out");if(an){s2.classList.add("tr-in");setTimeout(()=>s2.classList.remove("tr-in"),360)}pop.remove()});
   pop.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>{const k=b.dataset.page;setSetting("page",k);const rd=$(".reader");rd.classList.remove("pg-paper","pg-night");if(k!=="app")rd.classList.add("pg-"+k);pop.querySelectorAll("[data-page]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
   pop.querySelectorAll("[data-rf]").forEach(b=>b.onclick=()=>{setSetting("rf",b.dataset.rf);document.documentElement.classList.toggle("rfclear",b.dataset.rf==="clear");pop.querySelectorAll("[data-rf]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
   pop.querySelectorAll("[data-size]").forEach(b=>b.onclick=()=>{setSetting("size",b.dataset.size);$("#scr").style.setProperty("--rs",SIZES[b.dataset.size]);pop.querySelectorAll("[data-size]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+  pop.querySelectorAll("[data-wj]").forEach(b=>b.onclick=async()=>{const on=b.dataset.wj==="1";setSetting("wj",on);pop.querySelectorAll("[data-wj]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+    const sc=$("#scr");if(!sc)return;const v=rposTop(),rs=$("#rScroll"),dy=v?$(`#scr .v[data-vn="${v}"]`).getBoundingClientRect().top:0;
+    if(on){await loadText();const nv=v&&$(`#scr .v[data-vn="${v}"]`);if(nv)rs.scrollTop+=nv.getBoundingClientRect().top-dy;
+      const s2=$("#scr");if(!reduced()&&s2.querySelector(".wj")){s2.classList.add("wj-fade","wj-pre");void s2.offsetWidth;requestAnimationFrame(()=>s2.classList.remove("wj-pre"));setTimeout(()=>s2.classList.remove("wj-fade"),700)}}
+    else{const go=()=>{sc.querySelectorAll(".wj").forEach(w=>w.replaceWith(document.createTextNode(w.textContent)));sc.normalize();R.wj=false;markSavedVerses()};
+      if(!reduced()&&sc.querySelector(".wj")){sc.classList.add("wj-fade");requestAnimationFrame(()=>sc.classList.add("wj-pre"));setTimeout(()=>{go();sc.classList.remove("wj-fade","wj-pre")},620)}else go()}
+    if(!sc.querySelector(".wj")&&on&&R&&R.tr!=="WEB"&&R.tr!=="KJV")toast(`${R.tr} has no red letters. Choose WEB or KJV to see them.`)});
   pop.querySelectorAll("[data-nums]").forEach(b=>b.onclick=()=>{const on=b.dataset.nums==="1";setSetting("nums",on);$("#scr").classList.toggle("nonum",!on);pop.querySelectorAll("[data-nums]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
   pop.querySelectorAll("[data-rate]").forEach(b=>b.onclick=()=>{setSetting("rate",+b.dataset.rate);pop.querySelectorAll("[data-rate]").forEach(x=>x.setAttribute("aria-pressed",x===b));if(speaking){stopSpeak();toggleSpeak()}});
 }
@@ -6224,7 +6256,7 @@ function toggleSpeak(){
     document.querySelectorAll(".speaking").forEach(e=>e.classList.remove("speaking"));
     if(i>=blocks.length){stopSpeak();return}
     const el=blocks[i];el.classList.add("speaking");el.scrollIntoView({block:"center",behavior:reduced()?"auto":"smooth"});
-    const text=[...el.querySelectorAll(".v")].map(s=>s.lastChild?.textContent||"").join(" ").replace(/\s+/g," ").trim();
+    const text=[...el.querySelectorAll(".v")].map(vText).join(" ").replace(/\s+/g," ").trim();
     const u=new SpeechSynthesisUtterance(text);if(voice)u.voice=voice;u.rate=state.settings.rate||1;
     u.onend=()=>{i++;next()};u.onerror=ev=>{if(speaking&&ev.error!=="interrupted"&&ev.error!=="canceled"){stopSpeak();toast("Read-aloud stopped. Your device may not support it here.")}};
     speechSynthesis.speak(u);
@@ -6457,7 +6489,7 @@ function openSettings(){
     ${window.LAMP_APP?.signedIn?`<div class="field"><span>Your account</span><small>Signed in as <b>${esc(LAMP_APP.name)}</b> (${esc(LAMP_APP.email)}).</small><div class="opts"><button id="acName">Change my name</button><button id="acOut">Sign out</button></div></div>`:`<div class="field"><span>Your account</span><small>${window.LAMP_ACCOUNT?`You're signed in, but there's no signal right now. Everything you do is kept and sends when you're back online.</small></div>`:`You're looking around without an account. Sign in to save to the group.</small><div class="opts"><button id="acIn">Sign in or join</button></div></div>`}`}
     <div class="field"><span>Home screen</span><small>Open Lamp with one tap, like an app.</small><div class="opts"><button id="setInstall">Put Lamp on my phone</button></div></div>
     <h3 class="set-g">About</h3>
-    <div class="field"><span>Sources and thanks</span><p class="credits">Bible text: World English Bible, Berean Standard Bible, New Heart English Bible, King James Version, American Standard Version, Bible in Basic English and Young's Literal Translation, all public domain, via <a href="https://github.com/scrollmapper/bible_databases" target="_blank" rel="noopener">scrollmapper/bible_databases</a>. Related verses: <a href="https://www.openbible.info/labs/cross-references/" target="_blank" rel="noopener">OpenBible.info</a> (CC BY). People and places: <a href="https://github.com/robertrouse/theographic-bible-metadata" target="_blank" rel="noopener">Theographic</a> (CC BY-SA 4.0) with Easton's Bible Dictionary. Engravings: Gustave Doré, 1866. Daily readings: C. H. Spurgeon, <i>Morning and Evening</i>, 1866 (public domain; text via the open <a href="https://github.com/gm5dna/morning-evening" target="_blank" rel="noopener">morning-evening</a> project). Maps: Natural Earth. Places today in 3D: contains modified Copernicus Sentinel data 2024, on Copernicus DEM GLO-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA. Tabernacle pictures: 3D models made for Lamp from the measurements in Exodus 25–40, drawn with <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> (MIT). Satellite pictures: contains modified Copernicus Sentinel data 2019, from the Sentinel-2 L2A 120 m mosaic by Sinergise (<a href="https://registry.opendata.aws/sentinel-s2-l2a-mosaic-120/" target="_blank" rel="noopener">AWS Open Data</a>, CC BY 4.0).</p></div>
+    <div class="field"><span>Sources and thanks</span><p class="credits">Bible text: World English Bible, Berean Standard Bible, New Heart English Bible, King James Version, American Standard Version, Bible in Basic English and Young's Literal Translation, all public domain, via <a href="https://github.com/scrollmapper/bible_databases" target="_blank" rel="noopener">scrollmapper/bible_databases</a>. Words of Jesus in red: the markings in the public-domain WEB and KJV files of <a href="https://github.com/seven1m/open-bibles" target="_blank" rel="noopener">seven1m/open-bibles</a>. Related verses: <a href="https://www.openbible.info/labs/cross-references/" target="_blank" rel="noopener">OpenBible.info</a> (CC BY). People and places: <a href="https://github.com/robertrouse/theographic-bible-metadata" target="_blank" rel="noopener">Theographic</a> (CC BY-SA 4.0) with Easton's Bible Dictionary. Engravings: Gustave Doré, 1866. Daily readings: C. H. Spurgeon, <i>Morning and Evening</i>, 1866 (public domain; text via the open <a href="https://github.com/gm5dna/morning-evening" target="_blank" rel="noopener">morning-evening</a> project). Maps: Natural Earth. Places today in 3D: contains modified Copernicus Sentinel data 2024, on Copernicus DEM GLO-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA. Tabernacle pictures: 3D models made for Lamp from the measurements in Exodus 25–40, drawn with <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> (MIT). Satellite pictures: contains modified Copernicus Sentinel data 2019, from the Sentinel-2 L2A 120 m mosaic by Sinergise (<a href="https://registry.opendata.aws/sentinel-s2-l2a-mosaic-120/" target="_blank" rel="noopener">AWS Open Data</a>, CC BY 4.0).</p></div>
     <div class="field"><span>Start over</span><small>Clears your reading progress. Your journal and saved verses stay.</small><div id="resetZone"><button class="btn sm ghost danger" id="reset1">Reset reading progress</button></div></div>
     <div class="row-end"><button class="btn primary" id="setDone">Done</button></div>
   </div></div>`);
@@ -7846,7 +7878,7 @@ function artNear(book,ch){let best=-1,bd=1e9;for(let i=0;i<ART.length;i++){const
   return best>=0?best:(CANON.indexOf(book)*7+ch)%ART.length}
 function lsVoice(){const vs=speechSynthesis.getVoices();return vs.find(v=>/^en/i.test(v.lang)&&/natural|premium|enhanced|siri|google|samantha|daniel|karen|moira/i.test(v.name))||vs.find(v=>/^en/i.test(v.lang))}
 function openListen(){if(!R||$("#ls"))return;if(!("speechSynthesis" in window))return toast("Listening isn't available on this device");
-  stopSpeak();const vs=[...document.querySelectorAll("#scr .v")].map(s=>({v:+s.dataset.vn,t:(s.lastChild?.textContent||"").replace(/\s+/g," ").trim()})).filter(x=>x.t);
+  stopSpeak();const vs=[...document.querySelectorAll("#scr .v")].map(s=>({v:+s.dataset.vn,t:vText(s).replace(/\s+/g," ").trim()})).filter(x=>x.t);
   if(!vs.length)return;LSN.list=vs;LSN.i=Math.max(0,R.sel?vs.findIndex(x=>x.v===R.sel):0);LSN.rate=state.settings.rate||1;LSN.title=refName(R.p);clearSel();
   $("#layer").insertAdjacentHTML("beforeend",`<div class="qt ls" id="ls" role="dialog" aria-modal="true" aria-label="Listening to ${esc(LSN.title)}"><div class="qt-bg" style="background-image:url(${artSrc(artNear(R.p.book,R.p.ch))})"></div><div class="qt-shade"></div>
     <header class="qt-top"><div class="ls-t"><span class="qt-k">Listening</span><b>${esc(LSN.title)} · ${esc(R.tr||"")}</b></div><div class="qt-tools"><button class="mt-btn ls-rate" id="lsRate" aria-label="Reading speed">${LSN.rate}×</button><button class="mt-btn" id="lsSnd" aria-pressed="false" aria-label="Soft music">${LS_NOTE}</button><button class="mt-btn" id="lsX" aria-label="Close">${I.close}</button></div></header>
