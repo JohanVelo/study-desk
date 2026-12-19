@@ -1,0 +1,21 @@
+4ee06fe at 02:02:01
+PASS real Mobile Safari: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1  [+50s]
+PASS live site shows the sign-up screen  [+123s]
+PASS Today screen opens with the verse for today  [+168s]
+PASS verse picture is drawn  [+299s]
+PASS iPhone share sheet accepts the picture (canShare=True)  [+349s]
+PASS 'Add to iPhone calendar' button shows  [+542s]
+PASS calendar file is built  [+542s]
+PASS group check-in strip shows  [+588s]
+PASS reply sends and shows  [+845s]
+PASS meeting mode QR shows  [+1001s]
+PASS quiet time loads the verse  [+1141s]
+PASS listen mode moves verse by verse (verse, spoken, voices = [16, 16, 68])  [+1419s]
+PASS verses for how you feel show  [+1466s]
+PASS satellite map shows  [+1516s]
+PASS bookshelf shows nine books  [+1759s]
+PASS my prayer list adds a prayer  [+1962s]
+PASS original Greek words show  [+2066s]
+PASS word card explains the grammar  [+2150s]
+
+(still running)
