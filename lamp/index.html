@@ -19,10 +19,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Noto+Serif+Hebrew:wght@400;600&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
-<link rel="stylesheet" href="app.css?v=20261218011226">
+<link rel="stylesheet" href="app.css?v=20261219011139">
 <script>window.LAMP_CONFIG={"url": "https://pplkhksununielfnatcq.supabase.co", "key": "sb_publishable_DT7oc8y_Sn_9i7Sm_rRE_Q_qjitJ18L"};</script>
 <script src="supabase.js"></script>
-<script src="app.js?v=20261218011226"></script>
+<script src="app.js?v=20261219011139"></script>
 </head>
 <body>
 <style>
@@ -1611,6 +1611,25 @@ html.rfclear .scripture,html.rfclear .devo-s p{font-family:"Atkinson Hyperlegibl
 .chal.won .chal-bar i{background:linear-gradient(90deg,var(--ok,#2E8B57),color-mix(in srgb,var(--ok,#2E8B57) 70%,#fff))}
 .chal-sub{margin:10px 0 0;font-size:.9rem;color:var(--muted)}
 .chal-me{margin:6px 0 0;font-size:.88rem;color:var(--muted)}.chal-me:empty{display:none}.chal-me svg{width:14px;height:14px;vertical-align:-2px;color:var(--ok,#2E8B57)}
+.poll .po-opts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.po-o{position:relative;display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:10px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);text-align:left;font:inherit;overflow:hidden;isolation:isolate}
+.po-o:disabled{cursor:default;opacity:1}
+.po-bar{position:absolute;inset:0 auto 0 0;width:var(--p);background:color-mix(in srgb,var(--gold) 16%,transparent);z-index:-1;transition:width .55s var(--expo)}
+.po-o[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.po-o[aria-pressed="true"] .po-bar{background:color-mix(in srgb,var(--gold) 28%,transparent)}
+.po-mk{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:var(--on-accent);background:var(--surface)}
+.po-mk svg{width:13px;height:13px;opacity:0}
+.po-o[aria-pressed="true"] .po-mk{background:var(--gold);border-color:var(--gold);color:#1a1405}
+.po-o[aria-pressed="true"] .po-mk svg{opacity:1}
+.po-t{flex:1;min-width:0;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.po-who{display:flex;flex:none}.po-who .face{width:24px;height:24px;font-size:.7rem;margin-left:-6px;box-shadow:0 0 0 2px var(--surface)}
+.po-n{flex:none;font-variant-numeric:tabular-nums;font-weight:700;min-width:1.6em;text-align:right}
+.po-sub{margin:10px 0 0;font-size:.88rem;color:var(--muted)}
+.poll.anim .po-bar{animation:chalFill .9s var(--expo) both .15s}
+@media (prefers-reduced-motion:reduce){.po-bar{transition:none}.poll.anim .po-bar{animation:none}}
+@media (prefers-reduced-motion:no-preference){.po-o.po-pop .po-mk{animation:poPop .4s var(--spring)}}
+@keyframes poPop{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+.pof-opts{display:flex;flex-direction:column;gap:6px;margin-top:8px}
 .chf-row{display:grid;grid-template-columns:2fr 1fr 1.3fr;gap:8px;margin-top:8px}
 .chf-row label{display:flex;flex-direction:column;gap:4px;min-width:0}.chf-row input{width:100%;min-height:44px}
 @media (max-width:560px){.chf-row{grid-template-columns:1fr 1fr}.chf-row label:first-child{grid-column:1/-1}}
@@ -2631,7 +2650,14 @@ html:not(.plainbg) .rail{background:color-mix(in srgb,var(--bg) 72%,transparent)
 html:not(.plainbg) .page-h,html:not(.plainbg) .view>div>.kicker{text-shadow:0 1px 12px color-mix(in srgb,var(--bg) 80%,transparent)}
 /* v69: the small line above each page title sat straight on the painted sky (2.4:1 at dusk); a frosted pill like the intro line under it keeps it readable at any hour */
 html:not(.plainbg) .view>div>.kicker:first-child{background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:5px 11px;margin-left:-11px;border-radius:999px;width:fit-content;max-width:calc(100% + 11px);text-shadow:none;color:color-mix(in srgb,var(--ink) 80%,var(--bg))}
-@media (prefers-reduced-transparency:reduce){.fieldbg::after{background:color-mix(in srgb,var(--bg) 82%,transparent)}}
+@media (prefers-reduced-transparency:reduce){.fieldbg::after{background:color-mix(in srgb,var(--bg) 82%,transparent)}
+  /* v86: people who ask for less see-through get solid bars and panels instead of frosted glass */
+  html .topbar,html .rail,html .subnav,html .tabbar,html .gtabs,html .rbar,html .reader .rdock,html .gsm .ghead2,html .view .lede,html .side-k,html .feelrow>.kicker,html .wks-sub,html .view>div>.kicker:first-child{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  html .topbar,html .rail,html .subnav,html .rbar,html .gsm .ghead2,html .view .lede,html .side-k,html .feelrow>.kicker,html .wks-sub,html .view>div>.kicker:first-child{background:var(--bg)!important}
+  html .tabbar,html .gtabs,html .reader .rdock{background:var(--surface)!important}}
+.skiplink{position:fixed;left:12px;top:12px;z-index:200;padding:12px 18px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none;box-shadow:var(--shadow-lg);transform:translateY(-160%);transition:transform .2s var(--expo)}
+.skiplink:focus{transform:none;outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.skiplink{transition:none}}
 
 /* v52 Learn the 66 books */
 .b66c{border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 0 18px;background:color-mix(in srgb,var(--gold) 7%,var(--surface))}
@@ -3026,6 +3052,7 @@ html:not(.plainbg) .view>div>.kicker:first-child{background:color-mix(in srgb,va
 </div>
 <div class="fieldbg" id="fieldbg" aria-hidden="true"></div>
 <div class="app">
+  <a class="skiplink" href="#view" id="skipMain">Skip to main content</a>
   <aside class="rail">
     <div class="brand"><span id="logo1"></span>Lamp</div>
     <button class="lampnote" id="lampnote" data-streak="1"></button>
@@ -4800,6 +4827,7 @@ function setView(v,keep){
 }
 function viewTitle(){const l=(VIEWS.find(([k])=>k===view)||[])[1];document.title=view==="today"||!l?"Lamp Bible Path":`${l} · Lamp Bible Path`}
 /* v54: after a tab change from the tab bar or sidebar, focus moves to the new screen's heading so screen readers say where you are */
+document.addEventListener("click",e=>{if(e.target.closest?.("#skipMain")){e.preventDefault();viewFocus();const h=document.querySelector("#view h1");h?.scrollIntoView({block:"start"})}});
 function viewFocus(){const h=document.querySelector("#view h1");if(!h)return;h.setAttribute("tabindex","-1");h.classList.add("vf");try{h.focus({preventScroll:true})}catch(e){}}
 function renderNav(){
   const html=VIEWS.map(([k,l])=>`<button data-v="${k}" ${view===k?'aria-current="page"':""}>${I[k]}<span>${l}</span></button>`).join("");
@@ -7282,6 +7310,7 @@ function vGroup(){
   <div id="gHereRow"></div>
   <div id="gRing"></div>
   <div id="gChal"></div>
+  <div id="gPoll"></div>
   <div id="gAdv"></div>
   <div id="gYr"></div>
   <div id="gBuddy"></div>
@@ -7756,7 +7785,7 @@ It opens like any other app and keeps you signed in.`}
 function openLeader(){
   const m=G.meta;setTimeout(()=>document.querySelectorAll("#scrim .gl-stats b").forEach(b=>{const v=parseInt(b.textContent,10),pc=/%$/.test(b.textContent);if(!(v>1)||reduced())return;const s=document.createElement("span");b.textContent="";b.append(s);if(pc)b.append("%");countUp(s,v)}),60);
   openSheet(`<div class="pcard"><div class="kick">Leader tools</div><h2>Run the group</h2>
-    ${glanceHtml()}${G.on?chalField():""}
+    ${glanceHtml()}${G.on?chalField()+pollField():""}
     <div class="field"><span>This week's study</span><select id="ldWk" class="search" aria-label="This week's study">${SERIES_ALL.map(sr=>`<optgroup label="${esc(sr.title)}">${sr.weeks.map((w,i)=>`<option value="${w.id}" ${w.id===curWk()?"selected":""}>Week ${i+1} · ${esc(w.ref)} · ${esc(w.title)}</option>`).join("")}</optgroup>`).join("")}</select></div>
     ${(()=>{const t=fbTotals(),a=t.more+t.same+t.less;return `<div class="field"><span>How's Lamp going? (this month)</span><small>${a?`${a} answer${a>1?"s":""}: ${t.more} reading more, ${t.same} about the same, ${t.less} reading less. Lamp only shows totals.`:"No answers yet this month. People are asked once a month on Today, after their first week."}</small></div>`})()}
     ${(()=>{const L=prayNeeds();return `<div class="field"><span>This week's prayer needs</span><small>${L.length?`${L.length} open request${L.length>1?"s":""} from the last two weeks. Send them as one message to your group chat, for anyone who isn't on Lamp yet. Requests marked "don't show my name" stay anonymous.`:"No open prayer requests from the last two weeks."}</small>${L.length?`<div class="row-end"><button class="btn" id="ldPray">${I.send}Send prayer list</button></div>`:""}</div>`})()}
@@ -7774,6 +7803,13 @@ function openLeader(){
     if(!(goal>=5&&goal<=2000))return toast("Choose between 5 and 2,000 reading days");
     if(!/^\d{4}-\d\d-\d\d$/.test(to)||to<hereDay()||to>chMaxDay())return toast("Choose an end date in the next 60 days");
     saveMeta({ch:{t:$("#chT").value.trim()||null,goal,from:hereDay(),to}},"Challenge started for the whole group")});
+  $("#poGo")?.addEventListener("click",()=>{const q=$("#poQi").value.trim(),o=[...document.querySelectorAll("[data-poi]")].map(x=>x.value.trim()).filter(Boolean),to=$("#poTo").value;
+    if(!q)return toast("Write the question first"),$("#poQi").focus();
+    if(o.length<2)return toast("Add at least two answers"),document.querySelector('[data-poi="'+(document.querySelector('[data-poi="0"]').value.trim()?1:0)+'"]').focus();
+    if(new Set(o.map(x=>x.toLowerCase())).size<o.length)return toast("Two answers are the same");
+    if(!/^\d{4}-\d\d-\d\d$/.test(to)||to<hereDay()||to>chMaxDay())return toast("Choose a closing date in the next 60 days");
+    saveMeta({poll:{id:"p"+Date.now().toString(36),q,o:o.slice(0,PO_MAX),end:to,at:new Date().toISOString()}},"Poll sent to the whole group")});
+  $("#poEnd")?.addEventListener("click",()=>{const b=$("#poEnd");if(!b.dataset.sure){b.dataset.sure="1";b.textContent="Tap again to end it";return}const p=G.meta.poll;saveMeta({poll:{...p,end:hereDay(new Date(Date.now()-864e5))}},"Poll closed. Everyone can still see the answers for 3 days.")});
   $("#chEnd")?.addEventListener("click",()=>{const b=$("#chEnd");if(!b.dataset.sure){b.dataset.sure="1";b.textContent="Tap again to end it";return}saveMeta({ch:null},"Challenge ended")});
   $("#ldRecap")?.addEventListener("click",async()=>{const t=recapText();if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e?.name==="AbortError")return}}window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank","noopener")});
   $("#ldPray")?.addEventListener("click",async()=>{const L=prayNeeds();const t=`🙏 ${G.meta.name||"Our group"}: prayer for this week\n\n${L.map(p=>`• ${p.anon?"Someone":pname(p.id).split(" ")[0]}: ${p.t}`).join("\n")}\n\nThank you for praying.`;
@@ -8027,12 +8063,37 @@ function chalField(){const c=G.meta?.ch,live=!!(c&&chNow()&&hereDay()<=c.to),n=M
   :`<small>Set one shared goal for everyone. Every day someone reads adds one to the group's total, and it shows on everyone's Group page.</small>
     <div class="chf-row"><label><small>Name</small><input id="chT" class="search" maxlength="40" placeholder="Read together"></label><label><small>Reading days</small><input id="chGoal" class="search" type="number" inputmode="numeric" min="5" max="2000" value="${n*15}"></label><label><small>Ends on</small><input id="chTo" class="search" type="date" min="${hereDay()}" max="${chMaxDay()}" value="${hereDay(def)}"></label></div>
     <div class="row-end"><button class="btn primary" id="chGo">Start the challenge</button></div>`}</div>`}
+/* v86 Group poll (like WhatsApp and Church Center polls): the leader asks one question with 2 to 4 answers.
+   group/meta.poll = {id, q, o:[...], end: day key, at}; each person's answer is gm/<uid>.pv[id] = index or null. Shown until 3 days after it closes. */
+const PO_MAX=4;
+function poNow(){const p=G.meta?.poll;if(!p||!p.id||!p.q||!Array.isArray(p.o)||p.o.length<2)return null;if(p.end){const d=chDate(p.end);d.setDate(d.getDate()+3);if(hereDay()>hereDay(d))return null}return p}
+const poShut=p=>!!(p.end&&hereDay()>p.end);
+function poVotes(p){const by=p.o.map(()=>[]);for(const id of members()){const v=G.people[id]?.pv?.[p.id];if(Number.isInteger(v)&&v>=0&&v<p.o.length)by[v].push(id)}return by}
+function paintPoll(){const el=$("#gPoll");if(!el)return;const p=G.on?poNow():null;if(!p){el.innerHTML="";el.dataset.sig="";return}
+  const by=poVotes(p),tot=by.reduce((a,x)=>a+x.length,0),me=by.findIndex(x=>x.includes(myKey())),shut=poShut(p),can=!shut&&!G.ro,n=members().length;
+  const sig=JSON.stringify([p.id,p.q,p.o,p.end,by,shut,G.ro,hereDay()]);if(el.dataset.sig===sig)return;const first=!el.dataset.sig,foc=document.activeElement?.closest?.("#gPoll [data-po]")?.dataset.po;el.dataset.sig=sig;
+  const top=Math.max(...by.map(x=>x.length));
+  el.innerHTML=`<section class="card chal poll${first?" anim":""}" aria-labelledby="poQ"><div class="chal-k">Group poll${shut?" · closed":""}</div><h3 id="poQ">${esc(p.q)}</h3>
+    <div class="po-opts" role="group" aria-labelledby="poQ">${p.o.map((o,i)=>{const k=by[i].length,pc=tot?k/tot*100:0;
+      return `<button class="po-o" data-po="${i}" aria-pressed="${me===i}" ${can?"":"disabled"} style="--p:${pc.toFixed(1)}%"><span class="po-bar" aria-hidden="true"></span><span class="po-mk" aria-hidden="true">${I.check}</span><span class="po-t">${esc(o)}${shut&&k&&k===top?' <span class="sr">(most chosen)</span>':""}</span><span class="po-who" aria-hidden="true">${by[i].slice(0,3).map(id=>face(id,"sm")).join("")}</span><span class="po-n">${k}<span class="sr"> ${k===1?"answer":"answers"}${k?": "+esc(by[i].map(id=>pname(id)).join(", ")):""}</span></span></button>`}).join("")}</div>
+    <p class="po-sub">${tot} of ${plural(n,"person").replace(/persons$/,"people")} ${tot===1?"has":"have"} answered${shut?` · closed on ${chFmt(p.end)}`:p.end?` · closes ${chFmt(p.end)}`:""}${can?(me>=0?". Tap your answer again to take it back.":". Tap an answer to choose it."):G.ro&&!shut?". Answering needs edit access from your group leader.":"."}</p></section>`;
+  el.querySelectorAll("[data-po]").forEach(b=>b.onclick=()=>{const i=+b.dataset.po,was=poVotes(p).findIndex(x=>x.includes(myKey()));const v=was===i?null:i;
+    gWrite({pv:{[p.id]:v}});buzz(8);paintPoll();const nb=$(`#gPoll [data-po="${i}"]`);if(nb){nb.focus();if(v!==null)nb.classList.add("po-pop")}
+    toast(v===null?"Answer taken back":"Answer saved for the group")});
+  if(foc!=null)$(`#gPoll [data-po="${foc}"]`)?.focus()}
+function pollField(){const p=G.meta?.poll,live=!!(p&&poNow()&&!poShut(p));const def=new Date();def.setDate(def.getDate()+6);
+  if(live){const by=poVotes(p);return `<div class="field pof"><span>Group poll</span><small>Asking now: “${esc(p.q)}” ${by.reduce((a,x)=>a+x.length,0)} answered so far${p.end?`, closes ${chFmt(p.end)}`:""}.</small><div class="row-end"><button class="btn ghost" id="poEnd">End the poll</button></div></div>`}
+  return `<div class="field pof"><span>Group poll</span><small>Ask everyone one quick question, such as which day suits for a braai. Answers show on the Group page, with who chose what.</small>
+    <label><small>Question</small><input id="poQi" class="search" maxlength="90" placeholder="Which day suits you for our year-end braai?"></label>
+    <div class="pof-opts">${[0,1,2,3].map(i=>`<label><small>Answer ${i+1}${i>1?" (if you need it)":""}</small><input class="search" data-poi="${i}" maxlength="40" placeholder="${["Friday","Saturday","Sunday after church",""][i]}"></label>`).join("")}</div>
+    <div class="chf-row" style="grid-template-columns:1fr"><label><small>Closes on</small><input id="poTo" class="search" type="date" min="${hereDay()}" max="${chMaxDay()}" value="${hereDay(def)}"></label></div>
+    <div class="row-end"><button class="btn primary" id="poGo">Ask the group</button></div></div>`}
 async function saveMeta(d,msg){if(!G.db){G.meta={...G.meta,...d};$("#scrim")?.remove();render();toast("Saved on this device");return}
   try{await G.db.doc("group/meta").set({...G.meta,...d});G.meta={...G.meta,...d};$("#scrim")?.remove();render();toast(msg)}catch(e){toast("Only the group's leader can change this.")}}
 /* v62 feel: the reading ring shows first names (and a surname initial only when two first names match), so phones stop cutting names off */
 function shortName(id,ids){const full=pname(id).trim(),w=full.split(/\s+/),f=w[0]||full;if(w.length<2)return full;
   const clash=(ids||members()).some(o=>o!==id&&o!==myKey()&&pname(o).trim().split(/\s+/)[0]===f);return clash?`${f} ${w[w.length-1][0]}.`:f}
-function paintRing(){paintChal();paintAdvG();paintGyr();const el=$("#gRing");if(!el)return;if(!G.on){el.innerHTML="";return}if(!el.querySelector(".gring"))el._t0=Date.now();const firstPaint=Date.now()-(el._t0||0)<900;
+function paintRing(){paintChal();paintPoll();paintAdvG();paintGyr();const el=$("#gRing");if(!el)return;if(!G.on){el.innerHTML="";return}if(!el.querySelector(".gring"))el._t0=Date.now();const firstPaint=Date.now()-(el._t0||0)<900;
   ringShare();paintBuddy();
   const wk=ringWeek(),today=hereDay(),ti=wk.indexOf(today),ids=members(),n=Math.max(1,ids.length);
   const read=id=>wk.filter(k=>G.people[id].rd?.[k]);
