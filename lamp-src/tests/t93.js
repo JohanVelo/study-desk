@@ -40,7 +40,7 @@ for(const [w,h,cs,tag,rm] of [[390,844,'light','phone-light','no-preference'],[3
  const {ctx,p,errs}=await open({w,h,cs,rm,st:ST(SAVED,'KJV')});
  const ans=await p.evaluate(async()=>{const F=await loadFun();return shufR(F.words,rngFor("words-v1"))[funDay()%F.words.length]});
  await p.evaluate(()=>{for(const k of Object.keys(localStorage))if(k.startsWith('lamp-d-word'))localStorage.removeItem(k);openPlay('word')});await p.waitForTimeout(900);
- for(const c of ans.w)await p.click(`[data-k="${c}"]`);await p.click('[data-k="⏎"]');await p.waitForTimeout(1500);
+ for(const c of ans.w)await p.click(`[data-k="${c}"]`);await p.click('[data-k="⏎"]');await p.waitForSelector('.wverse mark',{timeout:8000});await p.waitForTimeout(rm==='reduce'?600:150);
  const [bk,c,v]=ans.ref.split('.');const want=BSB(bk)[c-1][v-1];
  const got=await p.evaluate(()=>({t:document.querySelector('.wverse p')?.textContent||'',m:document.querySelector('.wverse mark')?.textContent||'',btn:document.querySelector('#wRead')?.textContent||'',an:[...(document.querySelector('.wverse mark')?.getAnimations()||[])].map(a=>a.animationName).join(','),bg:getComputedStyle(document.querySelector('.wverse mark')).backgroundSize}));
  ok(got.t==='“'+want+'”'&&got.m.toUpperCase()===ans.w&&/· BSB/.test(got.btn),tag+' KJV reader: the word\'s verse is the BSB\'s and the word is marked '+JSON.stringify(got).slice(0,200));

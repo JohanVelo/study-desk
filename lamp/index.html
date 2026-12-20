@@ -19,10 +19,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Noto+Serif+Hebrew:wght@400;600&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
-<link rel="stylesheet" href="app.css?v=20261219011139">
+<link rel="stylesheet" href="app.css?v=20261220012531">
 <script>window.LAMP_CONFIG={"url": "https://pplkhksununielfnatcq.supabase.co", "key": "sb_publishable_DT7oc8y_Sn_9i7Sm_rRE_Q_qjitJ18L"};</script>
 <script src="supabase.js"></script>
-<script src="app.js?v=20261219011139"></script>
+<script src="app.js?v=20261220012531"></script>
 </head>
 <body>
 <style>
@@ -2553,8 +2553,52 @@ svg.sat:not(.satfail) .sat-cr{display:inline}
 .wrow{display:grid;grid-template-columns:repeat(5,clamp(32px,calc((100vh - 430px)/6),min(15vw,56px)));grid-template-columns:repeat(5,clamp(32px,calc((100dvh - 430px)/6),min(15vw,56px)));gap:6px}
 @media (max-height:700px){.wkeys button{min-height:44px}.wkeys{gap:5px}.wgrid{gap:5px}.wrow{gap:5px}}
 .wc{aspect-ratio:1;display:grid;place-items:center;border:2px solid var(--line);border-radius:10px;font:700 1.5rem/1 var(--f-body);text-transform:uppercase;background:var(--surface)}
-.wc.wf{border-color:var(--muted);animation:pop .12s var(--ease)}
-.wc.wg,.wc.wy,.wc.wx{color:#fff;border-color:transparent;animation:flip .5s var(--ease) both;animation-delay:calc(var(--i)*90ms)}
+.wc.wf{border-color:var(--muted)}.wc.wf.wpop{animation:wPop .14s var(--ease)}
+.wc.wg,.wc.wy,.wc.wx{color:#fff;border-color:transparent}
+.wrow.wnew .wc.wg,.wrow.wnew .wc.wy,.wrow.wnew .wc.wx{animation:flip .5s var(--ease) both;animation-delay:calc(var(--i)*90ms)}
+.wrow.wnew.wwin .wc{animation:flip .5s var(--ease) both,wBounce .5s var(--ease) both;animation-delay:calc(var(--i)*90ms),calc(900ms + var(--i)*80ms)}
+@keyframes wPop{50%{scale:1.1}}
+@keyframes wBounce{0%,100%{translate:0 0}40%{translate:0 -16px}70%{translate:0 3px}}
+/* v87: Your puzzle stats */
+.ps-go{min-height:44px;align-self:flex-start;color:var(--accent)}
+.pzst{display:flex;flex-direction:column;gap:18px;align-items:stretch;text-align:left}
+.pzst>div:first-child{text-align:center}
+#psB{display:flex;flex-direction:column;gap:22px;min-width:0;width:100%}
+.pzst h2{margin:2px 0 0}
+.ps-top{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ps-top div{background:var(--sunk);border-radius:14px;padding:12px 8px 10px;text-align:center;display:flex;flex-direction:column;gap:2px;min-width:0}
+.ps-top b{font:600 1.9rem/1.1 var(--f-display);font-variant-numeric:lining-nums tabular-nums}
+.ps-top span{font-size:.8rem;color:var(--muted);line-height:1.25}
+.ps-h{font:600 1.05rem/1.3 var(--f-body);margin:0 0 8px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.ps-h small{font-weight:500;color:var(--muted);font-size:.84rem}
+.ps-28{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:5px}
+.ps-28 i{display:block;min-width:0;width:auto;height:auto;aspect-ratio:1;border-radius:5px;background:var(--sunk);border:1px solid var(--line)}
+.ps-28 i.l1{background:color-mix(in srgb,var(--gold) 30%,var(--surface));border-color:transparent}
+.ps-28 i.l2{background:color-mix(in srgb,var(--gold) 60%,var(--surface));border-color:transparent}
+.ps-28 i.l3{background:var(--gold);border-color:transparent}
+.ps-28 i.now{outline:2px solid var(--ink);outline-offset:1px}
+.ps-key{display:flex;align-items:center;gap:5px;justify-content:flex-end;font-size:.78rem;color:var(--muted);margin-top:6px}
+.ps-key i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.ps-dist{display:flex;flex-direction:column;gap:5px;margin:0;padding:0;list-style:none}
+.ps-dist li{display:grid;grid-template-columns:1.4em 1fr;gap:8px;align-items:center;font-variant-numeric:tabular-nums}
+.ps-dist li>span{font-weight:700;text-align:center}
+.ps-bar{display:block}
+.ps-bar i{display:block;width:var(--w);min-width:2em;box-sizing:border-box;padding:3px 8px;border-radius:6px;background:color-mix(in srgb,var(--ink) 13%,transparent);color:var(--ink);text-align:right;font-style:normal;font-weight:700;font-size:.86rem}
+.ps-dist li.now .ps-bar i{background:#3F7A37;color:#fff}
+.ps-gl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.ps-gl li{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ps-gl .dt-ico{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--gold-soft);color:var(--ink)}
+.ps-gl .dt-ico svg{width:20px;height:20px}
+.ps-gl b{display:block;font-weight:600}
+.ps-gl small{display:block;color:var(--muted);font-size:.84rem;line-height:1.35}
+.ps-gl .ps-n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;font-size:1.05rem;line-height:1.2}
+.ps-gl .ps-n span{display:block;font-weight:500;font-size:.76rem;color:var(--muted)}
+.ps-empty{color:var(--muted);text-align:center;padding:12px}
+@media (max-width:380px){.ps-top{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:no-preference){.pzst.ps-in .ps-bar i{animation:psGrow .7s var(--expo) both;animation-delay:calc(var(--k)*70ms)}
+.pzst.ps-in .ps-28 i{animation:psDot .35s var(--ease) both;animation-delay:calc(var(--k)*14ms)}}
+@keyframes psGrow{from{width:2em}}
+@keyframes psDot{from{scale:.3;opacity:0}}
 .wc.wg{background:#3F7A37}.wc.wy{background:#A8851A}.wc.wx{background:#6B736D}
 @keyframes flip{0%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}@keyframes pop{50%{transform:scale(1.08)}}
 .wkeys{display:flex;flex-direction:column;gap:6px;align-items:center;user-select:none}
@@ -3670,6 +3714,7 @@ function openPlay(g){if(g==="quiz")return openEndless();if(g==="miss")return ope
 const funHead=(t,sub)=>`<div class="fun-hd"><div class="kicker">${esc(sub)}</div><h2>${esc(t)}</h2></div>`;
 function funDone(g,title,line,share){const box=$("#fun");if(!box)return;
   box.insertAdjacentHTML("beforeend",`<div class="fun-end"><p>${line}</p><div class="actions"><button class="btn primary" id="funShare">${I.send}Share</button><button class="btn ghost" id="funNext">${nextGame(g)?`Next: ${esc(DAILY.find(x=>x[0]===nextGame(g))[1])}`:"Keep playing"}</button></div><p class="muted fun-tmr">A new one arrives tomorrow.</p></div>`);
+  {const fe=box.querySelector(".fun-end:last-of-type");if(fe&&!fe.querySelector("[data-pstats]")){fe.insertAdjacentHTML("beforeend",`<button class="linkbtn ps-go" data-pstats>${I_STATS}<span>Your puzzle stats</span></button>`);fe.querySelector("[data-pstats]").onclick=()=>openPStats(g)}}
   $("#funShare").onclick=()=>shareText(share);$("#funNext").onclick=()=>{const n=nextGame(g);n?openPlay(n):openEndless()};paintFresh();burst($(".fun-end p"),14);buzz(30)}
 const nextGame=g=>{const i=DAILY.findIndex(x=>x[0]===g);return DAILY.slice(i+1).concat(DAILY.slice(0,i)).map(x=>x[0]).find(x=>!dDone(x))};
 
@@ -3678,19 +3723,20 @@ let wordKey=null,wordKb=0;
 async function fWord(){const F=await loadFun();const box=$("#fun");if(!box)return;if(!F){box.innerHTML=funOff();return}
   const order=shufR(F.words,rngFor("words-v1")),ans=order[funDay()%order.length],A=ans.w;
   const V=new Set((F.vocab||"").split(" ").concat(F.words.map(x=>x.w)));
-  let st=dGet("word")||{g:[],done:false};let cur="";
+  let st=dGet("word")||{g:[],done:false};let cur="",fresh=st.g.length?-2:-1,typed=-1;
   const score=g=>{const r=Array(5).fill("x"),left={};for(let i=0;i<5;i++){if(g[i]===A[i])r[i]="g";else left[A[i]]=(left[A[i]]||0)+1}for(let i=0;i<5;i++)if(r[i]!=="g"&&left[g[i]]){r[i]="y";left[g[i]]--}return r};
   const keys=()=>{const m={};st.g.forEach(g=>score(g).forEach((s,i)=>{const c=g[i];if(s==="g"||m[c]==="g")m[c]="g";else if(s==="y"||m[c]==="y")m[c]="y";else m[c]=m[c]||"x"}));return m};
   const draw=()=>{const km=keys();box.innerHTML=funHead("Lamp word",`Puzzle ${funDay()+1} · a new word every day`)+
-    `<div class="wgrid" role="grid" aria-label="Your guesses">${Array.from({length:6},(_,r)=>{const g=st.g[r]||(r===st.g.length?cur.padEnd(5):"     ");const s=st.g[r]?score(g):null;return `<div class="wrow${r===st.g.length&&!st.done?" now":""}" role="row">${[...g].map((c,i)=>`<span role="gridcell" class="wc ${s?"w"+s[i]:c.trim()?"wf":""}" style="--i:${i}" aria-label="${c.trim()?c+(s?{g:", right place",y:", in the word",x:", not in the word"}[s[i]]:""):"empty"}">${c.trim()}</span>`).join("")}</div>`}).join("")}</div>`+
+    `<div class="wgrid" role="grid" aria-label="Your guesses">${Array.from({length:6},(_,r)=>{const g=st.g[r]||(r===st.g.length?cur.padEnd(5):"     ");const s=st.g[r]?score(g):null;const nw=s&&(fresh===-2||r===fresh),win=nw&&r===fresh&&st.g[r]===A;return `<div class="wrow${r===st.g.length&&!st.done?" now":""}${nw?" wnew":""}${win?" wwin":""}" role="row">${[...g].map((c,i)=>`<span role="gridcell" class="wc ${s?"w"+s[i]:c.trim()?"wf"+(r===st.g.length&&i===typed?" wpop":""):""}" style="--i:${i}" aria-label="${c.trim()?c+(s?{g:", right place",y:", in the word",x:", not in the word"}[s[i]]:""):"empty"}">${c.trim()}</span>`).join("")}</div>`}).join("")}</div>`+
     (st.done?"":`<div class="wkeys">${["QWERTYUIOP","ASDFGHJKL","⏎ZXCVBNM⌫"].map(row=>`<div>${[...row].map(c=>`<button data-k="${c}" class="${km[c]?"k"+km[c]:""}${c==="⏎"||c==="⌫"?" wide":""}" aria-label="${c==="⏎"?"Enter":c==="⌫"?"Delete":c}">${c==="⏎"?"Enter":c}</button>`).join("")}</div>`).join("")}</div>`);
-    box.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>key(b.dataset.k));if(st.done)end()};
+    box.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>key(b.dataset.k));fresh=-1;typed=-1;if(st.done)end()};
   const key=c=>{if(st.done)return;if(c==="⌫"){cur=cur.slice(0,-1);draw();return}
     if(c==="⏎"){if(cur.length<5){shake("Five letters, please");return}if(!V.has(cur)){shake("That word isn't in Lamp's word list");return}
-      st.g.push(cur);cur="";if(st.g[st.g.length-1]===A||st.g.length===6)st.done=true;dSet("word",st);draw();return}
-    if(cur.length<5){cur+=c;buzz(4);draw()}};
+      st.g.push(cur);cur="";fresh=st.g.length-1;if(st.g[st.g.length-1]===A||st.g.length===6)st.done=true;dSet("word",st);draw();return}
+    if(cur.length<5){cur+=c;typed=cur.length-1;buzz(4);draw()}};
   const shake=m=>{toast(m);const r=box.querySelector(".wrow.now");if(r&&!reduced())r.animate([{transform:"translateX(0)"},{transform:"translateX(-7px)"},{transform:"translateX(7px)"},{transform:"translateX(0)"}],{duration:260})};
-  const end=async()=>{const won=st.g[st.g.length-1]===A;const vt=await wordVerse(ans.ref).catch(()=>"");if(!$("#fun")||box.querySelector(".fun-end"))return;
+  const end=async()=>{const won=st.g[st.g.length-1]===A;const just=box.querySelector(".wrow.wnew");const vt=await wordVerse(ans.ref).catch(()=>"");
+    if(just&&!reduced())await new Promise(r=>setTimeout(r,won?1500:900));if(!$("#fun")||box.querySelector(".fun-end"))return;
     box.insertAdjacentHTML("beforeend",`<div class="wverse"><div class="kicker">${won?"You found it":"Today's word was"} · ${esc(A)}</div><p>“${esc(vt).replace(new RegExp(`\\b(${A})\\b`,"i"),'<mark class="wv-m">$1</mark>')}”</p><button class="linkbtn" id="wRead">${esc(refLbl(ans.ref))} · BSB</button></div>`);
     $("#wRead").onclick=()=>{const [b,c,v]=ans.ref.split(".");$("#scrim")?.remove();openPassage(passFor(b,+c),false,+v)};
     const grid=st.g.map(g=>score(g).map(s=>({g:"🟩",y:"🟨",x:"⬜"})[s]).join("")).join("\n");
@@ -4588,12 +4634,65 @@ async function openCompare(p,v,ref,cur,curText){
     $("#cmpBig").onclick=async()=>{const b=$("#cmpBig");b.disabled=true;b.lastChild.textContent="Loading…";
       await Promise.all(big.map(async t=>{const x=await cmpText(t,p,v);if(x)got[t]=x}));if(!$("#cmp"))return;
       const miss=big.filter(t=>!got[t]);m.innerHTML=miss.length?`<p class="muted cmp-off">${miss.join(", ")} couldn't load. Try again with a signal.</p>`:"";paint()}}}
+/* ===== v87: Your puzzle stats (like Wordle's and NYT Games' statistics; worked out on this device from the saved puzzles) ===== */
+const I_STATS=`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>`;
+function psAll(){const o={};DAILY.forEach(([g])=>o[g]={});
+  for(let i=0;i<localStorage.length;i++){const m=/^lamp-d-([a-z]+)-(\d+)$/.exec(localStorage.key(i)||"");if(!m||!o[m[1]])continue;
+    try{const v=JSON.parse(localStorage.getItem(m[0]));if(v&&v.done)o[m[1]][+m[2]]=v}catch(e){}}
+  return o}
+const psPct=(a,b)=>b?Math.round(a/b*100)+"%":"–";
+function psData(F){const A=psAll(),today=funDay(),fs=funStats(),R={};
+  const wo=F&&F.words?shufR(F.words,rngFor("words-v1")):null;
+  const W=Object.entries(A.word).filter(([,v])=>Array.isArray(v.g)&&v.g.length),dist=[0,0,0,0,0,0];let wWon=0,wToday=0;
+  W.forEach(([d,v])=>{const n=v.g.length,won=wo?v.g[n-1]===wo[d%wo.length].w:n<6;if(won){wWon++;dist[n-1]++;if(+d===today)wToday=n}});
+  R.word={n:W.length,won:wWon,dist,today:wToday};
+  const ent=g=>Object.entries(A[g]).map(([d,v])=>[+d,v]);
+  const F5=ent("five").filter(([,v])=>Array.isArray(v.a)),f5=F5.map(([,v])=>v.a.slice(0,5).filter(Boolean).length);
+  R.five={n:F5.length,avg:f5.length?f5.reduce((a,b)=>a+b,0)/f5.length:0,perfect:f5.filter(x=>x===5).length};
+  const P=ent("pic");R.pic={n:P.length,won:P.filter(([,v])=>v.won).length};
+  const C=ent("conn").filter(([,v])=>Array.isArray(v.found));R.conn={n:C.length,won:C.filter(([,v])=>v.found.length===4).length,perfect:C.filter(([,v])=>v.found.length===4&&!v.miss).length};
+  const H=ent("who");R.who={n:H.length,won:H.filter(([,v])=>v.won).length,first:H.filter(([,v])=>v.won&&v.n===1&&!(v.miss||[]).length).length};
+  const O=ent("order");R.order={n:O.length,perfect:O.filter(([,v])=>!v.miss).length};
+  const E=ent("where").filter(([,v])=>Array.isArray(v.g)),es=E.map(([,v])=>v.g.reduce((a,x)=>a+(+x.p||0),0));
+  R.where={n:E.length,best:es.length?Math.max(...es):0,avg:es.length?Math.round(es.reduce((a,b)=>a+b,0)/es.length):0};
+  const per={};DAILY.forEach(([g])=>Object.keys(A[g]).forEach(d=>per[d]=(per[d]||0)+1));
+  R.days28=Array.from({length:28},(_,k)=>{const d=today-27+k;return{d,n:per[d]||0}});
+  R.total=Object.values(per).reduce((a,b)=>a+b,0);R.daysAll=Object.keys(per).length;
+  R.run=fs.last>=today-1?(fs.run||0):0;R.best=Math.max(fs.best||0,R.run);
+  return R}
+const psDate=d=>new Date(Date.UTC(2026,0,1)+d*864e5).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"});
+function psHTML(R){const nm=g=>DAILY.find(x=>x[0]===g)[1];
+  if(!R.total)return `<div class="ps-empty">${typeof fieldEmpty==="function"?fieldEmpty("lamp"):""}<p>Finish a daily puzzle and your stats start here.</p></div>`;
+  const top=[[R.daysAll,R.daysAll===1?"day played":"days played"],[R.total,R.total===1?"puzzle finished":"puzzles finished"],[R.run,R.run===1?"day in a row":"days in a row"],[R.best,"best run"]];
+  const on28=R.days28.filter(x=>x.n).length;
+  const mx=Math.max(1,...R.word.dist);
+  const row=(g,line,big,sub)=>{if(!R[g].n){line="Not played yet";big="–";sub=""}return `<li><span class="dt-ico" aria-hidden="true">${DICON[g]||""}</span><span><b>${esc(nm(g))}</b><small>${line}</small></span><span class="ps-n">${big}<span>${sub}</span></span></li>`};
+  const w=R.word,f=R.five,p=R.pic,c=R.conn,h=R.who,o=R.order,e=R.where,pl=n=>`${n} played`;
+  return `<div class="ps-top">${top.map(([n,l])=>`<div><b data-psn="${n}">${n.toLocaleString("en-GB")}</b><span>${l}</span></div>`).join("")}</div>
+  <section><h3 class="ps-h">The last four weeks<small>${on28} of 28 days</small></h3>
+    <div class="ps-28" role="img" aria-label="Daily puzzles over the last four weeks: you played on ${on28} of 28 days.">${R.days28.map((x,k)=>`<i class="${x.n?x.n>=6?"l3":x.n>=3?"l2":"l1":""}${k===27?" now":""}" style="--k:${k}" title="${psDate(x.d)}: ${x.n} of ${DAILY.length}"></i>`).join("")}</div>
+    <div class="ps-key" aria-hidden="true">Fewer <i style="background:var(--sunk);border:1px solid var(--line)"></i><i style="background:color-mix(in srgb,var(--gold) 30%,var(--surface))"></i><i style="background:color-mix(in srgb,var(--gold) 60%,var(--surface))"></i><i style="background:var(--gold)"></i> All seven</div></section>
+  ${w.n?`<section><h3 class="ps-h">Lamp word guesses<small>${w.won} of ${w.n} solved</small></h3><ol class="ps-dist" aria-label="How many guesses you needed">${w.dist.map((n,k)=>`<li class="${w.today===k+1?"now":""}"><span>${k+1}</span><span class="ps-bar"><i style="--w:${Math.max(8,n/mx*100).toFixed(1)}%;--k:${k}"><span class="sr">${k+1} ${k?"guesses":"guess"}: </span>${n}<span class="sr"> ${n===1?"day":"days"}${w.today===k+1?", including today":""}</span></i></span></li>`).join("")}</ol></section>`:""}
+  <section><h3 class="ps-h">Each puzzle</h3><ul class="ps-gl">
+    ${row("word",`${pl(w.n)} · ${w.won} solved`,psPct(w.won,w.n),"solved")}
+    ${row("five",`${pl(f.n)} · ${f.perfect} perfect ${f.perfect===1?"day":"days"}`,f.n?f.avg.toFixed(1):"–","right of 5")}
+    ${row("pic",`${pl(p.n)} · ${p.won} solved`,psPct(p.won,p.n),"solved")}
+    ${row("conn",`${pl(c.n)} · ${c.perfect} with no mistakes`,psPct(c.won,c.n),"solved")}
+    ${row("who",`${pl(h.n)} · ${h.first} on the first clue`,psPct(h.won,h.n),"solved")}
+    ${row("order",`${pl(o.n)} · ${o.perfect} with no slips`,psPct(o.perfect,o.n),"no slips")}
+    ${row("where",`${pl(e.n)} · best ${e.best} of 500`,e.n?e.avg:"–","average")}
+  </ul></section>
+  <p class="muted ps-note">Worked out on this device from the puzzles you've finished here.</p>`}
+async function openPStats(from){openSheet(`<div class="pzst" id="pzst"><div><div class="kicker">Daily puzzles</div><h2>Your puzzle stats</h2></div><div id="psB"><div class="skel"><i></i><i></i><i></i></div></div></div>`,"Your puzzle stats");
+  const F=await loadFun().catch(()=>null);const b=$("#psB");if(!b)return;const R=psData(F);b.innerHTML=psHTML(R);
+  const box=$("#pzst");box.classList.add("ps-in");b.querySelectorAll("[data-psn]").forEach(el=>countUp(el,+el.dataset.psn))}
 /* ---------- The "New today" corner ---------- */
 const FINDS=[["place","Place of the day"],["art","Engraving of the day"],["fact","Did you know?"]];
 function freshHTML(full){const s=season(),n=dCount(),fs=funStats();freshWas=DAILY.filter(([g])=>dDone(g)).map(([g])=>g);
   return `<div class="fresh-top" style="--sea-c:${s.c}"><div><div class="kicker">${esc(s.n)} · ${new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})}</div><h2>${full?"New today":"Something new today"}</h2><p class="muted">${esc(s.d)}</p></div>${fs.run>1?`<span class="chip fresh-run" title="Days in a row you've played">${I.spark}${fs.run} days of play</span>`:""}</div>
   <div class="dgrid">${DAILY.map(([g,t,d])=>g==="where"?`<button class="dtile d-${g}${dDone(g)?" done":""}" data-play="${g}"><span class="dt-ico" aria-hidden="true">${DICON[g]}</span><span class="dt-txt"><b>${t}${funDay()<WH_NEW?`<span class="dt-new">New</span>`:""}</b><span>${dDone(g)?"Done today":d}</span></span>${WH_MINI}${dDone(g)?`<i class="dt-ok">${I.check}</i>`:""}</button>`:`<button class="dtile d-${g}${dDone(g)?" done":""}" data-play="${g}"><span class="dt-ico" aria-hidden="true">${DICON[g]}</span><b>${t}</b><span>${dDone(g)?"Done today":d}</span>${dDone(g)?`<i class="dt-ok">${I.check}</i>`:""}</button>`).join("")}</div>
   <div class="dprog"><span class="dbar"><i style="width:${n/DAILY.length*100}%"></i></span><span>${n===DAILY.length?`All ${DAILY.length===7?"seven":DAILY.length} done. Come back tomorrow for new ones, or keep playing.`:`${n} of ${DAILY.length} played today`}</span></div>
+  ${fs.days?`<button class="linkbtn ps-go" data-pstats>${I_STATS}<span>Your puzzle stats</span></button>`:""}
   ${missRow()}
   ${full?`<button class="btn keep" data-play="quiz">${I.play}Keep playing: fresh questions any time</button><div id="finds" class="finds"></div>`:""}`}
 const DICON={"where":"<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z\"/><circle cx=\"12\" cy=\"10\" r=\"2.4\"/></svg>","word": "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"7\" width=\"5\" height=\"5\" rx=\"1\"/><rect x=\"9.5\" y=\"7\" width=\"5\" height=\"5\" rx=\"1\"/><rect x=\"16\" y=\"7\" width=\"5\" height=\"5\" rx=\"1\"/><path d=\"M5.5 16h13\"/></svg>", "five": "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M14.5 8h-4l-.5 4a3 3 0 1 1-1 3\"/></svg>", "pic": "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"17\" rx=\"2\"/><path d=\"m4 16 5-5 4 4 2-2 5 5\"/><circle cx=\"15\" cy=\"8.5\" r=\"1.5\"/></svg>", "conn": "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/></svg>", "who": "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"8\" r=\"3.5\"/><path d=\"M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6\"/></svg>", "order": "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 5h12M8 12h12M8 19h12\"/><path d=\"M4 5h.01M4 12h.01M4 19h.01\"/></svg>"};
@@ -4603,7 +4702,7 @@ function paintFresh(){const now=DAILY.filter(([g])=>dDone(g)).map(([g])=>g),was=
     if(!was)return;const fresh=now.filter(g=>!was.includes(g));if(!fresh.length)return;
     fresh.forEach(g=>el.querySelector(`.dtile.d-${g}`)?.classList.add("justdone"));
     const bar=el.querySelector(".dbar i");if(bar&&old&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const w=bar.style.width;bar.style.transition="none";bar.style.width=old;bar.offsetWidth;bar.style.transition="";requestAnimationFrame(()=>{bar.style.width=w})}})}
-function wireFresh(el){el.querySelectorAll("[data-play]").forEach(b=>b.onclick=()=>openPlay(b.dataset.play));if(el.dataset.fresh==="full")paintFinds()}
+function wireFresh(el){el.querySelectorAll("[data-play]").forEach(b=>b.onclick=()=>openPlay(b.dataset.play));el.querySelectorAll("[data-pstats]").forEach(b=>b.onclick=()=>openPStats());if(el.dataset.fresh==="full")paintFinds()}
 async function paintFinds(){const el=$("#finds");if(!el)return;const r=rngFor("finds-"+funDay());const F=await loadFun();
   const pl=[...PLACE_PIC];const p=pickR(pl,r);const ai=pickR(ART.map((a,i)=>i).filter(i=>i<100),r);const fq=F?pickR(F.q.filter(x=>x.f),r):null;
   const pn=p.split("-").map(w=>w[0].toUpperCase()+w.slice(1)).join(" ").replace(" Of "," of ");
