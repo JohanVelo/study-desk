@@ -93,6 +93,10 @@ def run():
             subprocess.run(["xcrun", "simctl", "terminate", UDID, "com.apple.mobilesafari"], capture_output=True); time.sleep(15)
     # a stuck page load or script should fail loudly, not hang until the job is cancelled
     d.set_page_load_timeout(90); d.set_script_timeout(30)
+    # 20-21 Dec runs: on a slow Intel simulator a tap or re-render sometimes took over the driver's 120 s read
+    # timeout (a different screen each run), so wait up to 240 s per call; the 300 s watchdog still names a real hang
+    try: d.command_executor._client_config.timeout = 240
+    except Exception: pass
     try:
         info = js(d, "return navigator.userAgent")
         note("iPhone" in info, "real Mobile Safari: " + info)
