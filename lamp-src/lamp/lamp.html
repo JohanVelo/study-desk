@@ -2941,7 +2941,30 @@ html:not(.plainbg) .view>div>.kicker:first-child{background:color-mix(in srgb,va
 .adv-d.dn{background:color-mix(in srgb,#8A63C4 16%,var(--surface));border-color:color-mix(in srgb,#8A63C4 45%,var(--line));color:#5E3D96}
 :root[data-theme=dark] .adv-d.dn{color:#D2BCF3}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .adv-d.dn{color:#D2BCF3}}
-.adv-d.now{box-shadow:0 0 0 2px var(--gold)}.adv-d.sel{outline:2px solid var(--accent);outline-offset:2px}
+.adv-d.now{box-shadow:0 0 0 2px var(--gold)}
+/* v88: Christmas to Epiphany */
+.advcard.xmscard{border-color:color-mix(in srgb,var(--gold) 40%,var(--line));background:linear-gradient(120deg,color-mix(in srgb,var(--gold) 13%,var(--surface)),var(--surface) 65%)}
+.xms-s{width:84px;height:66px;flex:none;overflow:visible}
+.xms-s.big{width:150px;height:118px}
+.advcard .xms-s{width:84px;height:66px}
+.xms-r{stroke:color-mix(in srgb,var(--muted) 45%,transparent);stroke-width:2.6;stroke-linecap:round;transition:stroke .4s var(--ease)}
+.xms-r.on{stroke:var(--gold)}
+.xms-core{fill:color-mix(in srgb,var(--muted) 30%,var(--surface));stroke:color-mix(in srgb,var(--muted) 55%,transparent);stroke-width:1.2}
+.xms-s.lit .xms-core{fill:#F2C14E;stroke:#C9962A;filter:drop-shadow(0 0 5px rgba(242,193,78,.75))}
+.xms-s.all .xms-core{filter:drop-shadow(0 0 9px rgba(242,193,78,.95))}
+@media (prefers-reduced-motion:no-preference){.xms-s.lit .xms-core{animation:xmsGlow 3.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.xms-r.just{animation:xmsRay .7s var(--expo) both}}
+@keyframes xmsGlow{to{scale:1.08}}
+@keyframes xmsRay{from{stroke-dasharray:1 40;stroke:#fff}}
+.xms .adv-grid{grid-template-columns:repeat(6,1fr)}
+.xms .adv-d{font-size:.9rem;line-height:1.1;flex-direction:column}
+.xms .adv-d small{display:block;font-size:.68rem;font-weight:500;color:var(--muted)}
+.xms .adv-d.dn small{color:inherit}
+.xms .adv-d.dn{background:color-mix(in srgb,var(--gold) 18%,var(--surface));border-color:color-mix(in srgb,var(--gold) 50%,var(--line));color:var(--ink)}
+@media (max-width:420px){.xms .adv-grid{grid-template-columns:repeat(4,1fr)}}
+.adv-ck.ck-new svg path{stroke-dasharray:30;stroke-dashoffset:30;animation:ckDraw .5s var(--ease) .05s forwards}
+@media (prefers-reduced-motion:reduce){.adv-ck.ck-new svg path{animation:none;stroke-dashoffset:0}}
+@keyframes ckDraw{to{stroke-dashoffset:0}}.adv-d.sel{outline:2px solid var(--accent);outline-offset:2px}
 .adv-d[aria-disabled]{background:var(--sunk);color:var(--muted);cursor:default}
 .adv-d:not([aria-disabled]):active{transform:scale(.94)}
 /* v62 Advent together */
@@ -4961,6 +4984,7 @@ function vToday(){
   ${wkrCard()}
   ${yrTeaser()}
   ${advCard()}
+  ${xmsCard()}
   ${otdCard()}
   ${snToday()}
   ${plToday()}
@@ -8628,7 +8652,53 @@ function advWire(){const sc=$("#scrim");if(!sc)return;sc.querySelectorAll("[data
 document.addEventListener("click",e=>{const t=e.target.closest?.("[data-adv],[data-advr],[data-advk]");if(!t)return;const a=advInfo(),k=a?a.key:"adv"+new Date().getFullYear();
   if(t.hasAttribute("data-adv")){buzz?.(8);openAdvent();return}
   if(t.hasAttribute("data-advr")){const i=+t.dataset.advr;if(!advSt(k)[i])advMark(k,i,true);openRef(ADV[i][0]);return}
-  const i=+t.dataset.advk,on=!advSt(k)[i];advMark(k,i,on);if(on){burst?.(t,8);buzz?.(10)}const inSheet=!!t.closest(".advsheet"),host=t.closest("#gAdv")?"#gAdv":"#advCard";advPaint(inSheet?`.advsheet [data-advk="${i}"]`:null);if(!inSheet)$(`${host} [data-advk="${i}"]`)?.focus({preventScroll:true})});
+  const i=+t.dataset.advk,on=!advSt(k)[i];advMark(k,i,on);if(on){burst?.(t,8);buzz?.(10)}const inSheet=!!t.closest(".advsheet"),host=t.closest("#gAdv")?"#gAdv":"#advCard";advPaint(inSheet?`.advsheet [data-advk="${i}"]`:null);if(!inSheet)$(`${host} [data-advk="${i}"]`)?.focus({preventScroll:true});if(on)document.querySelectorAll(`[data-advk="${i}"]`).forEach(b=>b.classList.add("ck-new"))});
+
+/* ===== v88: From Christmas to Epiphany (like YouVersion's Christmas plans and the church's twelve days of Christmas): 12 short BSB readings, 26 December to 6 January, a star that gains a ray for each one read ===== */
+const XMS=[["GAL.4.4","Galatians 4:4–7","When the time had fully come, God sent His Son, born of a woman."],
+ ["1JN.1.1","1 John 1:1–4","The Word of life, seen with our own eyes and touched with our own hands."],
+ ["MAT.2.13","Matthew 2:13–18","Joseph takes the Child and His mother by night to Egypt."],
+ ["LUK.2.22","Luke 2:22–35","Simeon holds the Child: my eyes have seen Your salvation."],
+ ["LUK.2.36","Luke 2:36–40","Anna gives thanks, and the Child grows strong, filled with wisdom."],
+ ["PSA.90.1","Psalm 90:1–12","As the year ends: teach us to number our days."],
+ ["LUK.2.21","Luke 2:21","On the eighth day He is named Jesus, the name the angel had given Him."],
+ ["HEB.1.1","Hebrews 1:1–4","In these last days God has spoken to us by His Son."],
+ ["COL.1.15","Colossians 1:15–20","The Son is the image of the invisible God."],
+ ["2CO.8.9","2 Corinthians 8:9","Though He was rich, yet for your sakes He became poor."],
+ ["ISA.60.1","Isaiah 60:1–6","Arise, shine, for your light has come. Nations will come to your light."],
+ ["MAT.2.1","Matthew 2:1–12","The Magi follow His star and bring gold, frankincense and myrrh."]];
+const xmsDate=(y,i)=>new Date(y,11,26+i);
+const xmsLbl=(y,i,long)=>xmsDate(y,i).toLocaleDateString("en-GB",long?{weekday:"long",day:"numeric",month:"long"}:{day:"numeric",month:"short"});
+function xmsInfo(now=new Date()){const t=dOnly(now),m=t.getMonth(),y=m===11?t.getFullYear():t.getFullYear()-1;
+  const i=Math.round((t-xmsDate(y,0))/864e5);if(i<0||i>11)return null;return{y,i,key:"xms"+y}}
+const xmsSt=k=>tpState(k).d||{};
+function xmsMark(k,i,on){const st=tpState(k),d={...(st.d||{})};if(on)d[i]=new Date().toISOString();else delete d[i];const tp={...(state.settings.tp||{}),[k]:{d}};state.settings.tp=tp;queue({settings:{tp}})}
+function xmsStar(st,big,just){const n=Object.keys(st).length;
+  const rays=XMS.map((_,i)=>{const a=(i*30-90)*Math.PI/180,r1=16,r2=i%3===0?31:26,cx=46,cy=34;
+    return `<line class="xms-r${st[i]?" on":""}${just===i?" just":""}" x1="${(cx+Math.cos(a)*r1).toFixed(1)}" y1="${(cy+Math.sin(a)*r1).toFixed(1)}" x2="${(cx+Math.cos(a)*r2).toFixed(1)}" y2="${(cy+Math.sin(a)*r2).toFixed(1)}"/>`}).join("");
+  return `<svg class="xms-s${big?" big":""}${n?" lit":""}${n===12?" all":""}" viewBox="0 0 92 68" role="img" aria-label="A star with ${n} of 12 rays lit, one for each reading">${rays}<path class="xms-core" d="M46 22l3.4 7.6 8.3.9-6.2 5.6 1.8 8.1L46 40l-7.3 4.2 1.8-8.1-6.2-5.6 8.3-.9z"/></svg>`}
+function xmsKick(y,i){return i===11?"Epiphany · 6 January":i===6?"New Year's Day":`Christmas · ${xmsLbl(y,i)}`}
+function xmsCard(){const a=xmsInfo();if(!a)return"";const st=xmsSt(a.key),n=Object.keys(st).length,[ref,lbl,line]=XMS[a.i],done=!!st[a.i];
+  return `<section class="card advcard xmscard${done?" done":""}" id="xmsCard" aria-labelledby="xmsH">${xmsStar(st,false,XMSS.just)}<div class="adv-t"><div class="kicker">${xmsKick(a.y,a.i)}</div><h2 id="xmsH">${esc(line)}</h2></div>
+    <div class="adv-acts"><button class="btn sm${done?"":" primary"}" data-xmr="${a.i}">${I.open}Read ${esc(lbl)}</button><button class="btn sm ghost adv-ck" data-xmk="${a.i}" aria-pressed="${done}">${done?I.check+"Read":"Mark as read"}</button><button class="btn sm ghost" data-xms>Readings · ${n} of 12</button></div></section>`}
+const XMSS={sel:null,just:null};
+function xmsSheetBody(){const a=xmsInfo()||(()=>{const t=new Date(),y=t.getMonth()===11?t.getFullYear():t.getFullYear()-1;return{y,i:t<xmsDate(y,0)?-1:12,key:"xms"+y}})();
+  const st=xmsSt(a.key),n=Object.keys(st).length,open=i=>a.i>=i;
+  const sel=XMSS.sel!=null?XMSS.sel:a.i>=0?Math.min(11,a.i):null,pick=sel!=null&&open(sel)?XMS[sel]:null;
+  return `<div class="pcard advsheet xms"><div class="kick">Christmas to Epiphany · ${n} of 12 read</div><h2>Twelve readings from Christmas to Epiphany</h2>
+    <div class="adv-top">${xmsStar(st,true,XMSS.just)}<p class="muted adv-why">The twelve days of Christmas run from Christmas Day to Epiphany on 6 January, when many churches remember the Magi's visit. One short reading a day, and the star gains a ray for each one you read.</p></div>
+    ${pick?`<div class="adv-pick" aria-live="polite"><div class="kicker">${esc(xmsKick(a.y,sel))}</div><b>${esc(pick[1])}</b><p>${esc(pick[2])}</p>${sel===6?`<p class="muted xms-note">Luke counts eight days to His naming; many churches remember it on 1 January.</p>`:""}<div class="adv-acts"><button class="btn sm primary" data-xmr="${sel}">${I.open}Read it</button><button class="btn sm ghost adv-ck" data-xmk="${sel}" aria-pressed="${!!st[sel]}">${st[sel]?I.check+"Read":"Mark as read"}</button></div></div>`
+      :`<p class="adv-pick muted" aria-live="polite">${a.i<0?"The readings open one a day from 26 December.":"Pick a day to see its reading."}</p>`}
+    <div class="adv-grid" role="group" aria-label="Days from Christmas to Epiphany">${XMS.map((x,i)=>{const o=open(i),dn=!!st[i],d=xmsDate(a.y,i);return `<button class="adv-d${dn?" dn":""}${i===sel?" sel":""}${a.i===i?" now":""}" data-xmd="${i}"${o?"":` aria-disabled="true"`} style="--k:${i}"><span aria-hidden="true">${dn?I.check:d.getDate()}</span><small aria-hidden="true">${d.toLocaleDateString("en-GB",{month:"short"})}</small><span class="sr">${xmsLbl(a.y,i,true)}${o?`, ${esc(x[1])}${dn?", read":""}`:`, opens on ${xmsLbl(a.y,i)}`}</span></button>`}).join("")}</div>
+    <p class="muted tp-note">Readings use your chosen translation and open at their first verse.</p></div>`}
+function openXmas(){XMSS.sel=null;openSheet(xmsSheetBody(),"Christmas to Epiphany");xmsWire()}
+function xmsPaint(focus){const sc=$("#scrim"),c=sc?.querySelector(".xms");if(c){c.outerHTML=xmsSheetBody();xmsWire();if(focus)sc.querySelector(focus)?.focus({preventScroll:true})}const t=$("#xmsCard");if(t)t.outerHTML=xmsCard()}
+function xmsWire(){const sc=$("#scrim");if(!sc)return;sc.querySelectorAll("[data-xmd]").forEach(b=>b.onclick=()=>{const i=+b.dataset.xmd;if(b.getAttribute("aria-disabled")){const a=xmsInfo(),y=a?a.y:(new Date().getMonth()===11?new Date().getFullYear():new Date().getFullYear()-1);toast(`This reading opens on ${xmsLbl(y,i,true)}.`);buzz?.(6);return}XMSS.sel=i;buzz?.(8);xmsPaint(`[data-xmd="${i}"]`)})}
+document.addEventListener("click",e=>{const t=e.target.closest?.("[data-xms],[data-xmr],[data-xmk]");if(!t)return;const a=xmsInfo(),k=a?a.key:"xms"+(new Date().getMonth()===11?new Date().getFullYear():new Date().getFullYear()-1);
+  if(t.hasAttribute("data-xms")){buzz?.(8);openXmas();return}
+  if(t.hasAttribute("data-xmr")){const i=+t.dataset.xmr;if(!xmsSt(k)[i])xmsMark(k,i,true);openRef(XMS[i][0]);return}
+  const i=+t.dataset.xmk,on=!xmsSt(k)[i];xmsMark(k,i,on);XMSS.just=on?i:null;if(on){burst?.(t,8);buzz?.(10);if(Object.keys(xmsSt(k)).length===12)chime?.()}
+  const inSheet=!!t.closest(".xms");xmsPaint(inSheet?`.xms [data-xmk="${i}"]`:null);XMSS.just=null;if(!inSheet)$(`#xmsCard [data-xmk="${i}"]`)?.focus({preventScroll:true});if(on)document.querySelectorAll(`[data-xmk="${i}"]`).forEach(b=>b.classList.add("ck-new"))});
 
 /* ===== v63: the same story in the other Gospels (like the ESV's and Logos's parallel passages, a simple Gospel harmony): at the end of a Gospel chapter, the events it shares with Matthew, Mark, Luke or John, each opening at the matching verses (BSB-checked in t78) ===== */
 const GPAR=[["John the Baptist prepares the way",["MAT.3.1-12","MRK.1.1-8","LUK.3.1-18","JHN.1.19-28"]],["Jesus is baptised",["MAT.3.13-17","MRK.1.9-11","LUK.3.21-22"]],["Tempted in the wilderness",["MAT.4.1-11","MRK.1.12-13","LUK.4.1-13"]],["Calling the first disciples",["MAT.4.18-22","MRK.1.16-20","LUK.5.1-11"]],["A man with leprosy is healed",["MAT.8.1-4","MRK.1.40-45","LUK.5.12-16"]],["A paralysed man let down through the roof",["MAT.9.1-8","MRK.2.1-12","LUK.5.17-26"]],["Levi (Matthew) is called",["MAT.9.9-13","MRK.2.13-17","LUK.5.27-32"]],["Lord of the Sabbath",["MAT.12.1-8","MRK.2.23-28","LUK.6.1-5"]],["The twelve apostles chosen",["MAT.10.1-4","MRK.3.13-19","LUK.6.12-16"]],["The parable of the sower",["MAT.13.1-23","MRK.4.1-20","LUK.8.4-15"]],["The mustard seed",["MAT.13.31-32","MRK.4.30-32","LUK.13.18-19"]],["Jesus calms the storm",["MAT.8.23-27","MRK.4.35-41","LUK.8.22-25"]],["The man with many demons",["MAT.8.28-34","MRK.5.1-20","LUK.8.26-39"]],["Jairus' daughter and the woman who touched his cloak",["MAT.9.18-26","MRK.5.21-43","LUK.8.40-56"]],["Rejected in his home town",["MAT.13.53-58","MRK.6.1-6","LUK.4.16-30"]],["The death of John the Baptist",["MAT.14.1-12","MRK.6.14-29"]],["Feeding the five thousand",["MAT.14.13-21","MRK.6.30-44","LUK.9.10-17","JHN.6.1-14"]],["Walking on the water",["MAT.14.22-33","MRK.6.45-52","JHN.6.16-21"]],["Feeding the four thousand",["MAT.15.32-39","MRK.8.1-10"]],["Peter: you are the Christ",["MAT.16.13-20","MRK.8.27-30","LUK.9.18-20"]],["Take up your cross",["MAT.16.24-28","MRK.8.34-38","LUK.9.23-27"]],["The transfiguration",["MAT.17.1-13","MRK.9.2-13","LUK.9.28-36"]],["Let the little children come",["MAT.19.13-15","MRK.10.13-16","LUK.18.15-17"]],["The rich young man",["MAT.19.16-30","MRK.10.17-31","LUK.18.18-30"]],["Blind Bartimaeus",["MAT.20.29-34","MRK.10.46-52","LUK.18.35-43"]],["The entry into Jerusalem",["MAT.21.1-11","MRK.11.1-11","LUK.19.28-40","JHN.12.12-19"]],["Clearing the temple",["MAT.21.12-17","MRK.11.15-19","LUK.19.45-48"]],["The greatest commandment",["MAT.22.34-40","MRK.12.28-34"]],["The widow's offering",["MRK.12.41-44","LUK.21.1-4"]],["Anointed at Bethany",["MAT.26.6-13","MRK.14.3-9","JHN.12.1-8"]],["The Last Supper",["MAT.26.17-30","MRK.14.12-26","LUK.22.7-23"]],["Prayer in Gethsemane",["MAT.26.36-46","MRK.14.32-42","LUK.22.39-46"]],["Arrested",["MAT.26.47-56","MRK.14.43-52","LUK.22.47-53","JHN.18.1-11"]],["Peter denies Jesus",["MAT.26.69-75","MRK.14.66-72","LUK.22.54-62","JHN.18.15-27"]],["Before Pilate",["MAT.27.11-26","MRK.15.1-15","LUK.23.13-25","JHN.18.28-40"]],["The crucifixion",["MAT.27.32-56","MRK.15.21-41","LUK.23.26-49","JHN.19.16-37"]],["The burial",["MAT.27.57-61","MRK.15.42-47","LUK.23.50-56","JHN.19.38-42"]],["The empty tomb",["MAT.28.1-10","MRK.16.1-8","LUK.24.1-12","JHN.20.1-10"]]];
