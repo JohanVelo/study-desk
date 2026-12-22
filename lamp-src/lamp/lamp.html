@@ -2918,6 +2918,31 @@ html:not(.plainbg) .view>div>.kicker:first-child{background:color-mix(in srgb,va
 
 
 /* v61 Advent */
+.vycard{position:relative;padding:16px 18px;border:1px solid color-mix(in srgb,#C8902E 34%,var(--line));background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,#E8B04B 16%,transparent),transparent 60%),var(--surface)}
+.vycard h2{font-size:1.15rem;margin:2px 0 6px;text-wrap:balance}.vycard>p{margin:0 0 12px;color:var(--muted);font-size:.95rem}
+.vycard:has(.vy-x)>:is(.kicker,h2,.vy-q){padding-right:46px}
+.vycard>p.vy-q,.vy-q{margin:6px 0 4px;font-family:var(--f-display);font-style:italic;font-size:1.3rem;line-height:1.32;color:var(--ink);text-wrap:pretty}
+.vy-ref{display:block;margin:0 0 12px;font-size:.88rem;font-weight:600;color:color-mix(in srgb,#9A6A12 80%,var(--ink))}
+[data-theme="dark"] .vy-ref{color:#E6BE6E}
+.vy-x{position:absolute;top:8px;right:8px}
+.vycard .adv-acts .btn{min-height:44px}
+.vy-in{animation:vyIn .7s var(--expo) both}@keyframes vyIn{from{opacity:0;transform:translateY(8px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+.vy-list{display:grid;gap:10px;grid-template-columns:1fr}
+@media (min-width:700px){.vy-list{grid-template-columns:1fr 1fr}}
+.vy-o{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;min-height:44px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;position:relative}
+.vy-o b{font-size:.98rem;padding-right:26px}.vy-o .vy-r{font-size:.8rem;color:var(--muted);font-weight:600}
+.vy-o .vy-t{font-size:.9rem;color:var(--muted);line-height:1.4}
+.vy-o[aria-pressed="true"]{border-color:color-mix(in srgb,#C8902E 70%,var(--line));background:color-mix(in srgb,#E8B04B 12%,var(--surface));box-shadow:0 0 0 1px color-mix(in srgb,#C8902E 55%,transparent)}
+.vy-o[aria-pressed="true"] .vy-t{color:var(--ink)}
+.vy-o .vy-ck{position:absolute;top:11px;right:12px;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center}
+.vy-o[aria-pressed="true"] .vy-ck{background:#B57F1F;border-color:#B57F1F;color:#fff}
+.vy-o .vy-ck svg{width:12px;height:12px;opacity:0}.vy-o[aria-pressed="true"] .vy-ck svg{opacity:1}
+.vy-sub{margin:4px 0 0;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.vy-foot{position:sticky;bottom:-24px;margin:0 -24px -24px;padding:12px 24px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(to bottom,color-mix(in srgb,var(--surface) 0%,transparent),var(--surface) 30%);display:flex;justify-content:flex-end}
+@media (max-width:640px){.vy-foot{margin:0 -20px calc(-24px - env(safe-area-inset-bottom,0px));padding:12px 20px calc(14px + env(safe-area-inset-bottom,0px));bottom:calc(-24px - env(safe-area-inset-bottom,0px))}}
+.vy-foot .btn{min-height:48px;width:100%;max-width:360px}
+.rail-foot .verse.vy-rv{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+@media (prefers-reduced-motion:reduce){.vy-in{animation:none}}
 .advcard{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:14px 16px;border:1px solid color-mix(in srgb,#8A63C4 30%,var(--line));background:linear-gradient(120deg,color-mix(in srgb,#8A63C4 10%,var(--surface)),var(--surface) 65%)}
 .advcard .adv-t{min-width:0;flex:1}.advcard h2{font-size:1.15rem;margin:2px 0 4px;text-wrap:balance}.advcard p{margin:0 0 10px;color:var(--muted);font-size:.95rem}
 .adv-acts{display:flex;flex-wrap:wrap;gap:8px}.advcard>.adv-acts{flex:1 1 100%;margin-top:6px}.adv-acts .btn{min-height:44px}
@@ -3101,8 +3126,8 @@ html:not(.plainbg) .view>div>.kicker:first-child{background:color-mix(in srgb,va
     <nav class="nav" id="nav" aria-label="Sections"></nav>
     <button class="linkbtn" data-search="1" style="padding:0 12px"><span id="search1"></span>Search the Bible</button>
     <div class="rail-foot">
-      <p class="verse">“Your word is a lamp to my feet, and a light for my path.”</p>
-      <span>Psalm 119:105</span>
+      <p class="verse" id="railV">“Your word is a lamp to my feet, and a light for my path.”</p>
+      <span id="railR">Psalm 119:105</span>
       <span class="sync" id="sync1"><i></i><span>Saved on this device</span></span>
       <button class="linkbtn" data-settings="1"><span id="gear1"></span>Settings</button>
     </div>
@@ -4955,6 +4980,7 @@ function render(){
   renderNav();
   $("#view").innerHTML=`<section class="view">${({today:vToday,group:vGroup,path:vPath,learn:vLearn,journal:vJournal,ask:vAsk})[view]()}</section>`;
   after[view]&&after[view]();
+  vyRail();
 }
 function arcHTML(actIdx){
   const pct=actIdx/(ACTS.length-1)*100;
@@ -4985,6 +5011,7 @@ function vToday(){
   ${yrTeaser()}
   ${advCard()}
   ${xmsCard()}
+  ${vyCard("today")}
   ${otdCard()}
   ${snToday()}
   ${plToday()}
@@ -5726,6 +5753,7 @@ function vPath(){
     <div class="card stat"><b>${Object.values(state.saved).filter(Boolean).length}</b><span>Saved verses</span></div>
     <div class="card stat"><b>${plAns().length}</b><span>Answered prayers</span></div>
   </div>
+  ${vyCard("path")}
   ${monthCard()}
   ${yearCard()}
   ${bibleCard()}
@@ -6280,7 +6308,7 @@ let sheetOpener=null;new MutationObserver(()=>{if(!sheetOpener||$("#scrim"))retu
 function openSheet(html,label){
   const ex=$("#scrim");
   const inner=`<button class="icon-btn shx" id="shX" aria-label="Close">${I.close}</button>${html}`;
-  if(ex&&ex.dataset.kind==="sheet"){ex.querySelector(".sheet").innerHTML=inner;ex.querySelector(".sheet").scrollTop=0}
+  if(ex&&ex.dataset.kind==="sheet"){const sh=ex.querySelector(".sheet");sh.innerHTML=inner;sh.scrollTop=0;sh.setAttribute("aria-label",label);if(!reduced())sh.querySelectorAll(":scope>*:not(.shx)").forEach((c,i)=>i<6&&c.animate([{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:300,delay:i*35,easing:"cubic-bezier(.16,1,.3,1)",fill:"backwards",id:"shsw"}))}
   else{if(!ex){const ae=document.activeElement;sheetOpener=ae&&ae!==document.body?ae:null}ex?.remove();(document.querySelector(".reader")||$("#layer")).insertAdjacentHTML("beforeend",`<div class="scrim" id="scrim" data-kind="sheet"><div class="sheet" style="position:relative" role="dialog" aria-modal="true" aria-label="${esc(label)}">${inner}</div></div>`);
     $("#scrim").onclick=e=>{if(e.target.id==="scrim")$("#scrim").remove()}}
   $("#shX").onclick=()=>$("#scrim")?.remove();const _sh=$("#shX").closest(".sheet");_sh.tabIndex=-1;_sh.focus({preventScroll:true});
@@ -8699,6 +8727,52 @@ document.addEventListener("click",e=>{const t=e.target.closest?.("[data-xms],[da
   if(t.hasAttribute("data-xmr")){const i=+t.dataset.xmr;if(!xmsSt(k)[i])xmsMark(k,i,true);openRef(XMS[i][0]);return}
   const i=+t.dataset.xmk,on=!xmsSt(k)[i];xmsMark(k,i,on);XMSS.just=on?i:null;if(on){burst?.(t,8);buzz?.(10);if(Object.keys(xmsSt(k)).length===12)chime?.()}
   const inSheet=!!t.closest(".xms");xmsPaint(inSheet?`.xms [data-xmk="${i}"]`:null);XMSS.just=null;if(!inSheet)$(`#xmsCard [data-xmk="${i}"]`)?.focus({preventScroll:true});if(on)document.querySelectorAll(`[data-xmk="${i}"]`).forEach(b=>b.classList.add("ck-new"))});
+
+/* ===== v89: a verse for the year (like the Moravian Church's yearly watchword, the Jahreslosung, and the 'one verse for the year' many churches and families choose): from 26 December to 14 January Today offers 12 BSB verses (checked in t104) or one of your saved verses; the chosen one shows on Today, on My path and in the laptop sidebar all year. Saved in settings.vy[year] = {k, ref, t, at}, so it syncs ===== */
+const VY=[["ISA.43.19","Something new"],["LAM.3.23","New every morning"],["PRO.3.5","Trust with all your heart"],["PSA.90.12","Number our days"],["PHP.3.14","Press on"],["2CO.5.17","A new creation"],["ISA.40.31","Renew their strength"],["JOS.1.9","Strong and courageous"],["MAT.6.33","Seek first"],["MIC.6.8","Walk humbly"],["ROM.12.2","Be transformed"],["PSA.16.11","The path of life"]];
+const vyTidy=t=>{t=String(t||"").replace(/\s+/g," ").trim();const o=(t.match(/“/g)||[]).length,c=(t.match(/”/g)||[]).length;if(c>o)t=t.replace(/”(?=[^”]*$)/,"");if(o>c)t=t.replace(/“/,"");const so=(t.match(/‘/g)||[]).length,sc=(t.match(/’(?![a-z])/g)||[]).length;if(sc>so)t=t.replace(/’(?=[^’]*$)/,"");return t.trim()};
+function vyPickYear(now=new Date()){const m=now.getMonth(),d=now.getDate();return m===11&&d>=26?now.getFullYear()+1:m===0&&d<=14?now.getFullYear():null}
+const vyGet=Y=>{const v=(state.settings.vy||{})[Y];return v&&v.k&&v.t?v:null};
+function vyShowYear(now=new Date()){const y=now.getFullYear(),p=vyPickYear(now);if(p&&p>y&&vyGet(p))return p;return vyGet(y)?y:null}
+const vyHidden=Y=>{try{return localStorage.getItem("lamp-vy-x-"+Y)==="1"}catch(e){return false}};
+function vyCard(place){const today=place==="today",Y=today?vyPickYear():(vyShowYear()||vyPickYear());if(!Y)return"";const v=vyGet(Y);if(today&&vyHidden(Y))return"";
+  const id=today?"vyCard":"vyPath",hx=today?`<button class="icon-btn vy-x" data-vyx="${Y}" aria-label="Hide from Today">${I.close}</button>`:"";
+  if(!v)return `<section class="card vycard" id="${id}" aria-labelledby="${id}H">${hx}<div class="kicker">A verse for ${Y}</div><h2 id="${id}H">Choose a verse to carry through the year</h2><p>Many churches and families pick one verse for the new year. Read it often, learn it by heart, and let it shape the year.</p><div class="adv-acts"><button class="btn sm primary" data-vy="${Y}">Choose a verse</button></div></section>`;
+  const mem=!!state.saved?.[v.k];
+  return `<section class="card vycard" id="${id}" aria-labelledby="${id}H">${hx}<div class="kicker" id="${id}H">Your verse for ${Y}</div><p class="vy-q${VYS.just===Y?" vy-in":""}">“${esc(v.t)}”</p><span class="vy-ref">${esc(v.ref)} · ${esc(v.tr||"BSB")}</span>
+    <div class="adv-acts"><button class="btn sm ghost" data-vyr="${esc(v.k)}">${I.open}Read it</button>${mem?`<button class="btn sm ghost" data-vym="${esc(v.k)}" aria-disabled="true">${I.check}In Memorise</button>`:`<button class="btn sm ghost" data-vym="${esc(v.k)}">Learn it by heart</button>`}<button class="btn sm ghost" data-vy="${Y}">Change</button></div></section>`}
+const VYS={sel:null,Y:null,txt:{},just:null};
+async function vyText(k){if(VYS.txt[k])return VYS.txt[k];const [b,c,v]=k.split(".");try{const bk=await loadBook("BSB",b);const t=bk?.[c-1]?.[v-1];if(typeof t==="string"&&t.trim())return VYS.txt[k]=vyTidy(t)}catch(e){}return null}
+function vyOpts(){const L=VY.map(([k,l])=>({k,l,ref:vmRef(k)})),own=new Set(VY.map(x=>x[0]));
+  const S=Object.entries(state.saved||{}).filter(([k,x])=>x&&x.text&&x.ref&&!own.has(k)).sort((a,b)=>String(b[1].at||"").localeCompare(String(a[1].at||""))).slice(0,6).map(([k,x])=>{VYS.txt[k]=VYS.txt[k]||vyTidy(x.text);return{k,ref:x.ref,mine:1}});return{L,S}}
+function vyOptHTML(o){const t=VYS.txt[o.k];return `<button class="vy-o" data-vyo="${esc(o.k)}" aria-pressed="${VYS.sel===o.k}"><span class="vy-ck" aria-hidden="true">${I.check}</span>${o.l?`<b>${esc(o.l)}</b>`:""}<span class="vy-r">${esc(o.ref)}</span><span class="vy-t">${t?esc(t):`<span class="thinking"><i></i><i></i><i></i></span>`}</span></button>`}
+function vySheetBody(){const Y=VYS.Y,{L,S}=vyOpts(),cur=vyGet(Y);
+  return `<div class="pcard vysheet" id="vyS"><div class="kick">A verse for ${Y}</div><h2>Choose your verse for ${Y}</h2>
+    <p class="muted">Pick the one that speaks to where you are. It will greet you on Today and on My path all year${cur?`. Right now it is ${esc(cur.ref)}`:""}.</p>
+    <div class="vy-list" role="group" aria-label="Verses to choose from">${L.map(vyOptHTML).join("")}</div>
+    ${S.length?`<h3 class="vy-sub">From your saved verses</h3><div class="vy-list" role="group" aria-label="Your saved verses">${S.map(vyOptHTML).join("")}</div>`:""}
+    <p class="muted tp-note">Suggested verses are from the Berean Standard Bible; your saved verses keep their translation.</p>
+    <div class="vy-foot"><button class="btn primary" id="vyGo"${VYS.sel?"":` aria-disabled="true"`}>${VYS.sel?`Make ${esc(vmRef(VYS.sel))} my verse for ${Y}`:`Pick a verse above`}</button></div></div>`}
+function vyWire(){const sc=$("#scrim");if(!sc||!sc.querySelector("#vyS"))return;
+  sc.querySelectorAll("[data-vyo]").forEach(b=>b.onclick=()=>{const k=b.dataset.vyo;if(!VYS.txt[k]){toast("This verse isn't available offline yet.");return}VYS.sel=VYS.sel===k?null:k;buzz?.(8);
+    sc.querySelectorAll("[data-vyo]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.vyo===VYS.sel)));const g=$("#vyGo");if(g){if(VYS.sel){g.removeAttribute("aria-disabled");g.textContent=`Make ${vmRef(VYS.sel)} my verse for ${VYS.Y}`}else{g.setAttribute("aria-disabled","true");g.textContent="Pick a verse above"}}});
+  $("#vyGo").onclick=()=>{const k=VYS.sel,t=VYS.txt[k];if(!k||!t){toast("Pick a verse first.");return}const Y=VYS.Y,own=state.saved?.[k];
+    const it={k,ref:own?.ref||vmRef(k),t,tr:own?.tr||"BSB",at:new Date().toISOString()},vy={...(state.settings.vy||{}),[Y]:it};state.settings.vy=vy;queue({settings:{vy}});
+    try{localStorage.removeItem("lamp-vy-x-"+Y)}catch(e){}VYS.just=Y;$("#scrim")?.remove();chime?.();buzz?.(12);render();VYS.just=null;
+    const c=$("#vyCard")||$("#vyPath");if(c){burst?.(c.querySelector(".vy-q")||c,14);c.querySelector("[data-vyr]")?.focus({preventScroll:true})}
+    toast(`${it.ref} is your verse for ${Y}.`)}}
+async function openVY(Y){VYS.Y=+Y;VYS.sel=vyGet(Y)?.k||null;openSheet(vySheetBody(),"Choose your verse for "+Y);vyWire();
+  const {L}=vyOpts();await Promise.all(L.map(async o=>{const t=await vyText(o.k);const el=document.querySelector(`[data-vyo="${o.k}"] .vy-t`);if(el)el.textContent=t||"Not available offline yet."}))}
+function vyRail(){const v=$("#railV"),r=$("#railR");if(!v||!r)return;const Y=vyShowYear(),x=Y&&vyGet(Y);
+  const nt=x?`“${x.t}”`:"“Your word is a lamp to my feet, and a light for my path.”",nr=x?`${x.ref} · your verse for ${Y}`:"Psalm 119:105";if(v.textContent===nt)return;
+  v.textContent=nt;r.textContent=nr;v.classList.toggle("vy-rv",!!x);v.title=x?nt:"";if(!reduced()&&x)v.animate([{opacity:0},{opacity:1}],{duration:500})}
+document.addEventListener("click",e=>{const t=e.target.closest?.("[data-vy],[data-vyr],[data-vym],[data-vyx]");if(!t)return;
+  if(t.hasAttribute("data-vy")){buzz?.(8);openVY(t.dataset.vy);return}
+  if(t.hasAttribute("data-vyr")){openRef(t.dataset.vyr);return}
+  if(t.hasAttribute("data-vyx")){const Y=t.dataset.vyx,c=t.closest(".vycard");try{localStorage.setItem("lamp-vy-x-"+Y,"1")}catch(e){}toast(c&&c.querySelector(".vy-q")?"Hidden from Today. It stays on My path.":"Hidden from Today. You can still choose one on My path.");if(c)(typeof foldOut==="function"?foldOut(c):c.remove());return}
+  const k=t.dataset.vym;if(state.saved?.[k]){toast("It's already in Memorise.");return}const Y=Object.keys(state.settings.vy||{}).find(y=>state.settings.vy[y]?.k===k),x=Y&&state.settings.vy[Y];if(!x)return;
+  const it={ref:x.ref,text:x.t,tr:x.tr||"BSB",day:null,v:+k.split(".")[2],at:new Date().toISOString()};state.saved[k]=it;queue({saved:{[k]:it}});buzz?.(10);
+  document.querySelectorAll(`[data-vym="${k}"]`).forEach(b=>{b.setAttribute("aria-disabled","true");b.innerHTML=I.check+"In Memorise"});toast(`${x.ref} added. Practise it in Journal → Memorise.`)});
 
 /* ===== v63: the same story in the other Gospels (like the ESV's and Logos's parallel passages, a simple Gospel harmony): at the end of a Gospel chapter, the events it shares with Matthew, Mark, Luke or John, each opening at the matching verses (BSB-checked in t78) ===== */
 const GPAR=[["John the Baptist prepares the way",["MAT.3.1-12","MRK.1.1-8","LUK.3.1-18","JHN.1.19-28"]],["Jesus is baptised",["MAT.3.13-17","MRK.1.9-11","LUK.3.21-22"]],["Tempted in the wilderness",["MAT.4.1-11","MRK.1.12-13","LUK.4.1-13"]],["Calling the first disciples",["MAT.4.18-22","MRK.1.16-20","LUK.5.1-11"]],["A man with leprosy is healed",["MAT.8.1-4","MRK.1.40-45","LUK.5.12-16"]],["A paralysed man let down through the roof",["MAT.9.1-8","MRK.2.1-12","LUK.5.17-26"]],["Levi (Matthew) is called",["MAT.9.9-13","MRK.2.13-17","LUK.5.27-32"]],["Lord of the Sabbath",["MAT.12.1-8","MRK.2.23-28","LUK.6.1-5"]],["The twelve apostles chosen",["MAT.10.1-4","MRK.3.13-19","LUK.6.12-16"]],["The parable of the sower",["MAT.13.1-23","MRK.4.1-20","LUK.8.4-15"]],["The mustard seed",["MAT.13.31-32","MRK.4.30-32","LUK.13.18-19"]],["Jesus calms the storm",["MAT.8.23-27","MRK.4.35-41","LUK.8.22-25"]],["The man with many demons",["MAT.8.28-34","MRK.5.1-20","LUK.8.26-39"]],["Jairus' daughter and the woman who touched his cloak",["MAT.9.18-26","MRK.5.21-43","LUK.8.40-56"]],["Rejected in his home town",["MAT.13.53-58","MRK.6.1-6","LUK.4.16-30"]],["The death of John the Baptist",["MAT.14.1-12","MRK.6.14-29"]],["Feeding the five thousand",["MAT.14.13-21","MRK.6.30-44","LUK.9.10-17","JHN.6.1-14"]],["Walking on the water",["MAT.14.22-33","MRK.6.45-52","JHN.6.16-21"]],["Feeding the four thousand",["MAT.15.32-39","MRK.8.1-10"]],["Peter: you are the Christ",["MAT.16.13-20","MRK.8.27-30","LUK.9.18-20"]],["Take up your cross",["MAT.16.24-28","MRK.8.34-38","LUK.9.23-27"]],["The transfiguration",["MAT.17.1-13","MRK.9.2-13","LUK.9.28-36"]],["Let the little children come",["MAT.19.13-15","MRK.10.13-16","LUK.18.15-17"]],["The rich young man",["MAT.19.16-30","MRK.10.17-31","LUK.18.18-30"]],["Blind Bartimaeus",["MAT.20.29-34","MRK.10.46-52","LUK.18.35-43"]],["The entry into Jerusalem",["MAT.21.1-11","MRK.11.1-11","LUK.19.28-40","JHN.12.12-19"]],["Clearing the temple",["MAT.21.12-17","MRK.11.15-19","LUK.19.45-48"]],["The greatest commandment",["MAT.22.34-40","MRK.12.28-34"]],["The widow's offering",["MRK.12.41-44","LUK.21.1-4"]],["Anointed at Bethany",["MAT.26.6-13","MRK.14.3-9","JHN.12.1-8"]],["The Last Supper",["MAT.26.17-30","MRK.14.12-26","LUK.22.7-23"]],["Prayer in Gethsemane",["MAT.26.36-46","MRK.14.32-42","LUK.22.39-46"]],["Arrested",["MAT.26.47-56","MRK.14.43-52","LUK.22.47-53","JHN.18.1-11"]],["Peter denies Jesus",["MAT.26.69-75","MRK.14.66-72","LUK.22.54-62","JHN.18.15-27"]],["Before Pilate",["MAT.27.11-26","MRK.15.1-15","LUK.23.13-25","JHN.18.28-40"]],["The crucifixion",["MAT.27.32-56","MRK.15.21-41","LUK.23.26-49","JHN.19.16-37"]],["The burial",["MAT.27.57-61","MRK.15.42-47","LUK.23.50-56","JHN.19.38-42"]],["The empty tomb",["MAT.28.1-10","MRK.16.1-8","LUK.24.1-12","JHN.20.1-10"]]];

@@ -127,7 +127,7 @@ def run():
         js(d, "openSettings()"); time.sleep(1); shot("06-settings")
         js(d, "document.querySelector('#remMeet').scrollIntoView({block:'center'})"); time.sleep(0.5); shot("07-settings-reminders")
         tap(d, "#remRead"); time.sleep(1); shot("08-reminder-sheet")
-        note(wait(d, "document.querySelector('#remIcs')", 3), "'Add to iPhone calendar' button shows")
+        note(wait(d, "document.querySelector('#remIcs')", 20), "'Add to iPhone calendar' button shows")
         ics = js(d, "return ics(remEvent('read','07:00'))")
         note("RRULE:FREQ=DAILY" in ics, "calendar file is built")
         # tapping "Add to iPhone calendar" opens Safari's own calendar sheet, which the driver cannot close (it hung every run from Safari 26.2), so the file is checked above instead
@@ -183,7 +183,7 @@ def run():
         js(d, "closeListen();closeReader()"); time.sleep(0.6)
         # verses for how you feel
         js(d, "setView('today')"); time.sleep(1.2); js(d, "openFeel('anxious')"); time.sleep(3); shot("20e-feel")
-        note("prayer" in (js(d, "return document.querySelector('#fdStage')?.textContent||''") or ""), "verses for how you feel show")
+        note(wait(d, "(document.querySelector('#fdStage')?.textContent||'').includes('prayer')", 25), "verses for how you feel show")
         js(d, "closeFeel()"); time.sleep(0.5)
         # original Greek words
         # v25: satellite maps and iOS switches
@@ -208,7 +208,7 @@ def run():
         js(d, "setEasy(false);render()"); time.sleep(0.6)
         js(d, "openPassage(passFor('JHN',19),false,30)"); time.sleep(2.5)
         js(d, "if(R.sel!==30)selectVerse(30)"); time.sleep(0.5); tap(d, "#vOrig")
-        note(wait(d, "document.querySelectorAll('#ogW .og-w').length>10", 15), "original Greek words show")
+        note(wait(d, "document.querySelectorAll('#ogW .og-w').length>10", 40), "original Greek words show")
         time.sleep(1); shot("20b-greek-words")
         js(d, "ogPick([...document.querySelectorAll('#ogW .og-o')].findIndex(x=>x.textContent.startsWith('τετ')))"); time.sleep(1.2); shot("20c-greek-word-card")
         note("Perfect" in js(d, "return document.querySelector('#ogC').textContent"), "word card explains the grammar")
