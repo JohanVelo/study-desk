@@ -56,8 +56,19 @@ SEED = {
     "config": {"join_code": "GRACE7"},
 }
 
+SLOW = []
 def js(d, code, *a):
-    return d.execute_script(code, *a)
+    # 21-22 Dec: the Intel simulator sometimes freezes for minutes on one random call (a tap, a re-render), a different
+    # one every run. Selenium then raises a read timeout although the call usually went through. Carry on once the
+    # simulator wakes instead of ending the whole run: note it, give it a breather, and let the next checks judge.
+    try:
+        return d.execute_script(code, *a)
+    except Exception as e:
+        if "Read timed out" not in str(e) and "ReadTimeout" not in type(e).__name__: raise
+        if len(SLOW) >= 3: raise
+        SLOW.append(code[:60]); print(f"slow: driver timed out on {code[:60]!r}, carrying on  [+{int(time.time() - T0)}s]", flush=True)
+        signal.alarm(WATCH); time.sleep(30)
+        return None
 
 def wait(d, cond, t=12):
     end = time.time() + t
@@ -237,5 +248,5 @@ except (Exception, Stuck) as e:
     shot("98-where-it-stopped")
     # fallback: at least show the real page
     sim("openurl", UDID, LIVE); time.sleep(8); shot("99-fallback-live")
-open(f"{OUT}/log.txt", "w").write("\n".join(log) + f"\n\n{'ALL PASS' if not fails else str(fails) + ' FAILED'}\n")
+open(f"{OUT}/log.txt", "w").write("\n".join(log) + (f"\n\nsimulator froze and recovered {len(SLOW)} time(s): " + "; ".join(SLOW) if SLOW else "") + f"\n\n{'ALL PASS' if not fails else str(fails) + ' FAILED'}\n")
 print("done", fails)
