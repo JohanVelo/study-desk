@@ -89,7 +89,7 @@ const QK={'ISA.7.14':'the virgin will be with child','MAT.1.23':'the virgin will
  'JOL.2.28-32':'I will pour out My Spirit on all people','ACT.2.17-21':'I will pour out My Spirit on all people','ISA.53.7-8':'He was led like a lamb to the slaughter','ACT.8.32-33':'He was led like a sheep to the slaughter',
  'ISA.53.5':'by His stripes we are healed','1PE.2.24':'By His stripes you are healed','MAT.22.39':'Love your neighbor as yourself','MRK.12.31':'Love your neighbor as yourself'};
 {const {ctx,p,errs}=await open({w:390,h:844,cs:'light'});
- const NP=await p.evaluate(()=>NPAR);const Q=NP.slice(12);ok(Q.length===15&&Q.every(x=>x[2]==='q'),'15 new quotations, all marked as quotes');
+ const NP=await p.evaluate(()=>NPAR);const Q=NP.slice(12,27);ok(Q.length===15&&Q.every(x=>x[2]==='q'),'15 new quotations, all marked as quotes');
  const bad=[];for(const [t,rs] of [...Q,NP[11]]){if(new Set(rs).size!==rs.length)bad.push(t+' repeats');const g=g3(rtx(rs[0]).t);
   if(ORD.indexOf(rs[0].split('.')[0])>38)bad.push(t+' does not start in the Old Testament');
   for(const r of rs){const x=rtx(r);if(!x.ok){bad.push(r+' out of range');continue}if(!QK[r]&&!['LEV.19.18','ROM.13.9','GAL.5.14','JAS.2.8'].includes(r))bad.push(r+' has no key words');else if(QK[r]&&!nz(x.t).includes(nz(QK[r])))bad.push(r+' lacks "'+QK[r]+'"');

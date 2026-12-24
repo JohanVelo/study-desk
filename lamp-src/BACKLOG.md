@@ -11,7 +11,7 @@ Ideas for the nightly improvement rounds (JJ, 28 Oct 2026: keep building and imp
 - Prayer next: (reminder time done v56, praying-for-you v67, thank you for praying v71, answered news v72, Praise God v75) share a group's list with a prayer partner; prune old `pz` entries.
 - More bank questions for the books still without a book quiz (Chronicles, Song of Songs, most minor prophets, John's short letters).
 - Verse match next: (hard board v74) a Verse match round in the group quick quiz.
-- Where is it? next: a harder mode with the wider maps (Abraham, Exodus, Paul in geo.json); a 'Where is it?' round in the group quick quiz.
+- Where is it? next: (practice rounds v91) a harder mode with the wider maps (Abraham, Exodus, Paul in geo.json); a 'Where is it?' round in the group quick quiz.
 - Sea of Galilee painted scene for the field background.
 - Verse of the week for the group to memorise together.
 - Afrikaans screens (UI text only: Bible text in Afrikaans is BSSA copyright).
@@ -23,10 +23,11 @@ Ideas for the nightly improvement rounds (JJ, 28 Oct 2026: keep building and imp
 - Words of Jesus in red: shipped v85 (WEB path chapters + KJV everywhere). Next: BSB has no markings, so none there; WEB outside the path falls back to BSB. Maybe red in Compare rows.
 - Cheers next: a cheer for the group's prayer partners; a weekly 'who cheered you' line in Month in review.
 - In order next: a second daily set with harder (cross-book) timelines.
-- Quotations next: (15 more and a Gospel box done v77) Hebrews' long quotes (Psalm 95 in Hebrews 3, Jeremiah 31 in Hebrews 8), Isaiah 6:9–10 in the Gospels and Acts 28.
+- Quotations next: (15 more and a Gospel box done v77) (Psalm 95, Jeremiah 31, Isaiah 6:9–10, Isaiah 56:7, Hosea 6:6, Exodus 20:12, Leviticus 11:44 done v91) Psalm 40:6–8 in Hebrews 10, Genesis 12:3 in Galatians 3:8, Isaiah 28:16 in Romans 9 and 1 Peter 2.
 - Learn the books next: a 'Books of the Bible' round in the group quick quiz; sync the learnt rounds.
 
 ## Shipped
+- v91 (24 Dec): Where is it? practice rounds (`lamp-whp`), points count up and golden ripples on a near hit, 7 more OT quotations in the NT.
 - v90 (23 Dec): Christmas together on the Group page (gm `xv`), live tick pop (`facePop`), Who said it answer choices 41–80 (2 swaps), iPhone harness carries on after a freeze.
 - v89 (22 Dec): a verse for the year (choose one of 12 BSB verses or a saved verse from 26 Dec to 14 Jan; shows on Today, My path and the laptop sidebar all year; Learn it by heart), one sheet changing into another now eases in, Who said it 1–40 answer choices checked (1 fix). iPhone test waits longer on slow steps. t104.
 - v88 (21 Dec): twelve readings from Christmas to Epiphany (Today card with a star that gains a ray per reading, sheet with 12 doors), Advent ticks draw themselves in, words checked (8 fixes). t103.
