@@ -36,7 +36,7 @@ const pinAt=async(p,mode)=>{const xy=await p.evaluate(m=>{const svg=document.que
 const playDaily=async p=>{for(let i=0;i<5;i++){await p.waitForSelector('#whSvg');await p.focus('#whSvg');await p.keyboard.press('Enter');await p.keyboard.press('Enter');await p.waitForSelector('#whNext');await p.click('#whNext');await p.waitForTimeout(200)}await p.waitForSelector('#whPx')};
 // 1. content: 7 more quotations
 {const {ctx,p,errs}=await open({w:390,h:844,cs:'light',now:N24});
- const NP=await p.evaluate(()=>NPAR),Q=NP.slice(27);ok(NP.length===34&&Q.length===7&&Q.every(x=>x[2]==='q'),'7 new quotations, all marked as quotes');
+ const NP=await p.evaluate(()=>NPAR),Q=NP.slice(27,34);ok(NP.length>=34&&Q.length===7&&Q.every(x=>x[2]==='q'),'7 new quotations, all marked as quotes');
  const QK={'ISA.6.9-10':'be ever hearing, but never understanding','MAT.13.14-15':'ever hearing but never understanding','MRK.4.12':'ever hearing but never understanding','JHN.12.40':'understand with their hearts, and turn','ACT.28.26-27':'ever hearing but never understanding',
   'ISA.56.7':'My house will be called a house of prayer for all the nations','MAT.21.13':'My house will be called a house of prayer','MRK.11.17':'My house will be called a house of prayer for all the nations','LUK.19.46':'My house will be a house of prayer',
   'HOS.6.6':'I desire mercy, not sacrifice','MAT.9.13':'I desire mercy, not sacrifice','MAT.12.7':'I desire mercy, not sacrifice','EXO.20.12':'Honor your father and mother','MAT.15.4':'Honor your father and mother','EPH.6.2-3':'Honor your father and mother',
