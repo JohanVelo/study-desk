@@ -13,7 +13,8 @@ jobs:
   iphone:
     # Intel Mac: the arm64 macos-15 runner froze whole in every v70-v71 run (no step limit fired)
     runs-on: macos-15-intel
-    timeout-minutes: 75
+    # room for one full retry after a simulator freeze: setup ~6 min + up to 2 x 62 min + upload
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - name: Pick and boot an iPhone
@@ -34,8 +35,11 @@ jobs:
           cd /tmp/site && nohup python3 -m http.server 8000 >/tmp/http.log 2>&1 &
           for i in 1 2 3 4 5 6 7 8 9 10; do curl -sI -m 10 http://localhost:8000/ | head -1 && break; sleep 3; done
       - name: Drive Mobile Safari
-        # a step limit (not only the job limit) so a stuck simulator still leaves the log and screenshots
-        timeout-minutes: 45
+        id: drive
+        # the checks take about 47 minutes on the slow Intel simulator (26 Dec), so a 60-minute hard stop
+        # in drive.sh (it keeps the log) and a step limit just above it as a last resort
+        timeout-minutes: 64
+        continue-on-error: true
         run: |
           pip3 install --break-system-packages selenium==4.27.1 >/dev/null
           sudo safaridriver --enable
@@ -48,11 +52,26 @@ jobs:
               ( cd /tmp/live && git add -A && git -c user.name="Lamp iPhone test" -c user.email="actions@users.noreply.github.com" commit -q --amend --allow-empty -m live 2>/dev/null || git -c user.name="Lamp iPhone test" -c user.email="actions@users.noreply.github.com" commit -q -m live
                 git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" iphone-live ) >/dev/null 2>&1
             done ) &
-          # a hard 42-minute alarm too (the Intel simulator is slow: all checks need about 35 min): twice the step limit alone did not stop a hung safaridriver
-          perl -e 'alarm 2500; exec @ARGV' python3 .github/lamp-ios/run.py
+          bash .github/lamp-ios/drive.sh 3600 && echo "result=pass" >> $GITHUB_OUTPUT || { rc=$?; echo "result=$([ $rc = 1 ] && echo fail || echo stuck)" >> $GITHUB_OUTPUT; exit $rc; }
+      - name: Try again after a freeze
+        # the Intel simulator sometimes freezes or refuses to start Safari; that says nothing about the app,
+        # so restart the iPhone and run everything once more (a real failed check is not retried)
+        id: retry
+        if: steps.drive.outputs.result != 'pass' && steps.drive.outputs.result != 'fail'
+        timeout-minutes: 64
+        continue-on-error: true
+        run: |
+          pkill -9 -f safaridriver || true
+          mkdir -p first-try && mv out/* first-try/ 2>/dev/null || true
+          perl -e 'alarm 150; exec @ARGV' xcrun simctl shutdown "$UDID" || true
+          xcrun simctl boot "$UDID" || true
+          perl -e 'alarm 600; exec @ARGV' xcrun simctl bootstatus "$UDID" -b || true
+          bash .github/lamp-ios/drive.sh 3600 && echo "result=pass" >> $GITHUB_OUTPUT || { rc=$?; echo "result=$([ $rc = 1 ] && echo fail || echo stuck)" >> $GITHUB_OUTPUT; exit $rc; }
       - name: Summary
         if: always()
-        run: cat out/log.txt >> $GITHUB_STEP_SUMMARY || true
+        run: |
+          if [ -f first-try/log.txt ]; then mkdir -p out/first-try && cp -r first-try/. out/first-try/; { echo "First try (the simulator froze):"; cat first-try/log.txt; echo; echo "Second try:"; } >> $GITHUB_STEP_SUMMARY; fi
+          cat out/log.txt >> $GITHUB_STEP_SUMMARY || true
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: lamp-iphone-screens, path: out, retention-days: 14 }
@@ -70,3 +89,10 @@ jobs:
         run: |
           pkill -9 -f safaridriver || true
           perl -e 'alarm 150; exec @ARGV' xcrun simctl shutdown all || true
+      - name: Result
+        # green only when every check passed (before, the step could fail with all checks passed, or pass with checks failed)
+        if: always()
+        run: |
+          echo "first try: ${{ steps.drive.outputs.result }}  second try: ${{ steps.retry.outputs.result || 'not needed' }}"
+          tail -3 out/log.txt || true
+          grep -qx 'ALL PASS' out/log.txt

@@ -250,3 +250,4 @@ except (Exception, Stuck) as e:
     sim("openurl", UDID, LIVE); time.sleep(8); shot("99-fallback-live")
 open(f"{OUT}/log.txt", "w").write("\n".join(log) + (f"\n\nsimulator froze and recovered {len(SLOW)} time(s): " + "; ".join(SLOW) if SLOW else "") + f"\n\n{'ALL PASS' if not fails else str(fails) + ' FAILED'}\n")
 print("done", fails)
+raise SystemExit(1 if fails else 0)  # the workflow step now shows the real result
