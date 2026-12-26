@@ -19,10 +19,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Noto+Serif+Hebrew:wght@400;600&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
-<link rel="stylesheet" href="app.css?v=20261225011556">
+<link rel="stylesheet" href="app.css?v=20261226012017">
 <script>window.LAMP_CONFIG={"url": "https://pplkhksununielfnatcq.supabase.co", "key": "sb_publishable_DT7oc8y_Sn_9i7Sm_rRE_Q_qjitJ18L"};</script>
 <script src="supabase.js"></script>
-<script src="app.js?v=20261225011556"></script>
+<script src="app.js?v=20261226012017"></script>
 </head>
 <body>
 <style>
@@ -2958,6 +2958,42 @@ html:not(.plainbg) .view>div>.kicker:first-child{background:color-mix(in srgb,va
 .vy-in{animation:vyIn .7s var(--expo) both}@keyframes vyIn{from{opacity:0;transform:translateY(8px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
 .vy-list{display:grid;gap:10px;grid-template-columns:1fr}
 @media (min-width:700px){.vy-list{grid-template-columns:1fr 1fr}}
+.goalcard{position:relative;padding:16px 18px}
+.goal-top{display:flex;align-items:center;gap:16px}
+.goal-ring{position:relative;width:92px;height:92px;flex:none}
+.goal-ring svg{width:100%;height:100%;display:block}
+.goal-t{fill:none;stroke:var(--sunk);stroke-width:9}
+.goal-p{fill:none;stroke:var(--gold);stroke-width:9;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50px 50px}
+.goalcard.won .goal-p{stroke:#B57F1F}
+.goal-n{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.goal-n b{font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.02em}
+.goal-n span{font-size:.72rem;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums}
+.goalcard h2{font-size:1.15rem;margin:2px 0 4px;text-wrap:balance}
+.goal-pace{margin:0;color:var(--muted);font-size:.93rem;line-height:1.4}
+.goal-pace b{color:var(--ink);font-weight:600}
+.goalcard>.adv-acts{margin-top:12px}
+.goalcard .btn{min-height:44px}
+.goal-next{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:.92rem;color:var(--muted)}
+.goal-next b{color:var(--ink)}
+.goalempty{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.goalempty p{margin:2px 0 0;color:var(--muted);font-size:.93rem}
+.goalempty h2{margin:2px 0 0}
+.goal-list{display:grid;gap:8px;margin:14px 0 4px}
+.goal-o{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.goal-o b{font-size:1.02rem}.goal-o span{color:var(--muted);font-size:.88rem;font-variant-numeric:tabular-nums}
+.goal-o[aria-pressed="true"]{border-color:color-mix(in srgb,#C8902E 70%,var(--line));background:color-mix(in srgb,#E8B04B 12%,var(--surface));box-shadow:0 0 0 1px color-mix(in srgb,#C8902E 55%,transparent)}
+.goal-own{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 2px}
+.goal-own label{font-weight:600}
+.goal-own input{width:7.5em;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-variant-numeric:tabular-nums}
+.goal-own input[aria-invalid="true"]{border-color:var(--danger,#B3261E)}
+.goal-err{flex:1 1 100%;margin:0;font-size:.86rem;color:var(--danger,#B3261E)}
+.goal-del{margin-top:10px}
+.rprog{position:relative}
+.rmin{position:absolute;top:7px;right:max(12px,env(safe-area-inset-right,0px));z-index:2;padding:3px 10px;border-radius:99px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 90%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--muted);font-size:.76rem;font-weight:600;font-variant-numeric:tabular-nums;opacity:0;transform:translateY(-4px);transition:opacity .25s ease,transform .25s ease;pointer-events:none}
+.rmin.on{opacity:1;transform:none}
+.rmins{margin:6px 0 0;font-size:.86rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.rmin{transition:none;transform:none}}
+@media (prefers-reduced-transparency:reduce){.rmin{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none}}
 .vy-o{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;min-height:44px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;position:relative}
 .vy-o b{font-size:.98rem;padding-right:26px}.vy-o .vy-r{font-size:.8rem;color:var(--muted);font-weight:600}
 .vy-o .vy-t{font-size:.9rem;color:var(--muted);line-height:1.4}
@@ -5309,7 +5345,7 @@ function yearCard(){const cy=new Date().getFullYear();if(!YR||YR>cy)YR=yrDefault
       ${yrVHtml(y)}
       <div class="yr-act">${d.ch?`<button class="btn sm primary" id="yrPlay">${I.spark}Play your year</button>`:""}<button class="btn sm" id="yrShare">${I.send}Share my year</button></div></div></div>`
       :`<p class="muted mr-empty">${y===cy?"Nothing yet this year. Today's chapter is a good start.":"Nothing read that year."}</p>`}</section>`}
-function yearText(d){const yv=yrVerse(d.y);return `My ${d.y} in Lamp: ${plural(d.ch,"chapter")} on ${plural(d.days,"day")}${d.books.length?` in ${plural(d.books.length,"book")} of the Bible`:""}${d.best>1?`, and a run of ${d.best} days in a row`:""}.${yv?` My verse of the year: ${yv.ref}.`:""} ${LAMP_URL}`}
+function yearText(d){const yv=yrVerse(d.y);return `My ${d.y} in Lamp: ${plural(d.ch,"chapter")} on ${plural(d.days,"day")}${d.books.length?` in ${plural(d.books.length,"book")} of the Bible`:""}${d.best>1?`, and a run of ${d.best} days in a row`:""}.${yv?` My verse of the year: ${yv.ref}.`:""}${rgGet(d.y)?` Reading goal: ${rgRead(d.y)} of ${plural(rgGet(d.y).n,"chapter")}.`:""} ${LAMP_URL}`}
 function slideIn(el,dir){if(!el||reduced())return;el.animate([{opacity:0,transform:`translateX(${dir*22}px)`},{opacity:1,transform:"none"}],{duration:340,easing:"cubic-bezier(.16,1,.3,1)"})}
 function wireYear(dir){const c=$("#yrCard");if(!c)return;
   const mv=n=>{YR=+YR+n;c.outerHTML=yearCard();wireYear(n);buzz(8);const b=$(n<0?"#yrPrev":"#yrNext");(b&&!b.disabled?b:$(n<0?"#yrNext":"#yrPrev"))?.focus()};
@@ -5715,7 +5751,7 @@ const after={
     document.querySelectorAll(".cell").forEach(c=>c.onclick=()=>{state.selected=+c.dataset.day;lsWrite();setView("today")});
     document.querySelectorAll("[data-spine]").forEach(b=>b.onclick=()=>{const el=document.getElementById("stage-"+b.dataset.spine);if(!el)return;el.open=true;el.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"})});
     $("#badgeMore")?.addEventListener("click",e=>{const g=$("#badgeGrid"),on=g.classList.toggle("all");e.currentTarget.setAttribute("aria-expanded",on);e.currentTarget.textContent=on?"Show fewer badges":`Show all ${BADGES.length} badges`});
-    $("#storyGo")?.addEventListener("click",openStory);wireMonth(false);wireYear(0);wireBible();
+    $("#storyGo")?.addEventListener("click",openStory);wireMonth(false);wireYear(0);wireBible();rgAfter();
     if(!reduced()){const r=$(".jr-ring .jr-p");if(r){const L=+r.dataset.len;r.animate([{strokeDashoffset:L},{strokeDashoffset:r.style.strokeDashoffset}],{duration:1100,easing:"cubic-bezier(.16,1,.3,1)"})}
       document.querySelectorAll(".spine i").forEach((x,j)=>x.animate([{transform:"scaleY(0)"},{transform:"scaleY(1)"}],{duration:700,delay:200+j*60,easing:"cubic-bezier(.16,1,.3,1)",fill:"backwards"}))}},
   learn(){
@@ -5803,6 +5839,7 @@ function vPath(){
     <div class="card stat"><b>${plAns().length}</b><span>Answered prayers</span></div>
   </div>
   ${vyCard("path")}
+  ${rgCard()}
   ${monthCard()}
   ${yearCard()}
   ${bibleCard()}
@@ -6214,10 +6251,10 @@ function openPassage(p,listen,jumpV,opt){
       ${"speechSynthesis" in window?`<button class="icon-btn" id="rSpeak" aria-label="Listen to this chapter">${I.speak}</button>`:""}
       <button class="icon-btn" id="rFont" aria-label="Text settings">${I.aa}</button>
     </div>
-    <div class="rprog"><i id="rProg"></i></div>
+    <div class="rprog"><i id="rProg"></i><span class="rmin" id="rMin" aria-hidden="true"></span></div>
     <div class="rscroll" id="rScroll">
       <div class="rinner">
-        <header class="rhead"><div class="kicker">${esc(bookName(p.book))}${p.day?"":" · beyond your path"}</div><div class="num">${p.ch}</div>${p.title?`<h2>${esc(p.title)}</h2>`:""}<p class="trn"><button class="trb" id="rTr"><span id="rTrN">${esc(TRN[state.settings.rt]||TRN.WEB)}</span><span class="sr">, change translation</span></button><span>·</span><a class="trl" href="${readUrl(p)}" target="_blank" rel="noopener">Open in ${esc(state.settings.trans)} ↗</a></p></header>
+        <header class="rhead"><div class="kicker">${esc(bookName(p.book))}${p.day?"":" · beyond your path"}</div><div class="num">${p.ch}</div>${p.title?`<h2>${esc(p.title)}</h2>`:""}<p class="rmins" id="rMins" hidden></p><p class="trn"><button class="trb" id="rTr"><span id="rTrN">${esc(TRN[state.settings.rt]||TRN.WEB)}</span><span class="sr">, change translation</span></button><span>·</span><a class="trl" href="${readUrl(p)}" target="_blank" rel="noopener">Open in ${esc(state.settings.trans)} ↗</a></p></header>
         ${artFor(p)>=0?`<figure class="rart"><button data-art="${artFor(p)}" aria-label="View the engraving larger"><img src="${artSrc(artFor(p))}" alt="${esc(ART[artFor(p)][0])}, engraving by Gustave Doré" loading="lazy" decoding="async"></button><figcaption>${esc(ART[artFor(p)][0])} · Gustave Doré, 1866</figcaption></figure>`:""}
         <article class="scripture ${state.settings.nums?"":"nonum"}" id="scr" style="--rs:${SIZES[state.settings.size]||SIZES.m}"><div class="skel">${"<i></i>".repeat(9)}</div></article>
         <div class="rend" id="rEnd"></div>
@@ -6233,7 +6270,7 @@ function openPassage(p,listen,jumpV,opt){
   $("#rTr").onclick=toggleFontPop;
   $("#rBack")?.addEventListener("click",()=>{const st=R.stack.slice(0,-1),y=(R.ys||[])[st.length];openPassage(back,false,0,{stack:st,ys:(R.ys||[]).slice(0,st.length),y})});
   $("#rSpeak")?.addEventListener("click",openListen);
-  const sc=$("#rScroll");let rpT=null;sc.addEventListener("scroll",()=>{clearTimeout(rpT);rpT=setTimeout(rposSave,600)},{passive:true});sc.addEventListener("scroll",()=>{const pr=$("#rProg");if(!pr)return;const m=sc.scrollHeight-sc.clientHeight;pr.style.width=(m>0?sc.scrollTop/m*100:100)+"%"},{passive:true}); /* the reader may already be closing */
+  const sc=$("#rScroll");let rpT=null;sc.addEventListener("scroll",()=>{clearTimeout(rpT);rpT=setTimeout(rposSave,600)},{passive:true});sc.addEventListener("scroll",()=>{const pr=$("#rProg");if(!pr)return;const m=sc.scrollHeight-sc.clientHeight;pr.style.width=(m>0?sc.scrollTop/m*100:100)+"%";rMinShow(sc)},{passive:true}); /* the reader may already be closing */
   (was?$("#rBack")||$("#rClose"):$("#rClose")).focus({preventScroll:true,focusVisible:false});
   $("#scr").addEventListener("click",e=>{const mk=e.target.closest(".vn-mk");if(mk){const k=mk.dataset.vnk,vn=+k.split(".")[2];openVNote(k,R.vmap?.get(vn)||verseText(R.p,vn));return}const v=e.target.closest(".v");if(v)selectVerse(+v.dataset.vn)});
   loadText().then(ok=>{
@@ -6262,7 +6299,7 @@ async function loadText(){
   if(!R||R.p!==p) return false;
   if(!res){ $("#scr").innerHTML=`<p class="note">The chapter text could not load. <a href="${readUrl(p)}" target="_blank" rel="noopener">Open ${esc(refName(p))} on Bible.com</a> instead.</p>`; return false; }
   R.tr=res.tr;R.vmap=vmapOf(res.blocks);
-  $("#scr").innerHTML=renderScripture(res.blocks,wj);R.wj=!!wj;
+  $("#scr").innerHTML=renderScripture(res.blocks,wj);R.wj=!!wj;rMinSet();
   const t=$("#rTrN");if(t)t.textContent=TRN[res.tr];
   markSavedVerses();
   if(R.range)document.querySelectorAll("#scr .v").forEach(s=>{const n=+s.dataset.vn;s.classList.toggle("rng",n>=R.range[0]&&n<=R.range[1])});
@@ -8815,6 +8852,77 @@ document.addEventListener("click",e=>{const t=e.target.closest?.("[data-vy],[dat
   const it={ref:x.ref,text:x.t,tr:x.tr||"BSB",day:null,v:+k.split(".")[2],at:new Date().toISOString()};state.saved[k]=it;queue({saved:{[k]:it}});buzz?.(10);
   document.querySelectorAll(`[data-vym="${k}"]`).forEach(b=>{b.setAttribute("aria-disabled","true");b.innerHTML=I.check+"In Memorise"});toast(`${x.ref} added. Practise it in Journal → Memorise.`)});
 
+
+/* ===== v93: your reading goal for the year (like Goodreads' Reading Challenge and Kindle's reading goals): pick how many chapters to read in a year (one a week to one a day, or your own number); My path shows a ring, how far ahead or behind pace you are and what a week from now would need. Counts path days (state.done times) and chapters ticked in the reader (state.rc u) in that year. Saved in settings.rg[year] = {n, at}, so it syncs; null = removed. From 26 December the next year's goal can be set ===== */
+const RG_OPTS=[[52,"One a week"],[104,"Two a week"],[156,"Three a week"],[260,"Five a week"],[365,"One a day"]];
+const RG_MAX=1189;
+const rgGet=Y=>{const v=(state.settings.rg||{})[Y];return v&&+v.n>0?v:null};
+function rgRead(Y){Y=String(Y);let n=0;const inY=t=>{if(!t)return false;const d=new Date(t);return !isNaN(d)&&String(d.getFullYear())===Y};
+  for(const t of Object.values(state.done||{}))if(inY(t))n++;
+  for(const v of Object.values(state.rc||{}))if(v&&inY(v.u))n++;return n}
+function rgPace(Y,now=new Date()){const g=rgGet(Y);if(!g)return null;const n=rgRead(Y),goal=+g.n,y=now.getFullYear();
+  const a=new Date(+Y,0,1),z=new Date(+Y+1,0,1),len=(z-a)/864e5;
+  if(n>=goal)return{k:"won",n,goal};
+  if(+Y>y)return{k:"soon",n,goal,wk:Math.ceil(goal/(len/7))};
+  const frac=Math.min(1,Math.max(0,(now-a)/(z-a))),exp=goal*frac,diff=n-exp,left=Math.max(1,Math.ceil((z-now)/864e5)),wk=Math.ceil((goal-n)/Math.max(1,left/7));
+  if(diff>=1)return{k:"ahead",n,goal,d:Math.floor(diff),wk};
+  if(diff>-1)return{k:"on",n,goal,wk};
+  return{k:"behind",n,goal,d:Math.ceil(-diff),wk}}
+function rgPaceTxt(P){const chw=w=>`${plural(w,"chapter")} a week`;
+  if(P.k==="won")return`<b>Goal reached.</b> You've read ${plural(P.n,"chapter")} this year. Well done.`;
+  if(P.k==="soon")return`Starts on 1 January. That's about <b>${chw(P.wk)}</b>.`;
+  if(P.k==="ahead")return`<b>${plural(P.d,"chapter")} ahead</b> of pace. About ${chw(P.wk)} keeps you there.`;
+  if(P.k==="on")return`<b>Right on pace.</b> About ${chw(P.wk)} gets you there.`;
+  return`<b>${plural(P.d,"chapter")} behind</b> pace. About ${chw(P.wk)} from now reaches it by 31 December.`}
+function rgYearNow(now=new Date()){const y=now.getFullYear(),late=now.getMonth()===11&&now.getDate()>=26;return late&&!rgGet(y)?y+1:y}
+function rgCard(){const now=new Date(),y=now.getFullYear(),Y=rgYearNow(now),g=rgGet(Y);
+  if(!g)return `<section class="card goalcard goalempty" id="rgCard" aria-labelledby="rgH"><div><div class="kicker">Reading goal · ${Y}</div><h2 id="rgH">Set a reading goal for ${Y}</h2><p>Choose how many chapters to read this year, and see your pace as you go.</p></div><button class="btn sm primary" data-rg="${Y}">Choose a goal</button></section>`;
+  const P=rgPace(Y,now),pc=Math.min(1,P.n/P.goal),C=2*Math.PI*42,late=now.getMonth()===11&&now.getDate()>=26&&Y===y,ng=late&&rgGet(y+1);
+  return `<section class="card goalcard${P.k==="won"?" won":""}" id="rgCard" aria-labelledby="rgH"><div class="goal-top"><div class="goal-ring" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" class="goal-t"/><circle cx="50" cy="50" r="42" class="goal-p" data-len="${C.toFixed(1)}" style="stroke-dasharray:${C.toFixed(1)};stroke-dashoffset:${(C*(1-pc)).toFixed(1)}"/></svg><div class="goal-n"><b data-to="${P.n}">${P.n.toLocaleString("en-GB")}</b><span>of ${P.goal.toLocaleString("en-GB")}</span></div></div>
+    <div><div class="kicker">Reading goal · ${Y}</div><h2 id="rgH">${P.n.toLocaleString("en-GB")} of ${plural(P.goal,"chapter")}</h2><p class="goal-pace">${rgPaceTxt(P)}</p></div></div>
+    <div class="adv-acts"><button class="btn sm ghost" data-rg="${Y}">Change goal</button></div>
+    ${late?`<div class="goal-next">${ng?`<span>Your goal for ${y+1}: <b>${plural(+ng.n,"chapter")}</b></span><button class="btn sm ghost" data-rg="${y+1}">Change</button>`:`<span>Ready for ${y+1}?</span><button class="btn sm primary" data-rg="${y+1}">Set a goal for ${y+1}</button>`}</div>`:""}</section>`}
+const RGS={Y:null,sel:null,own:"",del:0};
+function rgSheetBody(){const Y=RGS.Y,cur=rgGet(Y),isOwn=RGS.sel==="own";
+  const yLen=(new Date(+Y+1,0,1)-new Date(+Y,0,1))/864e5;
+  return `<div class="pcard rgsheet" id="rgS"><div class="kick">Reading goal · ${Y}</div><h2>How many chapters in ${Y}?</h2>
+    <p class="muted">Every chapter counts: your reading path and any chapter you tick at the end in the reader. ${cur?`Right now your goal is ${plural(+cur.n,"chapter")}.`:"You can change it any time."}</p>
+    <div class="goal-list" role="group" aria-label="Goals to choose from">${RG_OPTS.map(([n,l])=>`<button class="goal-o" data-rgo="${n}" aria-pressed="${+RGS.sel===n}"><b>${l}</b><span>${n} chapters</span></button>`).join("")}</div>
+    <div class="goal-own"><label for="rgOwn">Your own number</label><input id="rgOwn" type="number" inputmode="numeric" min="1" max="${RG_MAX}" step="1" placeholder="e.g. 100" value="${esc(RGS.own)}" aria-describedby="rgErr"${isOwn?"":""}><p class="goal-err" id="rgErr" aria-live="polite"></p></div>
+    ${cur?`<button class="btn sm ghost goal-del" id="rgDel">Remove my goal for ${Y}</button>`:""}
+    <p class="muted tp-note">The whole Bible has 1,189 chapters. ${Math.round(yLen)} days in ${Y}.</p>
+    <div class="vy-foot"><button class="btn primary" id="rgGo"${rgPick()?"":` aria-disabled="true"`}>${rgGoTxt()}</button></div></div>`}
+function rgPick(){if(RGS.sel==="own"){const n=+RGS.own;return Number.isInteger(n)&&n>=1&&n<=RG_MAX?n:0}return +RGS.sel||0}
+function rgGoTxt(){const n=rgPick();return n?`Set my goal: ${plural(n,"chapter")} in ${RGS.Y}`:"Pick a goal above"}
+function rgSync(){const sc=$("#scrim");if(!sc)return;sc.querySelectorAll("[data-rgo]").forEach(x=>x.setAttribute("aria-pressed",String(+x.dataset.rgo===+RGS.sel&&RGS.sel!=="own")));
+  const g=$("#rgGo");if(g){const n=rgPick();g.textContent=rgGoTxt();n?g.removeAttribute("aria-disabled"):g.setAttribute("aria-disabled","true")}}
+function rgSave(Y,v){const rg={...(state.settings.rg||{}),[Y]:v};state.settings.rg=rg;queue({settings:{rg}})}
+function rgWire(){const sc=$("#scrim");if(!sc||!sc.querySelector("#rgS"))return;
+  sc.querySelectorAll("[data-rgo]").forEach(b=>b.onclick=()=>{RGS.sel=+b.dataset.rgo;RGS.own="";const i=$("#rgOwn");i.value="";i.removeAttribute("aria-invalid");$("#rgErr").textContent="";buzz?.(8);rgSync()});
+  const i=$("#rgOwn"),err=$("#rgErr");
+  i.oninput=()=>{RGS.own=i.value.trim();if(RGS.own){RGS.sel="own";const n=+RGS.own,ok=Number.isInteger(n)&&n>=1&&n<=RG_MAX;i.setAttribute("aria-invalid",String(!ok));err.textContent=ok?"":`Choose a whole number from 1 to ${RG_MAX.toLocaleString("en-GB")}.`}else{if(RGS.sel==="own")RGS.sel=null;i.removeAttribute("aria-invalid");err.textContent=""}rgSync()};
+  i.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("#rgGo").click()}};
+  $("#rgGo").onclick=()=>{const n=rgPick();if(!n){toast(RGS.sel==="own"?`Choose a whole number from 1 to ${RG_MAX.toLocaleString("en-GB")}.`:"Pick a goal first.");(RGS.sel==="own"?i:sc.querySelector("[data-rgo]"))?.focus();return}
+    const Y=RGS.Y;rgSave(Y,{n,at:new Date().toISOString()});RGS.just=Y;$("#scrim")?.remove();chime?.();buzz?.(12);render();
+    const c=$("#rgCard");if(c){if(!reduced())burst?.(c.querySelector(".goal-ring")||c,12);(c.querySelector(`[data-rg="${Y}"]`)||c.querySelector("[data-rg]"))?.focus({preventScroll:true})}
+    toast(`Your goal for ${Y}: ${plural(n,"chapter")}.`)};
+  const d=$("#rgDel");if(d)d.onclick=()=>{if(!RGS.del){RGS.del=1;d.textContent="Tap again to remove it";d.classList.add("danger");setTimeout(()=>{if(d.isConnected){RGS.del=0;d.textContent=`Remove my goal for ${RGS.Y}`;d.classList.remove("danger")}},4000);return}
+    const Y=RGS.Y;rgSave(Y,null);$("#scrim")?.remove();render();$("#rgCard [data-rg]")?.focus({preventScroll:true});toast(`Goal for ${Y} removed.`)}}
+function openRG(Y){RGS.Y=+Y;const cur=rgGet(Y);RGS.del=0;RGS.just=null;
+  if(cur&&RG_OPTS.some(o=>o[0]===+cur.n)){RGS.sel=+cur.n;RGS.own=""}else if(cur){RGS.sel="own";RGS.own=String(cur.n)}else{RGS.sel=null;RGS.own=""}
+  openSheet(rgSheetBody(),`Reading goal for ${Y}`);rgWire()}
+function rgAfter(){const c=$("#rgCard");if(!c)return;const p=c.querySelector(".goal-p"),b=c.querySelector(".goal-n b");
+  if(p&&!reduced()){const L=+p.dataset.len;p.animate([{strokeDashoffset:L},{strokeDashoffset:p.style.strokeDashoffset}],{duration:1100,easing:"cubic-bezier(.16,1,.3,1)"});if(b)countUp(b,+b.dataset.to)}
+  if(c.classList.contains("won")){const Y=(c.querySelector(".kicker")?.textContent||"").replace(/\D/g,"");const k="lamp-goal-won-"+Y;let seen=false;try{seen=localStorage.getItem(k)==="1";localStorage.setItem(k,"1")}catch(e){}
+    if(!seen){setTimeout(()=>{if(!c.isConnected)return;chime?.(true);if(!reduced())burst?.(c.querySelector(".goal-ring")||c,22);toast(`You reached your reading goal for ${Y}!`)},500)}}}
+document.addEventListener("click",e=>{const t=e.target.closest?.("[data-rg]");if(!t)return;buzz?.(8);openRG(t.dataset.rg)});
+/* ===== v93 feel: minutes in the reader (like Kindle's 'time left in chapter'): 'About N min read' under the chapter title, and a small pill under the bar that shows the minutes left while you scroll ===== */
+const RWPM=200;
+function rMinSet(){const s=$("#scr"),h=$("#rMins");if(!s||!R)return;const w=(s.textContent||"").trim().split(/\s+/).filter(Boolean).length;R.words=w;
+  if(h){const m=Math.max(1,Math.round(w/RWPM));h.textContent=`About ${m} min read`;h.hidden=w<20}}
+function rMinShow(sc){const el=$("#rMin");if(!el||!R||!R.words||R.words<20)return;const m=sc.scrollHeight-sc.clientHeight;if(m<=40)return;
+  const f=Math.min(1,Math.max(0,sc.scrollTop/m)),left=R.words*(1-f)/RWPM,t=f>=.98?"End of chapter":left<1?"Under a minute left":`${Math.round(left)} min left`;
+  if(el.textContent!==t)el.textContent=t;if(sc.scrollTop<8){el.classList.remove("on");return}el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),1400)}
 /* ===== v63: the same story in the other Gospels (like the ESV's and Logos's parallel passages, a simple Gospel harmony): at the end of a Gospel chapter, the events it shares with Matthew, Mark, Luke or John, each opening at the matching verses (BSB-checked in t78) ===== */
 const GPAR=[["John the Baptist prepares the way",["MAT.3.1-12","MRK.1.1-8","LUK.3.1-18","JHN.1.19-28"]],["Jesus is baptised",["MAT.3.13-17","MRK.1.9-11","LUK.3.21-22"]],["Tempted in the wilderness",["MAT.4.1-11","MRK.1.12-13","LUK.4.1-13"]],["Calling the first disciples",["MAT.4.18-22","MRK.1.16-20","LUK.5.1-11"]],["A man with leprosy is healed",["MAT.8.1-4","MRK.1.40-45","LUK.5.12-16"]],["A paralysed man let down through the roof",["MAT.9.1-8","MRK.2.1-12","LUK.5.17-26"]],["Levi (Matthew) is called",["MAT.9.9-13","MRK.2.13-17","LUK.5.27-32"]],["Lord of the Sabbath",["MAT.12.1-8","MRK.2.23-28","LUK.6.1-5"]],["The twelve apostles chosen",["MAT.10.1-4","MRK.3.13-19","LUK.6.12-16"]],["The parable of the sower",["MAT.13.1-23","MRK.4.1-20","LUK.8.4-15"]],["The mustard seed",["MAT.13.31-32","MRK.4.30-32","LUK.13.18-19"]],["Jesus calms the storm",["MAT.8.23-27","MRK.4.35-41","LUK.8.22-25"]],["The man with many demons",["MAT.8.28-34","MRK.5.1-20","LUK.8.26-39"]],["Jairus' daughter and the woman who touched his cloak",["MAT.9.18-26","MRK.5.21-43","LUK.8.40-56"]],["Rejected in his home town",["MAT.13.53-58","MRK.6.1-6","LUK.4.16-30"]],["The death of John the Baptist",["MAT.14.1-12","MRK.6.14-29"]],["Feeding the five thousand",["MAT.14.13-21","MRK.6.30-44","LUK.9.10-17","JHN.6.1-14"]],["Walking on the water",["MAT.14.22-33","MRK.6.45-52","JHN.6.16-21"]],["Feeding the four thousand",["MAT.15.32-39","MRK.8.1-10"]],["Peter: you are the Christ",["MAT.16.13-20","MRK.8.27-30","LUK.9.18-20"]],["Take up your cross",["MAT.16.24-28","MRK.8.34-38","LUK.9.23-27"]],["The transfiguration",["MAT.17.1-13","MRK.9.2-13","LUK.9.28-36"]],["Let the little children come",["MAT.19.13-15","MRK.10.13-16","LUK.18.15-17"]],["The rich young man",["MAT.19.16-30","MRK.10.17-31","LUK.18.18-30"]],["Blind Bartimaeus",["MAT.20.29-34","MRK.10.46-52","LUK.18.35-43"]],["The entry into Jerusalem",["MAT.21.1-11","MRK.11.1-11","LUK.19.28-40","JHN.12.12-19"]],["Clearing the temple",["MAT.21.12-17","MRK.11.15-19","LUK.19.45-48"]],["The greatest commandment",["MAT.22.34-40","MRK.12.28-34"]],["The widow's offering",["MRK.12.41-44","LUK.21.1-4"]],["Anointed at Bethany",["MAT.26.6-13","MRK.14.3-9","JHN.12.1-8"]],["The Last Supper",["MAT.26.17-30","MRK.14.12-26","LUK.22.7-23"]],["Prayer in Gethsemane",["MAT.26.36-46","MRK.14.32-42","LUK.22.39-46"]],["Arrested",["MAT.26.47-56","MRK.14.43-52","LUK.22.47-53","JHN.18.1-11"]],["Peter denies Jesus",["MAT.26.69-75","MRK.14.66-72","LUK.22.54-62","JHN.18.15-27"]],["Before Pilate",["MAT.27.11-26","MRK.15.1-15","LUK.23.13-25","JHN.18.28-40"]],["The crucifixion",["MAT.27.32-56","MRK.15.21-41","LUK.23.26-49","JHN.19.16-37"]],["The burial",["MAT.27.57-61","MRK.15.42-47","LUK.23.50-56","JHN.19.38-42"]],["The empty tomb",["MAT.28.1-10","MRK.16.1-8","LUK.24.1-12","JHN.20.1-10"]]];
 const gpRef=r=>{const [b,c,v]=r.split("."),[a,z]=v.split("-");return{r,b,c:+c,a:+a,z:+(z||a)}};
