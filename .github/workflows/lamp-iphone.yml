@@ -63,6 +63,14 @@ jobs:
         run: |
           pkill -9 -f safaridriver || true
           mkdir -p first-try && mv out/* first-try/ 2>/dev/null || true
+          # the live log loop from the first try ended with its step, so start it again for the second try
+          mkdir -p out /tmp/live
+          ( while sleep 60; do
+              [ -f out/log.txt ] || continue
+              { echo "${GITHUB_SHA::7} second try at $(date -u +%H:%M:%S)"; cat out/log.txt; } > /tmp/live/live-log.txt
+              ( cd /tmp/live && git add -A && git -c user.name="Lamp iPhone test" -c user.email="actions@users.noreply.github.com" commit -q --amend --allow-empty -m live 2>/dev/null || git -c user.name="Lamp iPhone test" -c user.email="actions@users.noreply.github.com" commit -q -m live
+                git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" iphone-live ) >/dev/null 2>&1
+            done ) &
           perl -e 'alarm 150; exec @ARGV' xcrun simctl shutdown "$UDID" || true
           xcrun simctl boot "$UDID" || true
           perl -e 'alarm 600; exec @ARGV' xcrun simctl bootstatus "$UDID" -b || true

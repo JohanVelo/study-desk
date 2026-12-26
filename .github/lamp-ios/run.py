@@ -188,7 +188,8 @@ def run():
         js(d, "openPassage(passFor('PSA',23),false)"); time.sleep(2.5)
         # the simulator has no voices installed and speech can stall the driver, so stand in a silent voice
         js(d, "window.__spoke=0;speechSynthesis.speak=u=>{window.__spoke++;setTimeout(()=>u.onend&&u.onend(),400)};speechSynthesis.cancel=()=>{}")
-        tap(d, "#dListen"); time.sleep(3); shot("20d-listen")
+        # wait for the second verse instead of a fixed 3 s: on a slow simulator (26 Dec, after a freeze) only one verse had gone by
+        tap(d, "#dListen"); wait(d, "LSN.i>1", 30); shot("20d-listen")
         st = js(d, "return [LSN.i, window.__spoke, speechSynthesis.getVoices().length]")
         note(bool(js(d, "return !!document.querySelector('#ls .ls-verse')||LSN.i>0")) and (st[0] or 0) > 1, f"listen mode moves verse by verse (verse, spoken, voices = {st})")
         js(d, "closeListen();closeReader()"); time.sleep(0.6)
