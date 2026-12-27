@@ -19,10 +19,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Noto+Serif+Hebrew:wght@400;600&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
-<link rel="stylesheet" href="app.css?v=20261226012017">
+<link rel="stylesheet" href="app.css?v=20261227012204">
 <script>window.LAMP_CONFIG={"url": "https://pplkhksununielfnatcq.supabase.co", "key": "sb_publishable_DT7oc8y_Sn_9i7Sm_rRE_Q_qjitJ18L"};</script>
 <script src="supabase.js"></script>
-<script src="app.js?v=20261226012017"></script>
+<script src="app.js?v=20261227012204"></script>
 </head>
 <body>
 <style>
@@ -1983,7 +1983,7 @@ label:has(>input[type=checkbox]:not([switch])){display:flex;align-items:center;g
 .qt-glow svg{width:100%;height:100%}
 .qt-bless{font-family:var(--f-display);font-size:clamp(1.5rem,4vw,2.4rem);line-height:1.35;max-width:24ch}
 .qt-bless span{opacity:0;animation:wordin 1.6s var(--expo) forwards;animation-delay:calc(var(--j) * 1.1s + .3s)}
-.qt-bot{display:flex;justify-content:center;padding:16px 20px 22px}
+.qt-bot{display:flex;justify-content:center;gap:10px;padding:16px 20px 22px}
 .qt-next{min-width:200px;min-height:52px;padding:0 28px;border-radius:999px;border:0;background:#E2B758;color:#1a1408;font-weight:700;font-size:1.02rem;box-shadow:0 12px 40px -12px rgba(226,183,88,.7);transition:transform .25s var(--spring)}
 .qt-next:active{transform:scale(.96)}
 .qtentry{border-color:color-mix(in srgb,var(--gold) 35%,var(--line))}
@@ -3110,6 +3110,21 @@ html:not(.plainbg) .view>div>.kicker:first-child{background:color-mix(in srgb,va
 @media (max-width:899px){.sbs-cols{grid-auto-columns:min(86%,420px)}}
 /* v60 Pray with ACTS */
 .ac-go{margin-left:0}
+.psy-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:min(100%,640px);margin-top:6px}
+.psy-b{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:56px;padding:10px 14px;border-radius:14px;border:1px solid rgba(242,235,220,.24);background:rgba(13,11,8,.4);color:#F2EBDC;font:inherit;text-align:left;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:border-color .25s,background .25s}
+.psy-b b{font-family:var(--f-display);font-weight:600;font-size:1.08rem;line-height:1.2}
+.psy-b span{font-size:.8rem;color:rgba(242,235,220,.78)}
+.psy-b[aria-pressed="true"]{border-color:#E2B758;background:rgba(226,183,88,.16)}
+.psy-b[aria-pressed="true"] span{color:#F0D79A}
+.psy-b em{font-style:normal;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#E2B758}
+.psy-v{font-family:var(--f-display);font-size:clamp(1.25rem,3.4vw,1.75rem);line-height:1.5;max-width:34ch;text-align:left;text-wrap:pretty}
+.psy-v sup{font-family:var(--f-body);font-size:.6em;font-weight:700;color:#E2B758;margin-right:4px;vertical-align:.5em}
+.psy-v p{margin:0 0 .5em}
+.psy-cite{font-size:.82rem;letter-spacing:.06em;color:rgba(242,235,220,.72)}
+.psy-n{font-size:.95rem;color:rgba(242,235,220,.8)}
+.psy-read{min-height:44px;margin-top:6px}
+.qt.psy .qt-stage{place-items:start center}.qt.psy .qs{margin:auto 0}
+@media (max-width:520px){.psy-list{grid-template-columns:1fr}.psy-v{font-size:1.2rem}}
 .ac-list{list-style:none;padding:0;margin:18px 0 10px;display:grid;gap:10px}.ac-list li{display:flex;align-items:center;gap:14px;font-size:1.15rem;color:#F2EBDC}.ac-list small{font-size:.8rem;color:#CFC6B4}
 .ac-list b,.ac-l{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(226,183,88,.7);color:#E2B758;font-family:var(--f-display);font-size:1.3rem;font-weight:600;letter-spacing:0;flex:none}
 .ac-l{width:26px;height:26px;font-size:.95rem;margin-right:4px;vertical-align:middle}
@@ -4888,7 +4903,7 @@ const resync=()=>docRef?flush():connect();
 addEventListener("online",resync);addEventListener("lamp-online",()=>{connect.g=0;connect()});
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")resync()});
 /* anything that must not be cut off by a silent update */
-window.LAMP_BUSY=()=>!!document.querySelector("#qt,#ls,#fd,#pn,#meet,.pcard.pz,.reader,#memoBody,#hrt,#sn,.wh,#b66,#mq,#vm,#vnote,#fbk,#acts");
+window.LAMP_BUSY=()=>!!document.querySelector("#qt,#ls,#fd,#pn,#meet,.pcard.pz,.reader,#memoBody,#hrt,#sn,.wh,#b66,#mq,#vm,#vnote,#fbk,#acts,#psy");
 async function connect(){
   if(!window.claude?.use) return;
   try{
@@ -5499,6 +5514,7 @@ function plView(){const all=plOpen(),a=plAns();const used=PLG.filter(([c])=>all.
     <div class="plg-pick${plPick?" on":""}" role="group" aria-label="Put it in a group (optional)"><span class="muted">Group</span>${PLG.map(([c,n])=>`<button type="button" class="chip plg-b" data-plgp="${c}" aria-pressed="${plPick===c}">${n}</button>`).join("")}</div>
     ${o.length?`<button class="btn" id="plPray">${I.hand}${plFilt?`Pray for ${esc(plgName(plFilt).toLowerCase())}`:"Pray through my list"} · ${o.length}</button>`:""}
     <button class="btn ac-go" data-acts>${I.spark}Pray with ACTS</button>
+    <button class="btn ac-go" data-psy>${I.open}Pray a psalm</button>
     <button class="pl-rem" id="plRem">${I.bell}<span>${state.settings.remP?`<b>Prayer time ${esc(state.settings.remP.t)}</b> · ${esc(remDaysTxt(state.settings.remP.d))}<em>Change</em>`:`<b>Set a time to pray</b> · your calendar reminds you`}</span></button></section>
   ${used.length?`<div class="plg-filt" role="group" aria-label="Show prayers for"><button class="chip" data-plgf="" aria-pressed="${!plFilt}">All · ${all.length}</button>${used.map(([c,n])=>`<button class="chip" data-plgf="${c}" aria-pressed="${plFilt===c}"><i class="plg-dot plg-${c}" aria-hidden="true"></i>${n} · ${all.filter(([,p])=>p.c===c).length}</button>`).join("")}</div>`:""}
   ${o.length?`<div class="pl-list${plAnim?" plg-in":""}">${o.map(([k,p],i)=>`<article class="card plc" data-pl="${k}" style="--k:${Math.min(i,8)}">${p.c?`<span class="plg-tag plg-${p.c}"><i class="plg-dot" aria-hidden="true"></i>${esc(plgName(p.c))}</span>`:""}<p>${esc(p.t)}</p><footer><span class="muted">Added ${fmtD(p.at)}${p.n?` · prayed ${p.n}×`:""}</span><span><button class="btn sm ghost pl-day${p.dw!=null?" set":""}" data-pldw="${k}" aria-label="Prayer days and group: ${dwLong(p.dw)}${p.c?", "+esc(plgName(p.c)):""}. Change">${I_CAL2}<span>${dwShort(p.dw)}</span></button><button class="btn sm" data-pla="${k}">${I.check}Answered</button><button class="icon-btn sm" data-pld="${k}" aria-label="Remove this prayer">${I.close}</button></span></footer></article>`).join("")}</div>`:`<div class="card empty"><span class="empty-art" aria-hidden="true">${fieldEmpty("lamp")}</span><h2>Start a prayer list</h2><p>Add the people and things you're praying for. When God answers, mark it, and you'll build up a record of his faithfulness to look back on.</p></div>`}
@@ -6263,7 +6279,8 @@ function openPassage(p,listen,jumpV,opt){
     <nav class="rdock" id="rDock" aria-label="Chapter controls"></nav>
   </div>`;
   const rd=$(".reader");
-  if(was){if(!reduced()&&rd.animate)rd.querySelector(".rinner").animate([{opacity:0,transform:"translateY(14px)"},{opacity:1,transform:"none"}],{duration:380,easing:"cubic-bezier(.16,1,.3,1)"})}
+  /* v94 feel: Next and Previous chapter slide in from the side you are heading to, with a soft paper sound (like turning a page in Apple Books) */
+  if(was){const tn=opt.turn||0;if(tn){pageTurn();buzz?.(6)}if(!reduced()&&rd.animate)rd.querySelector(".rinner").animate(tn?[{opacity:0,transform:`translateX(${tn*44}px)`},{opacity:1,transform:"none"}]:[{opacity:0,transform:"translateY(14px)"},{opacity:1,transform:"none"}],{duration:tn?440:380,easing:"cubic-bezier(.16,1,.3,1)"})}
   else if(!reduced()&&rd.animate){const x=lastPt.x??innerWidth/2,y=lastPt.y??innerHeight/2,rad=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));rd.animate([{clipPath:`circle(0px at ${x}px ${y}px)`},{clipPath:`circle(${rad}px at ${x}px ${y}px)`}],{duration:560,easing:"cubic-bezier(.16,1,.3,1)"})}
   $("#rClose").onclick=closeReader;
   $("#rFont").onclick=toggleFontPop;
@@ -6324,8 +6341,8 @@ function renderDock(){const d=$("#rDock");if(!d||!R)return;const p=R.p,pr=nbrCha
     <button id="dText">${I.aa}<span>Text</span></button>
     ${R.day?`<button id="dDone" class="${done?"on":""}" aria-pressed="${!!done}">${I.check}<span>${done?"Read":"Mark read"}</span></button>`:""}
     <button id="dNext" ${nx?"":"disabled"} aria-label="${nx?"Next chapter: "+esc(refName(nx)):"No next chapter"}">${I.right}<span>Next</span></button>`;
-  $("#dPrev").onclick=()=>pr&&(openPassage(pr,false,0,{stack:R.stack}),$("#rScroll").scrollTop=0);
-  $("#dNext").onclick=()=>nx&&(openPassage(nx,false,0,{stack:R.stack}),$("#rScroll").scrollTop=0);
+  $("#dPrev").onclick=()=>pr&&(openPassage(pr,false,0,{stack:R.stack,turn:-1}),$("#rScroll").scrollTop=0);
+  $("#dNext").onclick=()=>nx&&(openPassage(nx,false,0,{stack:R.stack,turn:1}),$("#rScroll").scrollTop=0);
   $("#dListen")?.addEventListener("click",openListen);
   $("#dText").onclick=e=>{e.stopPropagation();toggleFontPop()};
   $("#dDone")?.addEventListener("click",e=>{if(isDone(R.day))return toast("Already marked as read");markDone(R.day,e.currentTarget);renderEnd()})}
@@ -6342,8 +6359,8 @@ function renderEnd(){
     $("#rReflect").onclick=()=>{const d=R.day;closeReader();state.selected=d===nextDay()||d===todayDone()?null:d;stepDay=d;stepOpen=1;setView("today");requestAnimationFrame(()=>{$('[data-tsi="1"]')?.scrollIntoView({block:"center"});$("#q1")?.focus({preventScroll:true,focusVisible:false})})};
   }
   $("#rcTick")?.addEventListener("click",e=>rcToggle(p,e.currentTarget));
-  $("#rPrev")?.addEventListener("click",()=>{openPassage(pr,false,0,{stack:R.stack});$("#rScroll").scrollTop=0});
-  $("#rNext")?.addEventListener("click",()=>{openPassage(nx,false,0,{stack:R.stack});$("#rScroll").scrollTop=0});
+  $("#rPrev")?.addEventListener("click",()=>{openPassage(pr,false,0,{stack:R.stack,turn:-1});$("#rScroll").scrollTop=0});
+  $("#rNext")?.addEventListener("click",()=>{openPassage(nx,false,0,{stack:R.stack,turn:1});$("#rScroll").scrollTop=0});
   loadWho().then(W=>{
     if(!W||!R||R.p!==p) return;const e=W.w[p.book]?.[p.ch];const box=$("#rWho");if(!e||!box)return;
     const [pe,pl]=e;if(!pe.length&&!pl.length)return;
@@ -6767,6 +6784,12 @@ document.addEventListener("change",e=>{const t=e.target;if(t?.matches?.('input[t
 function buzz(ms){try{if(reduced()||state.settings.haptics===false)return;if(navigator.vibrate){navigator.vibrate(ms);return}
   if(/iPhone|iPad/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent))){if(!hapEl){hapEl=document.createElement("label");hapEl.setAttribute("aria-hidden","true");hapEl.style.cssText="position:fixed;left:-200px;top:0;width:1px;height:1px;opacity:0;pointer-events:none";hapEl.innerHTML='<input type="checkbox" switch tabindex="-1">';document.body.appendChild(hapEl)}hapEl.click()}}catch(e){}}
 let chimeCtx=null;
+/* v94: a short, very quiet paper rustle (filtered noise, made on the device; no sound file) */
+let ptLast=0;function pageTurn(){if(state.settings.sound===false)return;const now=Date.now();if(now-ptLast<250)return;ptLast=now;window.LAMP_PT=(window.LAMP_PT||0)+1;
+  try{chimeCtx=chimeCtx||new (window.AudioContext||window.webkitAudioContext)();const c=chimeCtx;if(c.state==="suspended")c.resume();const t=c.currentTime+.01,len=Math.floor(c.sampleRate*.26),b=c.createBuffer(1,len,c.sampleRate),d=b.getChannelData(0);
+    for(let i=0;i<len;i++){const x=i/len;d[i]=(Math.random()*2-1)*Math.pow(1-x,2)*(.6+.4*Math.sin(x*38))}
+    const src=c.createBufferSource(),bp=c.createBiquadFilter(),g=c.createGain();src.buffer=b;bp.type="bandpass";bp.frequency.setValueAtTime(2600,t);bp.frequency.exponentialRampToValueAtTime(900,t+.24);bp.Q.value=.8;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.26);src.connect(bp).connect(g).connect(c.destination);src.start(t);src.stop(t+.3)}catch(e){}}
 function chime(big){if(state.settings.sound===false)return;try{chimeCtx=chimeCtx||new (window.AudioContext||window.webkitAudioContext)();const c=chimeCtx;if(c.state==="suspended")c.resume();const t=c.currentTime+.02;
   const notes=big?[[523.25,0],[659.25,.12],[783.99,.24],[1046.5,.36]]:[[659.25,0],[987.77,.09]];
   for(const [f,d] of notes)for(const [m,v] of [[1,.07],[2.01,.018],[3.02,.007]]){const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=f*m;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(v,t+d+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d+(big?2.4:1.6)/m);o.connect(g).connect(c.destination);o.start(t+d);o.stop(t+d+2.6)}}catch(e){}}
@@ -8689,6 +8712,57 @@ function actsPaint(dir){clearTimeout(AC.t);const st=$("#acStage");if(!st)return;
 function focusKey(f){if(!f||f===document.body||!f.getAttribute)return null;if(f.id)return"#"+CSS.escape(f.id);for(const a of f.attributes)if(a.name.startsWith("data-"))return`[${a.name}="${CSS.escape(a.value)}"]`;return null}
 function restoreFocus(f){if(!f||f===document.body)return;const k=focusKey(f);setTimeout(()=>{try{let t=f.isConnected?f:(k&&document.querySelector(k));if(t&&t.offsetParent!==null)t.focus({preventScroll:true})}catch(e){}},30)}
 document.addEventListener("click",e=>{if(e.target.closest?.("[data-acts]")){buzz?.(8);openActs()}});
+/* ===== v94: Pray a psalm (like Pray as you go and Lectio 365, and the old practice of praying the Psalms): 12 psalms, a few verses at a time, then your own words. BSB text; titles are the psalm's own words ===== */
+const PSY=[[23,6,"The LORD is my shepherd","When you need looking after","The LORD is my shepherd","Tell God where you need Him to lead you, and what you are afraid of right now."],
+ [27,14,"The LORD is my light","When you are afraid","The LORD is my light","Name what you fear. Ask God to be your light and your stronghold in it."],
+ [46,11,"God is our refuge and strength","When everything feels shaky","God is our refuge","Bring God the news, worries or changes that shake you. Then be still for a moment."],
+ [51,12,"Create in me a clean heart","When you have done wrong","Have mercy on me","Tell God honestly what you did. Ask Him for a clean heart and a fresh start."],
+ [62,8,"In God alone my soul finds rest","When you are tired and restless","In God alone","Pour out your heart to Him, as verse 8 says. Then rest."],
+ [63,8,"My soul thirsts for You","When you long for God","O God, You are my God","Tell God how much you want to know Him."],
+ [91,16,"Under His wings","When you need protection","He who dwells","Pray for your safety and for the people you love."],
+ [103,14,"Bless the LORD, O my soul","When you want to say thank you","Bless the LORD","Name three things God has done for you, and thank Him for each one."],
+ [121,8,"My help comes from the LORD","When you need help","I lift up my eyes","Tell God what you need help with today."],
+ [130,8,"Out of the depths","When you feel low","Out of the depths","Tell God how you really feel. Then wait for Him, as the psalm does."],
+ [139,18,"You have searched me and known me","When you feel unseen","O LORD, You have searched","Thank God that He knows you completely and is with you wherever you go."],
+ [145,13,"Great is the LORD","When you want to praise God","I will exalt You","Praise God for who He is. Use the words of this psalm if you like."]];
+const PSY_K="lamp-psy",PS={i:0,p:0,v:null,t:null,from:null};
+const psySt=()=>{try{return JSON.parse(localStorage.getItem(PSY_K)||"{}")}catch(e){return{}}};
+const psyToday=()=>funDay()%PSY.length;
+function psyChunks(n){const a=PSY[PS.p],k=a[1]<=8?2:3,per=Math.ceil(a[1]/k),out=[];for(let i=0;i<k;i++){const f=i*per+1,t=Math.min(a[1],f+per-1);if(f<=t)out.push([f,t])}return out}
+function psyClean(t,v){let x=String(t||"");if(v===1){const a=PSY[PS.p],j=x.indexOf(a[4]);if(j>0)x=x.slice(j)}return x.replace(/\s*Selah\s*$/,"").trim()}
+async function psyLoad(){const a=PSY[PS.p];PS.v=null;const bk=await loadBook("BSB","PSA");const c=bk?.[a[0]-1];PS.v=Array.isArray(c)?c:[];if($("#psy"))psyPaint()}
+function openPsy(){if($("#psy"))return;PS.i=0;PS.p=psyToday();PS.from=document.activeElement;
+  const ix=ART.findIndex(a=>/david|harp|shepherd|psalm/i.test(a[0])),art=artSrc(ix>=0?ix:0);
+  $("#layer").insertAdjacentHTML("beforeend",`<div class="qt psy" id="psy" role="dialog" aria-modal="true" aria-label="Pray a psalm"><div class="qt-bg" style="background-image:url(${art})"></div><div class="qt-shade"></div>
+    <header class="qt-top"><div class="qt-steps" id="psySteps"></div><div class="qt-tools"><button class="mt-btn" id="psyX" aria-label="Close">${I.close}</button></div></header>
+    <main class="qt-stage" id="psyStage" aria-live="polite"></main>
+    <footer class="qt-bot"><button class="qt-skip" id="psyBack">Back</button><button class="qt-next" id="psyNext">Start</button></footer></div>`);
+  document.documentElement.classList.add("meeting");const el=$("#psy");el.tabIndex=-1;el.focus({preventScroll:true});
+  $("#psyX").onclick=closePsy;$("#psyBack").onclick=()=>psyGo(-1);$("#psyNext").onclick=()=>psyGo(1);
+  el.addEventListener("keydown",e=>{if(e.target.closest("button"))return;if(e.key==="ArrowRight"){e.preventDefault();psyGo(1)}else if(e.key==="ArrowLeft"){e.preventDefault();psyGo(-1)}});
+  psyPaint();psyLoad()}
+function closePsy(){clearTimeout(PS.t);const m=$("#psy");document.documentElement.classList.remove("meeting");if(!m)return;m.remove();const f=PS.from;PS.from=null;restoreFocus(f)}
+function psyLast(){return psyChunks().length+2}
+function psyGo(d){const L=psyLast(),n=PS.i+d;if(n<0)return;if(n>L)return closePsy();PS.i=n;
+  if(n===L){const S=psySt(),day=hereDay(),a=PSY[PS.p][0];S.n=(S.n||0)+(S.last===day?0:1);S.last=day;S.ps=S.ps||{};S.ps[a]=(S.ps[a]||0)+1;try{localStorage.setItem(PSY_K,JSON.stringify(S))}catch(e){}chime?.(0)}
+  buzz?.(8);psyPaint(d);$("#psyStage")&&($("#psyStage").scrollTop=0)}
+function psyPaint(dir){clearTimeout(PS.t);const st=$("#psyStage");if(!st)return;const i=PS.i,a=PSY[PS.p],ch=psyChunks(),L=ch.length+2;
+  $("#psySteps").innerHTML=Array.from({length:L-1},(_,j)=>`<i class="${j+1<i?"done":j+1===i?"on":""}"></i>`).join("");
+  $("#psyBack").hidden=i===0||i===L;$("#psyNext").textContent=i===0?`Pray Psalm ${a[0]}`:i===L?"Done":i===L-1?"Amen":"Next";
+  const today=psyToday();
+  if(i===0){st.innerHTML=`<div class="qs"><div class="qt-k">Guided prayer · about 5 minutes</div><h2 class="qt-q">Pray a psalm</h2><p class="qt-sub">People have prayed the Psalms for thousands of years. Read a few verses at a time and make them your own prayer. Pick one for how you feel, or start with today's.</p>
+      <div class="psy-list" role="group" aria-label="Choose a psalm">${PSY.map((p,j)=>`<button class="psy-b" data-psyp="${j}" aria-pressed="${j===PS.p}">${j===today?`<em>Today</em>`:""}<b>Psalm ${p[0]} · ${esc(p[2])}</b><span>${esc(p[3])}</span></button>`).join("")}</div></div>`;
+    st.querySelectorAll("[data-psyp]").forEach(b=>b.onclick=()=>{PS.p=+b.dataset.psyp;st.querySelectorAll("[data-psyp]").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#psyNext").textContent=`Pray Psalm ${PSY[PS.p][0]}`;buzz?.(6);psyLoad()})}
+  else if(i===L){const S=psySt(),k=Object.keys(S.ps||{}).length;st.innerHTML=`<div class="qs qs-peace"><div class="qt-glow" aria-hidden="true">${I.logo}</div><div class="qt-k">Amen</div><h2 class="qt-q">You prayed Psalm ${a[0]}</h2><p class="qt-sub psy-n">${k>1?`You've prayed ${k} of these 12 psalms.`:"Come back whenever you don't have your own words. The Psalms lend you theirs."}</p><button class="qt-skip psy-read" id="psyRead">Read Psalm ${a[0]} in the Bible</button></div>`;
+    $("#psyRead").onclick=()=>{const n=a[0];closePsy();openPassage(passFor("PSA",n),false,0)}}
+  else if(i===L-1){st.innerHTML=`<div class="qs"><div class="qt-k">Your own words</div><h2 class="qt-q">${esc(a[5])}</h2><p class="qt-sub">Pray out loud or quietly. There is no right way to say it.</p>
+      <div class="ac-min" aria-hidden="true"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><circle class="ac-run" cx="18" cy="18" r="16" pathLength="100"/></svg><span>a minute</span></div></div>`;
+    PS.t=setTimeout(()=>{const m=st.querySelector(".ac-min");if(m){m.classList.add("done");chime?.(0)}},60000)}
+  else{const [f,t]=ch[i-1],lead=["Read it slowly, out loud if you can. Notice a word that stands out.","Now pray these lines to God as your own.","Stay with the line that speaks to you most."][i-1]||"";
+    const vs=PS.v;const body=vs===null?`<p class="qt-sub">Opening Psalm ${a[0]}…</p>`:vs.length?vs.slice(f-1,t).map((x,j)=>`<p><sup>${f+j}</sup>${esc(psyClean(x,f+j))}</p>`).join(""):`<p class="qt-sub">This psalm needs the internet the first time. Connect and try again.</p>`;
+    st.innerHTML=`<div class="qs"><div class="qt-k">Psalm ${a[0]} · ${esc(a[2])}</div><p class="qt-sub">${lead}</p><div class="psy-v">${body}</div><div class="psy-cite">Psalm ${a[0]}:${f}–${t} · Berean Standard Bible</div></div>`}
+  if(dir&&!reduced())st.firstElementChild?.animate([{opacity:0,transform:`translateX(${dir>0?30:-30}px)`},{opacity:1,transform:"none"}],{duration:500,easing:"cubic-bezier(.16,1,.3,1)"})}
+document.addEventListener("click",e=>{if(e.target.closest?.("[data-psy]")){buzz?.(8);openPsy()}});
 
 
 /* ===== v61: Advent calendar (like YouVersion's and Lectio 365's Advent plans, and a paper calendar with doors): 25 short readings, 1–25 December, from the promises to the manger; an Advent wreath on Today lights a candle each Sunday (BSB) ===== */
@@ -9303,6 +9377,7 @@ function closeTop(){
   if($("#qt")){closeQT();return true}
   if($("#pn")){closePN();return true}
   if($("#acts")){closeActs();return true}
+  if($("#psy")){closePsy();return true}
   if($("#artv")){closeArt();return true}
   if(introBusy&&!$("#intro").classList.contains("hold")){$("#intro").click();return true}
   if($("#scrim")){$("#scrim").remove();return true}
