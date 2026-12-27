@@ -212,7 +212,7 @@ def run():
         js(d, "closeStory();openMilestone({id:'ios',n:30,unit:'chapters read',t:'Thirty chapters',s:'A month of Scripture.'})"); time.sleep(1.5); shot("20k-milestone")
         js(d, "document.querySelector('#msm')?.remove();document.documentElement.classList.remove('meeting');setView('today')"); time.sleep(1)
         # v23: my prayer list, evening Examen, easy mode
-        js(d, "jTab='pray';setView('journal')"); time.sleep(1.2)
+        js(d, "jTab='pray';setView('journal')"); time.sleep(1.2); wait(d, "document.querySelector('#plT')", 25)
         js(d, "document.querySelector('#plT').value='Rain for the farms';document.querySelector('#plF').requestSubmit()"); time.sleep(1); shot("20f-my-prayers")
         note(bool(js(d, "return document.querySelectorAll('.plc').length===1")), "my prayer list adds a prayer")
         js(d, "setSetting('exAny',true);setView('today')"); time.sleep(1.2); js(d, "openExamen()"); time.sleep(1.2); shot("20g-examen")
