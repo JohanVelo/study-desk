@@ -26,10 +26,11 @@ Ideas for the nightly improvement rounds (JJ, 28 Oct 2026: keep building and imp
 - Quotations next: (15 more and a Gospel box done v77) (Psalm 95, Jeremiah 31, Isaiah 6:9–10, Isaiah 56:7, Hosea 6:6, Exodus 20:12, Leviticus 11:44 done v91) (Psalm 40, Genesis 12:3, Isaiah 28:16, Psalm 118:6, Proverbs 3:11, Isaiah 52:7 done v92) next: Deuteronomy 31:6 in Hebrews 13:5 (looser wording), Psalm 8:4–6 in Hebrews 2:6–8.
 - Learn the books next: a 'Books of the Bible' round in the group quick quiz; sync the learnt rounds.
 
-- Reading goal next: a goal line in Play your year; a group reading goal (sum of members' goals).
+- Reading goal next: a goal line in Play your year; (group reading goal done v95).
 - Accuracy next: Who said it lead-ins, bank explanations `f`.
 
 ## Shipped
+- v95 (28 Dec): our reading goal on the Group page (everyone's goals and chapters added up), light/dark switch spreads in a circle, quiz explanations 81–160 checked (all correct).
 - v94 (27 Dec): Pray a psalm (12 psalms, a few verses at a time, then your own words), chapter turns slide from the side with a soft page sound, quiz explanations 1–80 checked (2 fixed).
 - v93 (26 Dec): your reading goal for the year (ring, pace, next year from 26 Dec), minutes to read and minutes left in the reader, Who said it choices 81–120 (4 fixed).
 - v92 (25 Dec): Map challenge group game (same five places a week, leaderboard), leaderboard glow and count-up, 6 more OT quotations.

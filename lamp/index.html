@@ -19,10 +19,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Noto+Serif+Hebrew:wght@400;600&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
-<link rel="stylesheet" href="app.css?v=20261227012204">
+<link rel="stylesheet" href="app.css?v=20261228012149">
 <script>window.LAMP_CONFIG={"url": "https://pplkhksununielfnatcq.supabase.co", "key": "sb_publishable_DT7oc8y_Sn_9i7Sm_rRE_Q_qjitJ18L"};</script>
 <script src="supabase.js"></script>
-<script src="app.js?v=20261227012204"></script>
+<script src="app.js?v=20261228012149"></script>
 </head>
 <body>
 <style>
@@ -765,6 +765,10 @@ details.stage.fin:not([open]){opacity:.82}
 ::view-transition-new(root){animation:vtIn 420ms var(--expo) both}
 html[data-dir="back"]::view-transition-new(root){animation-name:vtInBack}
 html[data-dir="back"]::view-transition-old(root){animation-name:vtOutBack}
+/* v95 feel: switching light and dark spreads out in a circle from the button you tapped (like Telegram's theme switch) */
+html.vt-theme *{view-transition-name:none!important}
+html.vt-theme::view-transition-old(root),html.vt-theme::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html.vt-theme::view-transition-old(root){z-index:1}html.vt-theme::view-transition-new(root){z-index:2}
 @keyframes vtOut{to{opacity:0;transform:translateX(-18px)}}
 @keyframes vtOutBack{to{opacity:0;transform:translateX(18px)}}
 @keyframes vtIn{from{opacity:0;transform:translateX(26px)}}
@@ -1393,7 +1397,7 @@ html.rfclear .scripture,html.rfclear .devo-s p{font-family:"Atkinson Hyperlegibl
 @media (prefers-reduced-motion:no-preference){.hrt-v .hw{animation:hwIn .35s var(--expo) both}.hrt-badge{animation:hrtPop .6s var(--spring) both}}
 @keyframes hwIn{from{opacity:0;transform:translateY(4px)}}
 @keyframes hrtPop{from{transform:scale(.4);opacity:0}}
-#gHereRow:empty,#gRing:empty,#gChal:empty,#gBuddy:empty,#gLive:empty,.myrps:empty{display:none}
+#gHereRow:empty,#gGoal:empty,#gPoll:empty,#gAdv:empty,#gXms:empty,#gYr:empty,#gRing:empty,#gChal:empty,#gBuddy:empty,#gLive:empty,.myrps:empty{display:none}
 .gq-foot:not(:has(.saved:not(:empty),.myre:not(:empty),[data-others]:not(:empty))){display:none}
 .gnote-off{opacity:.85;font-size:.88rem}
 .gdeep{display:flex;flex-direction:column;gap:12px}
@@ -2988,6 +2992,17 @@ html:not(.plainbg) .view>div>.kicker:first-child{background:color-mix(in srgb,va
 .goal-own input[aria-invalid="true"]{border-color:var(--danger,#B3261E)}
 .goal-err{flex:1 1 100%;margin:0;font-size:.86rem;color:var(--danger,#B3261E)}
 .goal-del{margin-top:10px}
+.ggoal .goal-ring{width:104px;height:104px}
+.gg-list{list-style:none;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--line);display:grid;gap:10px}
+.gg-list li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;font-size:.92rem}
+.gg-list li b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gg-list li>span:last-child{color:var(--muted);font-variant-numeric:tabular-nums lining-nums;font-size:.86rem}
+.gg-bar{grid-column:2/4;height:6px;border-radius:3px;background:var(--sunk);overflow:hidden;margin-top:-4px}
+.gg-bar i{display:block;height:100%;width:var(--w);border-radius:3px;background:var(--gold);transform-origin:left center}
+.gg-list li.me b{color:var(--accent)}
+.gg-list li.won .gg-bar i{background:#B57F1F}
+.gg-more{color:var(--muted);font-size:.86rem}
+.gg-off{margin:10px 0 0;font-size:.86rem}
 .rprog{position:relative}
 .rmin{position:absolute;top:7px;right:max(12px,env(safe-area-inset-right,0px));z-index:2;padding:3px 10px;border-radius:99px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 90%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--muted);font-size:.76rem;font-weight:600;font-variant-numeric:tabular-nums;opacity:0;transform:translateY(-4px);transition:opacity .25s ease,transform .25s ease;pointer-events:none}
 .rmin.on{opacity:1;transform:none}
@@ -4839,6 +4854,14 @@ async function paintFinds(){const el=$("#finds");if(!el)return;const r=rngFor("f
 
 /* Field background: our own rendered Galilee field, by time of day; night in dark mode */
 function fieldBgT(){const h=new Date().getHours();if(isDark())return h>=5&&h<19?"dusk":"night";return h>=5&&h<15?"day":h<19&&h>=15?"gold":"dusk"}
+function themeSwitch(b){const was=isDark(),apply=()=>{setSetting("theme",b.dataset.themeOpt);applyTheme();try{applyFieldBg()}catch(e){}document.querySelectorAll("[data-theme-opt]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))};
+  const t=b.dataset.themeOpt,will=t==="dark"?true:t==="light"?false:matchMedia("(prefers-color-scheme: dark)").matches;
+  if(will===was||!document.startViewTransition||reduced()||document.hidden){apply();return}
+  const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  document.documentElement.classList.add("vt-theme");window.LAMP_TV=(window.LAMP_TV||0)+1;buzz?.(8);
+  let vt;try{vt=document.startViewTransition(apply)}catch(e){document.documentElement.classList.remove("vt-theme");apply();return}
+  vt.ready.then(()=>document.documentElement.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:560,easing:"cubic-bezier(.65,0,.35,1)",pseudoElement:"::view-transition-new(root)"})).catch(()=>{});
+  vt.finished.finally(()=>document.documentElement.classList.remove("vt-theme"))}
 function applyFieldBg(){const el=document.getElementById("fieldbg");if(!el)return;const plain=state.settings.bg==="plain";document.documentElement.classList.toggle("plainbg",plain);if(plain)return;
   const t=fieldBgT(),tall=innerHeight>innerWidth,src=`img/field/${t}-${tall?"tall":"wide"}.webp`;if(el.dataset.src===src)return;el.dataset.src=src;
   el.style.backgroundImage=`url(img/field/${t}-tiny.jpg)`;const im=new Image();im.alt="";im.decoding="async";im.src=src;
@@ -4889,6 +4912,7 @@ function queue(patch){
   pending=deepMerge(pending,patch);
   lsWrite();outboxSave();syncNote();
   clearTimeout(saveTimer); saveTimer=setTimeout(flush,700);
+  clearTimeout(window.__ggT);window.__ggT=setTimeout(()=>{try{if(typeof ggShare==="function")ggShare()}catch(e){}},900);
 }
 async function flush(){
   if(!docRef||!Object.keys(pending).length) return;
@@ -6759,7 +6783,7 @@ function openSettings(){
   syncNote();$("#setX").onclick=close;$("#setDone").onclick=close;$("#scrim").onclick=e=>{if(e.target.id==="scrim")close()};
   document.querySelectorAll("[data-hc]").forEach(b=>b.onclick=()=>{setSetting("hc",b.dataset.hc);applyTheme();document.querySelectorAll("[data-hc]").forEach(x=>x.setAttribute("aria-pressed",x===b));buzz(8)});
   document.querySelectorAll("[data-bgopt]").forEach(b=>b.onclick=()=>{setSetting("bg",b.dataset.bgopt);applyFieldBg();document.querySelectorAll("[data-bgopt]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
-  document.querySelectorAll("[data-theme-opt]").forEach(b=>b.onclick=()=>{setSetting("theme",b.dataset.themeOpt);applyTheme();document.querySelectorAll("[data-theme-opt]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+  document.querySelectorAll("[data-theme-opt]").forEach(b=>b.onclick=()=>themeSwitch(b));
   if($("#offBible")){offCheck();$("#offBible").onclick=()=>offSave("bible");$("#offOrig").onclick=()=>offSave("orig")}
   document.querySelectorAll("[data-shrd]").forEach(b=>b.onclick=()=>{const on=b.dataset.shrd==="1";setSetting("shareRead",on);document.querySelectorAll("[data-shrd]").forEach(x=>x.setAttribute("aria-pressed",x===b));
     if(G.on&&!G.ro){if(on)ringShare();else{const r=mine().rd||{};const patch={};for(const k of Object.keys(r))patch[k]=null;if(Object.keys(patch).length)gWrite({rd:patch},1)}}});
@@ -7549,6 +7573,7 @@ function vGroup(){
   <div id="gAdv"></div>
   <div id="gXms"></div>
   <div id="gYr"></div>
+  <div id="gGoal"></div>
   <div id="gBuddy"></div>
   <div id="gLive"></div>
   ${G.ro&&G.on?`<div class="gnote">${I.spark}<span>You can read everything here, but saving to the group needs you to sign in. Your own reading still saves on this device.</span></div>`:""}
@@ -8333,7 +8358,7 @@ async function saveMeta(d,msg){if(!G.db){G.meta={...G.meta,...d};$("#scrim")?.re
 /* v62 feel: the reading ring shows first names (and a surname initial only when two first names match), so phones stop cutting names off */
 function shortName(id,ids){const full=pname(id).trim(),w=full.split(/\s+/),f=w[0]||full;if(w.length<2)return full;
   const clash=(ids||members()).some(o=>o!==id&&o!==myKey()&&pname(o).trim().split(/\s+/)[0]===f);return clash?`${f} ${w[w.length-1][0]}.`:f}
-function paintRing(){paintChal();paintPoll();paintAdvG();paintXmsG();paintGyr();const el=$("#gRing");if(!el)return;if(!G.on){el.innerHTML="";return}if(!el.querySelector(".gring"))el._t0=Date.now();const firstPaint=Date.now()-(el._t0||0)<900;
+function paintRing(){paintChal();paintPoll();paintAdvG();paintXmsG();paintGyr();paintGoalG();const el=$("#gRing");if(!el)return;if(!G.on){el.innerHTML="";return}if(!el.querySelector(".gring"))el._t0=Date.now();const firstPaint=Date.now()-(el._t0||0)<900;
   ringShare();paintBuddy();
   const wk=ringWeek(),today=hereDay(),ti=wk.indexOf(today),ids=members(),n=Math.max(1,ids.length);
   const read=id=>wk.filter(k=>G.people[id].rd?.[k]);
@@ -8990,6 +9015,33 @@ function rgAfter(){const c=$("#rgCard");if(!c)return;const p=c.querySelector(".g
   if(c.classList.contains("won")){const Y=(c.querySelector(".kicker")?.textContent||"").replace(/\D/g,"");const k="lamp-goal-won-"+Y;let seen=false;try{seen=localStorage.getItem(k)==="1";localStorage.setItem(k,"1")}catch(e){}
     if(!seen){setTimeout(()=>{if(!c.isConnected)return;chime?.(true);if(!reduced())burst?.(c.querySelector(".goal-ring")||c,22);toast(`You reached your reading goal for ${Y}!`)},500)}}}
 document.addEventListener("click",e=>{const t=e.target.closest?.("[data-rg]");if(!t)return;buzz?.(8);openRG(t.dataset.rg)});
+/* ===== v95: our reading goal (like YouVersion's Plans with Friends and Strava's club goals): the Group page adds up everyone's personal reading goal for the year and the chapters read towards it. Each member shares only two numbers, gm.rg {"2027":{n,r}} (goal, chapters read), and only when reading days are shared. From 26 December it shows the coming year ===== */
+const ggYear=(now=new Date())=>now.getMonth()===11&&now.getDate()>=26?now.getFullYear()+1:now.getFullYear();
+function ggShare(){if(!G.on||G.ro)return;const Y=String(ggYear()),have=(mine().rg||{})[Y],g=rgGet(Y),off=state.settings.shareRead===false;
+  const want=g&&!off?{n:+g.n,r:rgRead(Y)}:null;
+  if(!want){if(have)gWrite({rg:{[Y]:null}});return}
+  if(!have||+have.n!==want.n||+have.r!==want.r)gWrite({rg:{[Y]:want}})}
+function ggRows(Y){return members().map(id=>{if(id===myKey()){const g=rgGet(Y);return g&&state.settings.shareRead!==false?[id,+g.n,rgRead(Y)]:null}const v=G.people[id]?.rg?.[Y];return v&&+v.n>0?[id,Math.min(RG_MAX,+v.n),Math.max(0,+v.r||0)]:null}).filter(Boolean)}
+function ggPace(Y,N,R,now=new Date()){if(R>=N)return`<b>You reached it together.</b> Well done, everyone.`;const y=now.getFullYear(),a=new Date(+Y,0,1),z=new Date(+Y+1,0,1);
+  if(+Y>y)return`Starts on 1 January. Together that's about <b>${plural(Math.ceil(N/((z-a)/864e5/7)),"chapter")} a week</b>.`;
+  const d=R-N*Math.min(1,Math.max(0,(now-a)/(z-a)));
+  return d>=1?`The group is <b>${plural(Math.floor(d),"chapter")} ahead</b> of pace.`:d>-1?`The group is <b>right on pace</b>.`:`The group is <b>${plural(Math.ceil(-d),"chapter")} behind</b> pace. Every chapter anyone reads helps.`}
+function paintGoalG(){const el=$("#gGoal");if(!el)return;if(!G.on||members().length<2){el.innerHTML="";return}ggShare();
+  const Y=String(ggYear()),rows=ggRows(Y),N=rows.reduce((a,r)=>a+r[1],0),R=rows.reduce((a,r)=>a+Math.min(r[2],r[1]),0),mineG=rgGet(Y),off=state.settings.shareRead===false;
+  const sig=JSON.stringify([Y,rows,!!mineG,off]);if(el.dataset.sig===sig&&el.firstElementChild)return;const first=!el.firstElementChild;el.dataset.sig=sig;
+  const fa=document.activeElement,fk=fa&&el.contains(fa)?focusKey(fa):null;
+  const btn=mineG?`<button class="btn sm ghost" data-rg="${Y}">My goal · ${plural(+mineG.n,"chapter")}</button>`:`<button class="btn sm primary" data-rg="${Y}">Set my goal for ${Y}</button>`;
+  if(!rows.length){el.innerHTML=`<section class="card goalcard goalempty ggoal" aria-labelledby="ggH"><div><div class="kicker">Our reading goal · ${Y}</div><h3 id="ggH">Read together in ${Y}</h3><p class="goal-pace">Set your own reading goal and it's added to the group's. Only two numbers are shared: your goal and how many chapters you've read.</p></div><div class="adv-acts">${btn}</div>${off&&mineG?`<p class="muted gg-off">Your reading days are private, so your goal isn't added. You can change this in Settings.</p>`:""}</section>`;if(fk)el.querySelector(fk)?.focus({preventScroll:true});return}
+  const pc=Math.min(1,R/N),C=2*Math.PI*42,won=R>=N,top=rows.sort((a,b)=>b[2]/b[1]-a[2]/a[1]||b[2]-a[2]).slice(0,8);
+  el.innerHTML=`<section class="card goalcard ggoal${won?" won":""}" aria-labelledby="ggH"><div class="goal-top"><div class="goal-ring" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" class="goal-t"/><circle cx="50" cy="50" r="42" class="goal-p" data-len="${C.toFixed(1)}" style="stroke-dasharray:${C.toFixed(1)};stroke-dashoffset:${(C*(1-pc)).toFixed(1)}"/></svg><div class="goal-n"><b data-to="${R}">${R.toLocaleString("en-GB")}</b><span>of ${N.toLocaleString("en-GB")}</span></div></div>
+    <div><div class="kicker">Our reading goal · ${Y}</div><h3 id="ggH">${R.toLocaleString("en-GB")} of ${plural(N,"chapter")} together</h3><p class="goal-pace">${ggPace(Y,N,R)}</p></div></div>
+    <ul class="gg-list" aria-label="Goals in the group">${top.map(([id,n,r])=>{const w=Math.min(100,Math.round(r/n*100));return `<li class="${id===myKey()?"me":""}${r>=n?" won":""}" data-fid="${esc(id)}"><span aria-hidden="true">${face(id,"sm")}</span><b>${esc(pname(id))}</b><span>${r.toLocaleString("en-GB")} of ${n.toLocaleString("en-GB")}<span class="sr"> chapters</span></span><div class="gg-bar" aria-hidden="true"><i style="--w:${w}%"></i></div></li>`}).join("")}</ul>
+    ${rows.length>8?`<p class="gg-more">and ${plural(rows.length-8,"more person")} with a goal</p>`:""}
+    <div class="adv-acts">${btn}</div>${off?`<p class="muted gg-off">Your reading days are private, so your goal isn't added. You can change this in Settings.</p>`:""}</section>`;
+  if(first&&!reduced()){const p=el.querySelector(".goal-p"),b=el.querySelector(".goal-n b");if(p){const L=+p.dataset.len;p.animate([{strokeDashoffset:L},{strokeDashoffset:p.style.strokeDashoffset}],{duration:1100,easing:"cubic-bezier(.16,1,.3,1)"})}if(b)countUp(b,R);
+    el.querySelectorAll(".gg-bar i").forEach((x,i)=>x.animate([{transform:"scaleX(0)"},{transform:"scaleX(1)"}],{duration:800,delay:200+i*70,easing:"cubic-bezier(.16,1,.3,1)",fill:"backwards"}))}
+  if(won){const k="lamp-ggoal-won-"+Y;let seen=false;try{seen=localStorage.getItem(k)==="1";localStorage.setItem(k,"1")}catch(e){}if(!seen)setTimeout(()=>{if(!el.isConnected)return;chime?.(true);if(!reduced())burst?.(el.querySelector(".goal-ring")||el,22);toast(`Your group reached its reading goal for ${Y}!`)},500)}
+  if(fk)el.querySelector(fk)?.focus({preventScroll:true})}
 /* ===== v93 feel: minutes in the reader (like Kindle's 'time left in chapter'): 'About N min read' under the chapter title, and a small pill under the bar that shows the minutes left while you scroll ===== */
 const RWPM=200;
 function rMinSet(){const s=$("#scr"),h=$("#rMins");if(!s||!R)return;const w=(s.textContent||"").trim().split(/\s+/).filter(Boolean).length;R.words=w;
