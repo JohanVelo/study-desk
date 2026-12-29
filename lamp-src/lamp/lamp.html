@@ -2271,6 +2271,22 @@ label:has(>input[type=checkbox]:not([switch])){display:flex;align-items:center;g
 .excard-s h3{margin:6px 0 4px;font:600 1.3rem var(--f-display)}
 .excard-s textarea{width:100%;margin:8px 0}
 .ex-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 14px}.ex-steps i{height:5px;border-radius:9px;background:var(--line)}.ex-steps i.on,.ex-steps i.done{background:var(--accent)}
+.yecard{display:flex;align-items:center;gap:14px;text-align:left;width:100%;cursor:pointer;color:inherit;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 16%,var(--surface)),var(--surface))}
+.yecard .qt-txt{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}.yecard b{font:600 1.15rem var(--f-display)}.yecard .qt-txt>span:last-child{color:var(--muted);font-size:.88rem}
+.ye-yr{flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(160deg,#3A2A10,#1C140A);color:#F3D58A;font:600 1.35rem/1 var(--f-display);font-variant-numeric:lining-nums;box-shadow:inset 0 0 0 1px rgba(243,213,138,.25)}
+.ye-yr small{display:block;font:700 .55rem/1 var(--f-body);letter-spacing:.14em;color:rgba(243,213,138,.75);margin-bottom:3px;text-align:center}
+.ye-steps{grid-template-columns:repeat(5,1fr)}
+.ye-v{margin:6px 0 4px;padding:2px 0 2px 14px;border-left:2px solid color-mix(in srgb,var(--gold) 70%,transparent);font-family:var(--f-display);font-style:italic;font-size:1.05rem;line-height:1.45}
+.ye-v cite{display:block;font:600 .78rem/1.4 var(--f-body);font-style:normal;color:var(--muted);margin-top:4px;letter-spacing:.04em}
+.ye-end{text-align:center}.ye-end .ye-yr{width:78px;height:78px;font-size:1.9rem;margin:4px auto 12px}
+.ye-bless{font-family:var(--f-display);font-size:1.15rem;line-height:1.55;margin:8px auto;max-width:30ch}
+.ye-read{text-align:left;margin:14px 0 4px;display:grid;gap:10px}
+.ye-read div{padding:10px 12px;border-radius:12px;background:var(--sunk)}.ye-read b{display:block;font-size:.8rem;color:var(--muted);font-weight:600;margin-bottom:2px}.ye-read p{margin:0;white-space:pre-wrap}
+.svd{display:inline-flex;align-items:center;gap:6px;min-height:20px;font-size:.84rem;color:var(--muted);opacity:0;transition:opacity .3s}
+.svd.on{opacity:1}.svd svg{width:14px;height:14px;color:var(--accent)}
+.svd.on svg path{stroke-dasharray:24;stroke-dashoffset:24;animation:svdraw .45s var(--expo) forwards}
+@keyframes svdraw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.svd{transition:none}.svd.on svg path{animation:none;stroke-dashoffset:0}}
 .ex-done{text-align:center}.ex-done p{line-height:1.6;color:var(--muted)}
 .tmain .wback{order:-2}
 html.easy{font-size:112.5%}
@@ -5110,6 +5126,7 @@ function vToday(){
   ${yrTeaser()}
   ${advCard()}
   ${xmsCard()}
+  ${yeCard()}
   ${vyCard("today")}
   ${otdCard()}
   ${snToday()}
@@ -5542,12 +5559,51 @@ function exCard(){const h=new Date().getHours();if(h<17&&!state.settings.exAny)r
 function openExamen(){let i=0;const k=hereDay();const a={...(state.ex?.[k]||{})};
   const paint=()=>{const box=$("#exBox");if(!box)return;if(i>=EX.length){box.innerHTML=`<div class="ex-done"><div class="ex-moon big" aria-hidden="true">☾</div><h3>Rest well</h3><p>“I will lie down and sleep in peace, for You alone, O LORD, make me dwell in safety.” Psalm 4:8</p><div class="row-end"><button class="btn primary" id="exClose">Goodnight</button></div></div>`;$("#exClose").onclick=()=>{$("#scrim")?.remove();if(view==="today")render()};return}
     const [t,q,h]=EX[i];box.innerHTML=`<div class="ex-steps">${EX.map((_,j)=>`<i class="${j<i?"done":j===i?"on":""}"></i>`).join("")}</div><div class="kicker">${i+1} of 4 · ${t}</div><h3>${q}</h3><p class="muted">${h}</p>
-      <textarea id="exA" class="search tgrow" rows="3" placeholder="Write a few words, or just pray it (optional)">${esc(a["q"+i]||"")}</textarea>
+      <textarea id="exA" class="search tgrow" rows="3" placeholder="Write a few words, or just pray it (optional)" aria-label="${esc(q)}" aria-describedby="exSvd">${esc(a["q"+i]||"")}</textarea><span class="svd" id="exSvd" role="status"></span>
       <div class="row-end">${i?`<button class="btn ghost" id="exB">Back</button>`:""}<button class="btn primary" id="exN">${i===3?"Finish":"Next"}</button></div>`;
     const save=()=>{const el=$("#exA");if(el)a["q"+i]=el.value.trim();a.at=new Date().toISOString();a.u=a.at;state.ex[k]={...a};queue({ex:{[k]:{...a}}})};
-    let exT;$("#exA").addEventListener("input",e=>{a["q"+i]=e.target.value.trim();state.ex[k]={...a};clearTimeout(exT);exT=setTimeout(save,500)});
+    let exT;$("#exA").addEventListener("input",e=>{a["q"+i]=e.target.value.trim();state.ex[k]={...a};clearTimeout(exT);exT=setTimeout(()=>{save();svdShow("#exSvd")},500)});
     $("#exN").onclick=()=>{clearTimeout(exT);save();i++;paint()};$("#exB")?.addEventListener("click",()=>{save();i--;paint()});setTimeout(()=>$("#exA")?.focus({preventScroll:true}),50)};
   openSheet(`<div class="pcard excard-s"><div class="kick">Evening Examen</div><h2>Look back on today with God</h2><div id="exBox"></div></div>`,"Evening Examen");paint()}
+
+/* v96 feel: a small "Saved" tick that draws itself after you stop typing (like Apple Notes and Day One reassure you), so nobody wonders whether their words were kept */
+function svdShow(sel,txt){const el=typeof sel==="string"?$(sel):sel;if(!el)return;el.innerHTML=`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>${txt||"Saved to your journal"}`;el.classList.remove("on");void el.offsetWidth;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),2600)}
+/* ===== v96: Year's end with God (like Lectio 365's and Hallow's year-end Examens, and the old custom of a watchnight service): from 27 December to 7 January, Today offers five short questions to look back on the year and ahead to the next, each with a BSB verse. Saved in settings.ye[year] = {q0..q4, at, u}, so it syncs; it shows in the journal and its copy ===== */
+const YE=[["Remember","What are you most thankful for this year?","Bless the LORD, O my soul, and do not forget all His kind deeds","Psalm 103:2"],
+ ["Notice","Where did you see God at work this year?","Because of the loving devotion of the LORD we are not consumed, for His mercies never fail. They are new every morning; great is Your faithfulness!","Lamentations 3:22–23"],
+ ["Let go","Is there anything you want to leave behind?","Forgetting what is behind and straining toward what is ahead, I press on toward the goal","Philippians 3:13–14"],
+ ["Look ahead","Where would you like to grow in the new year?","Behold, I am about to do something new; even now it is coming. Do you not see it?","Isaiah 43:19"],
+ ["Ask","What will you ask God for in the year ahead?","Commit your works to the LORD and your plans will be achieved.","Proverbs 16:3"]];
+const YE_BLESS="May the LORD bless you and keep you; may the LORD cause His face to shine upon you and be gracious to you; may the LORD lift up His countenance toward you and give you peace.";
+function yeYear(now=new Date()){const m=now.getMonth(),d=now.getDate();if(m===11&&d>=27)return now.getFullYear();if(m===0&&d<=7)return now.getFullYear()-1;return 0}
+const yeGet=Y=>{const e=(state.settings.ye||{})[Y];return e&&typeof e==="object"?e:null};
+const yeDone=e=>!!e&&YE.some((_,i)=>typeof e["q"+i]==="string"&&e["q"+i].trim());
+function yeCard(){const Y=yeYear();if(!Y)return"";const e=yeGet(Y),done=yeDone(e)&&e.end,jan=new Date().getMonth()===0;
+  return `<button class="card yecard" id="yeGo" data-ye="${Y}"><span class="ye-yr" aria-hidden="true"><span><small>${jan?"NEW":"BYE"}</small>’${String(jan?Y+1:Y).slice(2)}</span></span><span class="qt-txt"><span class="kicker">${done?"Done · read it again":jan?"A new year · 5 minutes":"Year's end · 5 minutes"}</span><b>Look back on ${Y} with God</b><span>Five short questions, then a blessing for ${Y+1}</span></span><span class="gt-r">${I.right}</span></button>`}
+function openYE(Y){Y=+Y;let i=0;const a={...(yeGet(Y)||{})};if(a.end&&yeDone(a))i=YE.length;
+  const save=()=>{const el=$("#yeA");if(el)a["q"+i]=el.value.trim();a.at=a.at||new Date().toISOString();a.u=new Date().toISOString();const ye={...(state.settings.ye||{}),[Y]:{...a}};state.settings.ye=ye;queue({settings:{ye}})};
+  const paint=dir=>{const box=$("#yeBox");if(!box)return;
+    if(i>=YE.length){const n=rgRead(Y),ng=rgGet(Y+1),ans=YE.map((x,j)=>[x[1],a["q"+j]]).filter(x=>typeof x[1]==="string"&&x[1].trim());
+      box.innerHTML=`<div class="ye-end"><div class="ye-yr" aria-hidden="true"><span><small>NEW</small>’${String(Y+1).slice(2)}</span></div><h3>Into ${Y+1}</h3>${n?`<p class="muted">You read ${plural(n,"chapter")} in ${Y}. Thank you for making room for God's word.</p>`:""}
+        <p class="ye-bless">“${YE_BLESS}”</p><p class="muted ye-c">Numbers 6:24–26 · Berean Standard Bible</p>
+        ${ans.length?`<details class="ye-more"><summary>What you wrote</summary><div class="ye-read">${ans.map(([q,t])=>`<div><b>${esc(q)}</b><p>${esc(t)}</p></div>`).join("")}</div></details>`:""}
+        <div class="row-end">${ans.length?`<button class="btn ghost" id="yeEdit">Change my answers</button>`:""}${ng?"":`<button class="btn ghost" data-rg="${Y+1}" id="yeGoal">Set a reading goal for ${Y+1}</button>`}<button class="btn primary" id="yeClose">Amen</button></div></div>`;
+      $("#yeClose").onclick=()=>{$("#scrim")?.remove();if(view==="today")render();$("#yeGo")?.focus({preventScroll:true})};
+      $("#yeGoal")?.addEventListener("click",()=>$("#scrim")?.remove(),true);
+      $("#yeEdit")?.addEventListener("click",()=>{i=0;paint(-1)});
+      if(!a.end){a.end=1;save();chime?.(true);buzz?.([10,40,10])}
+      return}
+    const [t,q,v,r]=YE[i];
+    box.innerHTML=`<div class="ex-steps ye-steps">${YE.map((_,j)=>`<i class="${j<i?"done":j===i?"on":""}"></i>`).join("")}</div><div class="kicker">${i+1} of ${YE.length} · ${t}</div><h3>${q}</h3>
+      <blockquote class="ye-v">“${v}”<cite>${r} · BSB</cite></blockquote>
+      <textarea id="yeA" class="search tgrow" rows="3" placeholder="Write a few words, or just pray it (optional)" aria-label="${esc(q)}" aria-describedby="yeSvd">${esc(a["q"+i]||"")}</textarea><span class="svd" id="yeSvd" role="status"></span>
+      <div class="row-end">${i?`<button class="btn ghost" id="yeB">Back</button>`:""}<button class="btn primary" id="yeN">${i===YE.length-1?"Finish":"Next"}</button></div>`;
+    let yT;$("#yeA").addEventListener("input",e=>{a["q"+i]=e.target.value.trim();clearTimeout(yT);yT=setTimeout(()=>{save();svdShow("#yeSvd")},500)});
+    $("#yeN").onclick=()=>{clearTimeout(yT);save();i++;buzz?.(8);paint(1)};$("#yeB")?.addEventListener("click",()=>{clearTimeout(yT);save();i--;paint(-1)});
+    if(dir&&!reduced())box.animate([{opacity:0,transform:`translateX(${dir>0?24:-24}px)`},{opacity:1,transform:"none"}],{duration:380,easing:"cubic-bezier(.16,1,.3,1)"});
+    setTimeout(()=>$("#yeA")?.focus({preventScroll:true}),50)};
+  openSheet(`<div class="pcard excard-s yesheet"><div class="kick">Year's end with God</div><h2>Look back on ${Y}, look ahead to ${Y+1}</h2><div id="yeBox"></div></div>`,`Look back on ${Y} with God`);paint()}
+document.addEventListener("click",e=>{const t=e.target.closest?.("[data-ye]");if(!t)return;buzz?.(8);openYE(t.dataset.ye)});
 
 /* ================= Easy mode: bigger, simpler, listen first ================= */
 function applyEasy(){document.documentElement.classList.toggle("easy",!!state.settings.easy)}
@@ -6126,6 +6182,7 @@ function jxData(){const D={notes:[],qt:[],vn:[],saved:[],sn:[],pl:[],ex:[]};
   for(const [k,v] of snAll())D.sn.push({at:v.d?v.d+"T12:00":v.at||"",h:snTitle(v),s:[v.ref,v.who].filter(Boolean).join(" · "),f:[["Notes",v.body],["Questions to look into",snQs(v).map(q=>(q.d?"✓ ":"• ")+q.t).join("\n")],["One thing to live out",v.act]]});
   for(const [k,p] of Object.entries(state.pl||{})){if(p&&p.t)D.pl.push({at:p.at||"",h:p.t,s:p.ans?`Answered ${jxDate(p.ans)}`:"Still praying",f:[["How God answered",p.an]],ok:!!p.ans})}
   for(const [k,e] of Object.entries(state.ex||{})){if(!e)continue;const f=EX.map((x,i)=>[x[1],e["q"+i]]);if(f.some(x=>typeof x[1]==="string"&&x[1].trim()))D.ex.push({at:k+"T20:00",h:"Evening Examen",f})}
+  for(const [Y,e] of Object.entries(state.settings.ye||{})){if(!e)continue;const f=YE.map((x,i)=>[x[1],e["q"+i]]);if(f.some(x=>typeof x[1]==="string"&&x[1].trim()))D.ex.push({at:e.at||Y+"-12-31",h:`Looking back on ${Y}`,f})}
   for(const k in D)D[k].sort((a,b)=>String(a.at).localeCompare(String(b.at)));return D}
 function jxFrom(r){const d=new Date();if(r==="y")return new Date(d.getFullYear(),0,1).toISOString();if(r==="3")return new Date(d.getFullYear(),d.getMonth()-3,d.getDate()).toISOString();return""}
 function jxPick(D,kinds,r){const f=jxFrom(r),o={};for(const [k] of JX_K)o[k]=kinds.includes(k)?D[k].filter(x=>!f||String(x.at)>=f||!x.at):[];return o}
@@ -6166,6 +6223,7 @@ function jItems(){const L=[],dt=t=>{const d=new Date(t);return isNaN(d)?"":d.toL
   for(const [d,n] of Object.entries(state.notes||{})){const p=PLAN[d-1];if(!p||!n)continue;const t=[n.what,n.shows,n.stands].filter(x=>typeof x==="string"&&x.trim()).join(" · ");if(t)L.push({k:"Note",t:`${refName(p)}: ${p.title}`,x:t,at:n.at||"",go:"d:"+d})}
   for(const [k,q] of Object.entries(state.qt||{})){if(!q)continue;const t=[q.word,q.note].filter(x=>typeof x==="string"&&x.trim()).join(" · ");if(t)L.push({k:"Quiet time",t:q.ref&&!/\./.test(q.ref)?q.ref:"Quiet time",x:t,at:q.at||k})}
   for(const [k,e] of Object.entries(state.ex||{})){if(!e)continue;const t=["q0","q1","q2","q3"].map(f=>e[f]).filter(x=>typeof x==="string"&&x.trim()).join(" · ");if(t)L.push({k:"Examen",t:`Evening Examen, ${dt(k+"T12:00")}`,x:t,at:e.at||k})}
+  for(const [Y,e] of Object.entries(state.settings.ye||{})){if(!e)continue;const t=YE.map((_,i)=>e["q"+i]).filter(x=>typeof x==="string"&&x.trim()).join(" · ");if(t)L.push({k:"Year's end",t:`Looking back on ${Y}`,x:t,at:e.at||Y+"-12-31"})}
   for(const [k,v] of Object.entries(state.saved||{})){if(v&&v.text)L.push({k:"Verse",t:v.ref||k,x:v.text,at:v.at||"",go:"v:"+k})}
   for(const [k,v] of vnAll())L.push({k:"Verse note",t:v.ref||vnRef(k),x:v.t,at:v.u||v.at||"",go:"n:"+k});
   for(const [k,v] of snAll())L.push({k:"Sermon",t:`${snTitle(v)}, ${dt(v.d+"T12:00")}`,x:[v.ref,v.who,v.body,v.act].filter(Boolean).join(" · "),at:v.d,go:"s:"+k});

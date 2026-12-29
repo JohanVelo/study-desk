@@ -30,6 +30,7 @@ Ideas for the nightly improvement rounds (JJ, 28 Oct 2026: keep building and imp
 - Accuracy next: Who said it lead-ins, bank explanations `f`.
 
 ## Shipped
+- v96 (29 Dec): Year's end with God on Today (5 questions with BSB verses, a blessing, kept in the journal), a Saved tick in the Examens, quiz explanations 161–240 checked (all correct).
 - v95 (28 Dec): our reading goal on the Group page (everyone's goals and chapters added up), light/dark switch spreads in a circle, quiz explanations 81–160 checked (all correct).
 - v94 (27 Dec): Pray a psalm (12 psalms, a few verses at a time, then your own words), chapter turns slide from the side with a soft page sound, quiz explanations 1–80 checked (2 fixed).
 - v93 (26 Dec): your reading goal for the year (ring, pace, next year from 26 Dec), minutes to read and minutes left in the reader, Who said it choices 81–120 (4 fixed).
