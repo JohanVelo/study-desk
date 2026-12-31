@@ -19,10 +19,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Noto+Serif+Hebrew:wght@400;600&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
-<link rel="stylesheet" href="app.css?v=20261230013650">
+<link rel="stylesheet" href="app.css?v=20261231012527">
 <script>window.LAMP_CONFIG={"url": "https://pplkhksununielfnatcq.supabase.co", "key": "sb_publishable_DT7oc8y_Sn_9i7Sm_rRE_Q_qjitJ18L"};</script>
 <script src="supabase.js"></script>
-<script src="app.js?v=20261230013650"></script>
+<script src="app.js?v=20261231012527"></script>
 </head>
 <body>
 <style>
@@ -2756,6 +2756,30 @@ html:not(.plainbg) .view>div>.kicker:first-child{background:color-mix(in srgb,va
 @media (hover:hover){.b66r:hover{border-color:var(--accent)}}
 .b66r:active{scale:.98}
 
+/* v98 Thank-you list */
+.thx-top{display:flex;gap:16px;align-items:flex-start;justify-content:space-between}
+.thx-tx{min-width:0}.thx h2{margin:2px 0 6px}
+.thx-v{margin:0 0 12px;font-family:var(--f-display);font-style:italic;font-size:1.05rem;line-height:1.4;color:var(--muted)}.thx-v cite{font-style:normal;font-family:var(--f-body);font-size:.8rem;white-space:nowrap}
+.thx-jw{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px}
+.thx-jar{width:72px;height:92px;overflow:visible}
+.thx-glass{fill:color-mix(in srgb,var(--gold) 6%,transparent);stroke:color-mix(in srgb,var(--ink) 38%,transparent);stroke-width:2;stroke-linejoin:round}
+.thx-lid{fill:color-mix(in srgb,var(--gold) 55%,var(--surface));stroke:color-mix(in srgb,var(--ink) 30%,transparent);stroke-width:1.5}
+.thx-shine{stroke:color-mix(in srgb,#fff 55%,transparent);stroke-width:2.5;stroke-linecap:round;fill:none}
+.thx-d{fill:var(--gold);filter:drop-shadow(0 0 2px color-mix(in srgb,var(--gold) 70%,transparent))}
+@media (prefers-reduced-motion:no-preference){.thx-d{animation:thxTw 3.6s ease-in-out infinite;animation-delay:calc(var(--i)*-.37s)}.thx-d.thx-drop{animation:thxDrop .7s cubic-bezier(.3,1.4,.5,1) both}}
+@keyframes thxTw{50%{opacity:.72}}@keyframes thxDrop{from{transform:translateY(-70px);opacity:0}60%{opacity:1}}
+.thx-n{font-size:.8rem;color:var(--muted)}.thx-n b{font-family:var(--f-display);font-size:1.15rem;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.thx-c{margin:6px 0 0;font-size:.86rem;min-height:0}.thx-c:empty{display:none}.thx-c.warn{color:var(--ink);font-weight:700}#thxT.nudge{animation:shake .3s}
+.thx-l{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:4px}
+.thx-l li{display:flex;align-items:center;gap:10px;padding:6px 4px 6px 10px;border-radius:14px;transition:box-shadow .3s}
+.thx-l li>div{flex:1;min-width:0}.thx-l p{margin:0;line-height:1.4;overflow-wrap:anywhere}.thx-l small{color:var(--muted);font-size:.78rem}
+.thx-dot{width:9px;height:9px;border-radius:50%;background:var(--gold);flex:none;box-shadow:0 0 6px color-mix(in srgb,var(--gold) 60%,transparent)}
+.thx-x{width:44px;height:44px;flex:none;color:var(--muted)}.thx-x svg{width:16px;height:16px}
+.btn.thx-more{margin-top:8px;min-height:44px}.thx-e{margin:12px 0 0;line-height:1.5}
+@media (max-width:420px){.thx-jar{width:58px;height:74px}}
+.new-glow{box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 80%,transparent),0 0 22px color-mix(in srgb,var(--gold) 45%,transparent)!important}
+@media (prefers-reduced-motion:no-preference){.new-glow{animation:newGlow 1.8s var(--ease) both}}
+@keyframes newGlow{0%{box-shadow:0 0 0 0 transparent}18%{box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 85%,transparent),0 0 26px color-mix(in srgb,var(--gold) 50%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
 /* v97 Lists by heart */
 .lbh{margin-top:4px}.lbh .b66r-t small{white-space:normal}
 .lbh-ref{font-size:.74rem;color:var(--muted);font-weight:500;margin-left:auto;white-space:nowrap;padding-left:8px}
@@ -4976,7 +5000,7 @@ const VIEWS=[["today","Today"],["group","Group"],["path","My path"],["learn","Le
 /* ================= State & storage ================= */
 const LS="lamp-state-v1";
 const DEFAULTS={theme:"system",trans:"NLT",rt:"WEB",size:"m",nums:true,rate:1,welcomed:false,onboarded:false,intro:true};
-let state={done:{},notes:{},saved:{},hl:{},qt:{},step:{},pl:{},ex:{},sn:{},rc:{},vn:{},settings:{...DEFAULTS},selected:null};
+let state={done:{},notes:{},saved:{},hl:{},qt:{},step:{},pl:{},ex:{},sn:{},rc:{},vn:{},gr:{},settings:{...DEFAULTS},selected:null};
 let docRef=null,saveTimer=null,pending={},retryT=null,retryN=0;
 const OUTBOX="lamp-outbox-v1";
 try{const o=JSON.parse(localStorage.getItem(OUTBOX)||"null");if(o&&typeof o==="object")pending=o}catch(e){}
@@ -4994,7 +5018,7 @@ function merge(remote){
   for(const [k,v] of Object.entries(remote.done||{})){ if(v) state.done[k]=v; else if(v===null) state.done[k]=null; }
   for(const [k,v] of Object.entries(remote.notes||{})){ const mine=state.notes[k]; if(!mine||(v&&(v.at||"")>(mine.at||""))) state.notes[k]=v; }
   for(const [k,v] of Object.entries(remote.saved||{})){ const mine=state.saved[k]; if(!(k in state.saved)||v===null||(v&&mine&&((v.m||0)>(mine.m||0)||(v.lr||"")>(mine.lr||"")))) state.saved[k]=v; }
-  for(const k of ["pl","ex","sn","rc","vn"])for(const [id,v] of Object.entries(remote[k]||{})){state[k]=state[k]||{};const mine=state[k][id];if(!mine||v===null||(v&&(v.u||v.at||"")>(mine.u||mine.at||"")))state[k][id]=v}
+  for(const k of ["pl","ex","sn","rc","vn","gr"])for(const [id,v] of Object.entries(remote[k]||{})){state[k]=state[k]||{};const mine=state[k][id];if(!mine||v===null||(v&&(v.u||v.at||"")>(mine.u||mine.at||"")))state[k][id]=v}
   for(const [k,v] of Object.entries(remote.step||{})){ if(v&&typeof v==="object") state.step[k]={...(state.step[k]||{}),...v}; }
   for(const [k,v] of Object.entries(remote.hl||{})){ if(!(k in state.hl)||!(pending.hl&&k in pending.hl)) state.hl[k]=v; }
   for(const [k,v] of Object.entries(remote.qt||{})){ if(v&&(!state.qt[k]||(v.at||"")>(state.qt[k].at||""))) state.qt[k]=v; }
@@ -5617,6 +5641,33 @@ async function shareMilestone(m){const c=document.createElement("canvas");c.widt
   try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],text:m.s||`${m.t} on Lamp`});return}}catch(e){if(e?.name==="AbortError")return}
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("Picture saved")}
 
+/* ===== v98: Thank-you list (like gratitude journals such as Presently and the Five Minute Journal, and Ann Voskamp's 'One Thousand Gifts' habit of counting blessings): private, synced like pl; a jar fills with a light for each one ===== */
+const grAll=()=>Object.entries(state.gr||{}).filter(([,g])=>g&&typeof g.t==="string"&&g.t.trim()).sort((a,b)=>String(b[1].at||"").localeCompare(String(a[1].at||"")));
+const GR_V=["Bless the LORD, O my soul, and do not forget all His kind deeds.","Psalm 103:2"],GR_SHOW=5,GR_JAR=33;
+let thxAll=false,thxNew=null;
+const grSlots=(()=>{const o=[],N=[6,6,6,6,5,4];N.forEach((m,r)=>{for(let c=0;c<m;c++)o.push([36+(c-(m-1)/2)*7.6+(r%2?1.2:-1.2),76-r*8.4])});return o})();
+function thxJar(n,fresh){const f=Math.min(n,GR_JAR);
+  return `<svg class="thx-jar" viewBox="0 0 72 92" aria-hidden="true"><path class="thx-lid" d="M22 6h28a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H22a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z"/><path class="thx-glass" d="M24 17v6c-9 4-14 10-14 20v34a9 9 0 0 0 9 9h34a9 9 0 0 0 9-9V43c0-10-5-16-14-20v-6"/>
+    ${grSlots.slice(0,f).map(([x,y],i)=>`<circle class="thx-d${fresh&&i===f-1?" thx-drop":""}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.1" style="--i:${i}"/>`).join("")}<path class="thx-shine" d="M12.8 50v19"/></svg>`}
+function thxCard(){const L=grAll(),n=L.length,show=thxAll?L:L.slice(0,GR_SHOW),fresh=thxNew;thxNew=null;
+  return `<section class="card thx" id="thx" aria-labelledby="thxH"><div class="thx-top"><div class="thx-tx"><div class="kicker">Thank-you list · only you can see it</div><h2 id="thxH">What are you thankful for?</h2>
+    <p class="thx-v">“${esc(GR_V[0])}” <cite>${GR_V[1]}</cite></p></div><div class="thx-jw">${thxJar(n,fresh)}<span class="thx-n"><b>${n}</b> ${n===1?"thing":"things"}</span></div></div>
+    <form id="thxF" class="plf"><input id="thxT" class="search" maxlength="200" placeholder="For example: a kind word" aria-label="Something to thank God for" aria-describedby="thxC"><button class="btn primary">Add</button></form><p class="thx-c" id="thxC" aria-live="polite"></p>
+    ${n?`<ol class="thx-l">${show.map(([k,g])=>`<li data-gr="${k}"><span class="thx-dot" aria-hidden="true"></span><div><p>${esc(g.t)}</p><small>${fmtD(g.at)}</small></div><button class="icon-btn thx-x" data-grx="${k}">${I.close}<span class="sr">Remove “${esc(g.t.length>40?g.t.slice(0,38)+"…":g.t)}”</span></button></li>`).join("")}</ol>
+    ${n>GR_SHOW?`<button class="btn ghost sm thx-more" id="thxMore" aria-expanded="${thxAll}">${thxAll?"Show fewer":`Show all ${n}`}</button>`:""}`:`<p class="muted thx-e">Small things count: a meal, a kind word, a safe trip home. Each one adds a light to the jar.</p>`}</section>`}
+function thxPaint(focusSel){const el=$("#thx");if(!el)return;el.outerHTML=thxCard();thxWire();if(focusSel)$(focusSel)?.focus({preventScroll:true})}
+function thxWire(){const f=$("#thxF");if(!f)return;
+  f.addEventListener("submit",e=>{e.preventDefault();const i=$("#thxT"),t=i.value.trim(),c=$("#thxC");
+    if(!t){c.textContent="Write something first";c.classList.add("warn");i.classList.remove("nudge");void i.offsetWidth;i.classList.add("nudge");i.focus();return}
+    const k="g"+Date.now().toString(36),now=new Date().toISOString(),v={t,at:now,u:now};state.gr=state.gr||{};state.gr[k]=v;queue({gr:{[k]:v}});buzz(10);thxNew=k;
+    const n=grAll().length;thxPaint("#thxT");newGlow(`[data-gr="${k}"]`);const MS=[10,25,50,100,250,500,1000];
+    if(MS.includes(n)){chime?.(1);if(!reduced())burst?.($("#thx .thx-jar"),18);toast(`${n} things to thank God for. “Give thanks to the LORD, for He is good.”`)}else toast("Added to your thank-you list")});
+  $("#thxMore")?.addEventListener("click",()=>{thxAll=!thxAll;thxPaint("#thxMore")});
+  document.querySelectorAll("[data-grx]").forEach(b=>b.onclick=()=>{const k=b.dataset.grx,li=b.closest("li"),nx=li?.nextElementSibling?.querySelector("[data-grx]")||li?.previousElementSibling?.querySelector("[data-grx]");
+    state.gr[k]=null;queue({gr:{[k]:null}});thxPaint(nx?`[data-grx="${nx.dataset.grx}"]`:"#thxT");toast("Removed")})}
+/* v98 feel: something you just added lands with a soft gold glow, so your eye finds it */
+function newGlow(sel){requestAnimationFrame(()=>{const el=document.querySelector(sel);if(!el)return;el.classList.remove("new-glow");void el.offsetWidth;el.classList.add("new-glow");setTimeout(()=>el.classList.remove("new-glow"),1800)})}
+
 /* ================= My prayers: a private list and the answers ================= */
 const plOpen=()=>Object.entries(state.pl||{}).filter(([,p])=>p&&p.t&&!p.ans).sort((a,b)=>String(b[1].at).localeCompare(String(a[1].at)));
 const plAns=()=>Object.entries(state.pl||{}).filter(([,p])=>p&&p.t&&p.ans).sort((a,b)=>String(b[1].ans).localeCompare(String(a[1].ans)));
@@ -5634,10 +5685,11 @@ function plView(){const all=plOpen(),a=plAns();const used=PLG.filter(([c])=>all.
     <button class="btn ac-go" data-acts>${I.spark}Pray with ACTS</button>
     <button class="btn ac-go" data-psy>${I.open}Pray a psalm</button>
     <button class="pl-rem" id="plRem">${I.bell}<span>${state.settings.remP?`<b>Prayer time ${esc(state.settings.remP.t)}</b> · ${esc(remDaysTxt(state.settings.remP.d))}<em>Change</em>`:`<b>Set a time to pray</b> · your calendar reminds you`}</span></button></section>
+  ${thxCard()}
   ${used.length?`<div class="plg-filt" role="group" aria-label="Show prayers for"><button class="chip" data-plgf="" aria-pressed="${!plFilt}">All · ${all.length}</button>${used.map(([c,n])=>`<button class="chip" data-plgf="${c}" aria-pressed="${plFilt===c}"><i class="plg-dot plg-${c}" aria-hidden="true"></i>${n} · ${all.filter(([,p])=>p.c===c).length}</button>`).join("")}</div>`:""}
   ${o.length?`<div class="pl-list${plAnim?" plg-in":""}">${o.map(([k,p],i)=>`<article class="card plc" data-pl="${k}" style="--k:${Math.min(i,8)}">${p.c?`<span class="plg-tag plg-${p.c}"><i class="plg-dot" aria-hidden="true"></i>${esc(plgName(p.c))}</span>`:""}<p>${esc(p.t)}</p><footer><span class="muted">Added ${fmtD(p.at)}${p.n?` · prayed ${p.n}×`:""}</span><span><button class="btn sm ghost pl-day${p.dw!=null?" set":""}" data-pldw="${k}" aria-label="Prayer days and group: ${dwLong(p.dw)}${p.c?", "+esc(plgName(p.c)):""}. Change">${I_CAL2}<span>${dwShort(p.dw)}</span></button><button class="btn sm" data-pla="${k}">${I.check}Answered</button><button class="icon-btn sm" data-pld="${k}" aria-label="Remove this prayer">${I.close}</button></span></footer></article>`).join("")}</div>`:`<div class="card empty"><span class="empty-art" aria-hidden="true">${fieldEmpty("lamp")}</span><h2>Start a prayer list</h2><p>Add the people and things you're praying for. When God answers, mark it, and you'll build up a record of his faithfulness to look back on.</p></div>`}
   ${a.length?`<section class="pl-ans"><h2>Answered prayers <span class="muted">· ${a.length}</span></h2><ol class="pl-tl">${a.map(([k,p])=>{const d=Math.max(1,Math.round((new Date(p.ans)-new Date(p.at))/864e5));return `<li data-pl="${k}"><span class="pl-dot" aria-hidden="true"></span><div><b>${esc(p.t)}</b>${p.an?`<p>${esc(p.an)}</p>`:""}<small>Answered ${fmtD(p.ans)} · after ${d} day${d===1?"":"s"}</small></div></li>`}).join("")}</ol></section>`:""}`}
-function plWire(){plAnim=false;$("#plF")?.addEventListener("submit",e=>{e.preventDefault();const t=$("#plT").value.trim();if(!t)return;const k="p"+Date.now().toString(36);const v={t,at:new Date().toISOString(),u:new Date().toISOString()};if(plPick)v.c=plPick;if(plFilt&&plPick!==plFilt)plFilt=null;state.pl[k]=v;queue({pl:{[k]:v}});render();toast(plPick?`Added to ${plgName(plPick).toLowerCase()}`:"Added to your prayer list")});
+function plWire(){plAnim=false;thxWire();$("#plF")?.addEventListener("submit",e=>{e.preventDefault();const t=$("#plT").value.trim();if(!t)return;const k="p"+Date.now().toString(36);const v={t,at:new Date().toISOString(),u:new Date().toISOString()};if(plPick)v.c=plPick;if(plFilt&&plPick!==plFilt)plFilt=null;state.pl[k]=v;queue({pl:{[k]:v}});render();newGlow(`.plc[data-pl="${k}"]`);toast(plPick?`Added to ${plgName(plPick).toLowerCase()}`:"Added to your prayer list")});
   $("#plPray")?.addEventListener("click",()=>openPrayNow(plFilt?"c:"+plFilt:true));$("#plRem")?.addEventListener("click",()=>openRemind("pray"));
   document.querySelectorAll("[data-plgp]").forEach(b=>b.onclick=()=>{const c=b.dataset.plgp;plPick=plPick===c?null:c;document.querySelectorAll("[data-plgp]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.plgp===plPick));b.parentNode.classList.toggle("on",!!plPick);buzz(6)});
   document.querySelectorAll("[data-plgf]").forEach(b=>b.onclick=()=>{const c=b.dataset.plgf||null;if(c===plFilt)return;plFilt=c;plAnim=true;buzz(6);const y=scrollY;render();plAnim=false;scrollTo(0,y);document.querySelector(`[data-plgf="${c||""}"]`)?.focus({preventScroll:true})});
@@ -6275,9 +6327,10 @@ function vJournal(){
 
 
 /* ===== v59: keep a copy of your journal (like Day One's export): one tidy page made on the phone, to keep, print or send to yourself ===== */
-const JX_K=[["notes","Notes on your readings"],["qt","Quiet times"],["vn","Notes on verses"],["saved","Saved verses"],["sn","Sermon notes"],["pl","Prayers"],["ex","Evening Examens"]];
+const JX_K=[["notes","Notes on your readings"],["qt","Quiet times"],["vn","Notes on verses"],["saved","Saved verses"],["sn","Sermon notes"],["pl","Prayers"],["gr","Thank-you list"],["ex","Evening Examens"]];
 const jxDate=t=>{const d=new Date(t);return isNaN(d)?"":d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})};
-function jxData(){const D={notes:[],qt:[],vn:[],saved:[],sn:[],pl:[],ex:[]};
+function jxData(){const D={notes:[],qt:[],vn:[],saved:[],sn:[],pl:[],gr:[],ex:[]};
+  for(const [k,g] of grAll())D.gr.push({at:g.at||"",h:g.t});
   for(const [d,n] of Object.entries(state.notes||{})){const p=PLAN[d-1];if(!p||!n||!(n.what||n.shows||n.stands))continue;D.notes.push({at:n.at||"",h:`${refName(p)}`,s:p.title,f:[["What happened",n.what],["What it shows",n.shows],["What stood out",n.stands]]})}
   for(const [k,q] of Object.entries(state.qt||{})){if(!q||!(q.word||q.note))continue;D.qt.push({at:q.at||k,h:"Quiet time",s:q.ref&&!/\./.test(q.ref)?q.ref:"",f:[["The word that stood out",q.word],[q.ask||"What I noticed",q.note]]})}
   for(const [k,v] of vnAll())D.vn.push({at:v.at||v.u||"",h:v.ref||vnRef(k),q:v.q,f:[["My note",v.t]]});
@@ -6330,6 +6383,7 @@ function jItems(){const L=[],dt=t=>{const d=new Date(t);return isNaN(d)?"":d.toL
   for(const [k,v] of Object.entries(state.saved||{})){if(v&&v.text)L.push({k:"Verse",t:v.ref||k,x:v.text,at:v.at||"",go:"v:"+k})}
   for(const [k,v] of vnAll())L.push({k:"Verse note",t:v.ref||vnRef(k),x:v.t,at:v.u||v.at||"",go:"n:"+k});
   for(const [k,v] of snAll())L.push({k:"Sermon",t:`${snTitle(v)}, ${dt(v.d+"T12:00")}`,x:[v.ref,v.who,v.body,v.act].filter(Boolean).join(" · "),at:v.d,go:"s:"+k});
+  for(const [k,g] of grAll())L.push({k:"Thanks",t:`Thanked God ${dt(g.at)}`,x:g.t,at:g.at||"",go:"g:"+k});
   for(const [k,p] of Object.entries(state.pl||{})){if(p&&p.t)L.push({k:p.ans?"Answered prayer":"Prayer",t:p.ans?`Answered ${dt(p.ans)}`:`Added ${dt(p.at)}`,x:p.t,at:p.at||"",go:"p:"+k})}
   return L}
 function jMark(text,terms){const raw=String(text);const f=jFold(raw);let at=-1;for(const t of terms){const i=f.indexOf(t);if(i>=0&&(at<0||i<at))at=i}
@@ -6351,6 +6405,7 @@ function jGo(g){const [t,...r]=g.split(":"),k=r.join(":");
   if(t==="s"){openSermon(k);return}
   if(t==="n"){if(!state.vn?.[k])return;const [bk,c,vn]=k.split(".");openPassage(passFor(bk,+c),false,+vn);return}
   if(t==="v"){const v=state.saved[k];if(!v)return;const [bk,c,vn]=k.split(".");openPassage(passFor(bk,+c),false,+vn);return}
+  if(t==="g"){jQ="";jTab="pray";thxAll=true;render();requestAnimationFrame(()=>{const c=document.querySelector(`[data-gr="${CSS.escape(k)}"]`);if(!c)return;c.scrollIntoView({block:"center",behavior:reduced()?"auto":"smooth"});c.classList.add("js-flash");setTimeout(()=>c.classList.remove("js-flash"),1600)});return}
   if(t==="p"){jQ="";jTab="pray";render();requestAnimationFrame(()=>{const c=document.querySelector(`[data-pl="${CSS.escape(k)}"]`);if(!c)return;c.scrollIntoView({block:"center",behavior:reduced()?"auto":"smooth"});c.classList.add("js-flash");setTimeout(()=>c.classList.remove("js-flash"),1600)})}}
 function jWire(){const i=$("#jq");if(!i)return;let t=null;
   i.addEventListener("input",()=>{jQ=i.value;clearTimeout(t);t=setTimeout(jPaint,120)});
@@ -8862,7 +8917,7 @@ function actsPaint(dir){clearTimeout(AC.t);const st=$("#acStage");if(!st)return;
   if(i===0){st.innerHTML=`<div class="qs"><div class="qt-k">Guided prayer · about 4 minutes</div><h2 class="qt-q">Pray with ACTS</h2><ol class="ac-list">${PACTS.map(a=>`<li><b>${a[0]}</b><span>${a[1]}${a[0]==="S"?' <small>(supplication)</small>':""}</span></li>`).join("")}</ol><p class="qt-sub">Four short steps. Stay on each one as long as you like. Pray out loud or quietly.</p></div>`}
   else if(i===5){const S=actsSt();st.innerHTML=`<div class="qs qs-peace"><div class="qt-glow" aria-hidden="true">${I.logo}</div><div class="qt-k">Amen</div><h2 class="qt-q">Thank you for making time to pray</h2><p class="qt-sub">${S.n>1?`You've prayed with ACTS on ${S.n} days.`:"Come back to ACTS whenever you don't know how to start."}</p></div>`}
   else{const a=PACTS[i-1],v=a[4][funDay()%a[4].length];let extra="";
-    if(i===3){const ans=plAns().slice(0,2);if(ans.length)extra=`<div class="ac-x"><div class="qt-k sm">Remember</div>${ans.map(([,p])=>`<p class="ac-r">${esc(p.t)}</p>`).join("")}</div>`}
+    if(i===3){const ans=plAns().slice(0,2),gr=grAll().slice(0,2);if(ans.length||gr.length)extra=`<div class="ac-x"><div class="qt-k sm">Remember</div>${ans.map(([,p])=>`<p class="ac-r">${esc(p.t)}</p>`).join("")}${gr.map(([,g])=>`<p class="ac-r">${esc(g.t)}</p>`).join("")}</div>`}
     if(i===4)extra=AC.ask.length?`<div class="ac-x"><div class="qt-k sm">From your list</div>${AC.ask.map(p=>{const done=plDoneToday(state.pl[p.k]||p);return `<button class="ac-p${done?" on":""}" data-acp="${p.k}" aria-pressed="${done}"><i aria-hidden="true">${I.check}</i><span>${esc(p.t)}</span></button>`}).join("")}</div>`:`<p class="qt-sub ac-x">Your prayer list is empty. You can add things to it in Journal, under Prayers.</p>`;
     st.innerHTML=`<div class="qs"><div class="qt-k"><span class="ac-l" aria-hidden="true">${a[0]}</span> ${a[1]}</div><h2 class="qt-q">${a[2]}</h2><p class="qt-sub">${a[3]}</p><blockquote class="ac-v">“${esc(v[0])}”<cite>${v[1]}</cite></blockquote>${extra}
       <div class="ac-min" aria-hidden="true"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><circle class="ac-run" cx="18" cy="18" r="16" pathLength="100"/></svg><span>a minute</span></div></div>`;

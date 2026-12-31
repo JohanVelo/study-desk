@@ -28,9 +28,11 @@ Ideas for the nightly improvement rounds (JJ, 28 Oct 2026: keep building and imp
 
 - Reading goal next: a goal line in Play your year; (group reading goal done v95).
 - Accuracy next: Who said it lead-ins, bank explanations `f` 241–320.
+- Thank-you list next: a 'thankful for' line in Your week and Play your year; share one with the group.
 - Lists by heart next: the twelve tribes, the seven churches of Revelation (Rev 2–3), the plagues of Egypt; a group round.
 
 ## Shipped
+- v98 (31 Dec): Thank-you list in Journal → Prayers (a jar that fills with a light for each thing; search, journal copy, ACTS), new prayers and thanks land with a gold glow, Psalm 103:2 and 107:1 checked.
 - v97 (30 Dec): Lists by heart (Ten Commandments, apostles, fruit of the Spirit, Beatitudes, armour of God, 'I am' sayings, days of creation; every line checked against the BSB), a tick or cross on every picked quiz answer (not colour alone).
 - v96 (29 Dec): Year's end with God on Today (5 questions with BSB verses, a blessing, kept in the journal), a Saved tick in the Examens, quiz explanations 161–240 checked (all correct).
 - v95 (28 Dec): our reading goal on the Group page (everyone's goals and chapters added up), light/dark switch spreads in a circle, quiz explanations 81–160 checked (all correct).
