@@ -56,7 +56,7 @@ let five0=null;
 for(const [w,h,cs] of [[390,844,'light'],[390,844,'dark'],[1440,900,'light'],[1440,900,'dark']]){const tag=`${w}-${cs}`,dev=w<800?'phone':'desk';
  const {ctx,p,errs}=await open({w,h,cs,now:N24,seed:SEEDG});await toGames(p);
  let t=await txt(p,'.g-map');ok(/Map challenge/.test(t)&&/same for everyone/.test(t),tag+' Map challenge card '+t);
- ok(await p.evaluate(()=>{const r=document.querySelector('.g-map').getBoundingClientRect(),g=document.querySelector('.gamegrid').getBoundingClientRect();return r.height>=44&&Math.abs(r.width-g.width)<2}),tag+' the card spans the row');
+ ok(await p.evaluate(()=>{const r=document.querySelector('.g-map').getBoundingClientRect(),g=document.querySelector('.gamegrid').getBoundingClientRect();return r.height>=44&&r.width>=g.width/2-8&&r.width<=g.width+1}),tag+' the card fits the grid (v99: it now shares its row with Books race)');
  t=await p.evaluate(()=>document.querySelector('#gBoard').textContent);ok(/Lerato|Sarah|Pieter/.test(t)&&/720/.test(t)&&/\ud83d\udccd 320/.test(t),tag+' leaderboard adds map scores '+t);
  await p.evaluate(()=>document.querySelector('.g-map').scrollIntoView({block:'center'}));await shot(p,`${dev}-${cs}-1-games`);let ax=await axe(p,'.gamegrid');ok(!ax.length,tag+' axe games '+ax);
  await p.click('.g-map');await p.waitForSelector('#whSvg');t=await W(p);ok(/This week · place 1 of 5/i.test(t),tag+' starts '+t);

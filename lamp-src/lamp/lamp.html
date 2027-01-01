@@ -1456,7 +1456,7 @@ html.rfclear .scripture,html.rfclear .devo-s p{font-family:"Atkinson Hyperlegibl
 @media (hover:hover){.gamecard:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}}
 .gamecard::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:var(--gc,var(--c1));opacity:.16;transition:transform .5s var(--expo)}
 @media (hover:hover){.gamecard:hover::after{transform:scale(1.4)}}
-.g-match{--gc:var(--c1)}.g-verse{--gc:var(--c2)}.g-quiz{--gc:var(--c3)}.g-live{--gc:var(--c4)}.g-map{--gc:var(--bronze);grid-column:1/-1}
+.g-match{--gc:var(--c1)}.g-verse{--gc:var(--c2)}.g-quiz{--gc:var(--c3)}.g-live{--gc:var(--c4)}.g-map{--gc:var(--bronze)}.g-books{--gc:var(--gold)}
 .gmap .fun-hd{margin-top:4px}.gmap-sum{margin:14px 0 0}.gmap-n{margin:10px 0 0;font-size:.9rem}.brow strong{font-variant-numeric:tabular-nums}
 .gemoji{font-size:2rem;line-height:1}
 .gemoji.big{font-size:3.4rem}
@@ -2734,6 +2734,11 @@ html:not(.plainbg) .view>div>.kicker:first-child{background:color-mix(in srgb,va
 @media (hover:hover){.b66r:hover{border-color:var(--accent)}}
 .b66r:active{scale:.98}
 
+/* v99 Books race */
+.gbk{padding-top:6px}.gbk-d{margin-top:0}.gbk-k{margin:2px 0 6px;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.gbk-sum li b{min-width:0}
+@media (prefers-reduced-motion:no-preference){.gamegrid.gg-in .gamecard{animation:ggIn .42s var(--ease) both;animation-delay:calc(var(--gi)*55ms)}}
+@keyframes ggIn{from{opacity:0;transform:translateY(14px) scale(.98)}}
 /* v98 Thank-you list */
 .thx-top{display:flex;gap:16px;align-items:flex-start;justify-content:space-between}
 .thx-tx{min-width:0}.thx h2{margin:2px 0 6px}
@@ -5010,7 +5015,7 @@ async function flush(){
   if(!docRef||!Object.keys(pending).length) return;
   const body=pending; pending={};
   try{ await docRef.update(body); retryN=0; }
-  catch(e){ try{ const snap=await docRef.get(); if(!snap.exists){ await docRef.set({done:state.done,notes:state.notes,saved:state.saved,hl:state.hl,qt:state.qt,step:state.step,pl:state.pl,ex:state.ex,sn:state.sn,rc:state.rc,settings:state.settings}); retryN=0; } else throw e; }catch(e2){ pending=deepMerge(body,pending);
+  catch(e){ try{ const snap=await docRef.get(); if(!snap.exists){ await docRef.set({done:state.done,notes:state.notes,saved:state.saved,hl:state.hl,qt:state.qt,step:state.step,pl:state.pl,ex:state.ex,sn:state.sn,rc:state.rc,vn:state.vn,gr:state.gr,settings:state.settings}); retryN=0; } else throw e; }catch(e2){ pending=deepMerge(body,pending);
     clearTimeout(retryT); retryT=setTimeout(flush,Math.min(300000,5000*2**Math.min(retryN++,6))); } }
   outboxSave(); syncNote();
 }
@@ -5030,7 +5035,7 @@ async function connect(){
     docRef=db.collection("data/users/"+id).doc("progress");
     const snap=await docRef.get();
     if(snap.exists){ const local=JSON.parse(JSON.stringify(pending)); merge(snap.data()); state=deepMerge(state,local); lsWrite(); if(Object.keys(pending).length)setTimeout(flush,300); }
-    else{await docRef.set({done:state.done,notes:state.notes,saved:state.saved,hl:state.hl,qt:state.qt,step:state.step,pl:state.pl,ex:state.ex,sn:state.sn,rc:state.rc,settings:state.settings,startedAt:new Date().toISOString()});if(Object.keys(pending).length)setTimeout(flush,300)}
+    else{await docRef.set({done:state.done,notes:state.notes,saved:state.saved,hl:state.hl,qt:state.qt,step:state.step,pl:state.pl,ex:state.ex,sn:state.sn,rc:state.rc,vn:state.vn,gr:state.gr,settings:state.settings,startedAt:new Date().toISOString()});if(Object.keys(pending).length)setTimeout(flush,300)}
     setSync(true); applyTheme(); render();
   }catch(e){ docRef=null; }
 }
@@ -7896,14 +7901,41 @@ async function genIce(){
 }
 
 /* ---------- Games ---------- */
-const GAMES=[["match","Memory match","Flip cards to pair each phrase with its ending.","🃏"],["verse","Verse builder","Rebuild the key verse, then other verses from the passage.","🧩"],["quiz","Quick quiz","Eight fresh questions every round, with a speed bonus.","⚡"],["live","Play together","A live quiz on everyone's phone, with a scoreboard.","🎉"],["map","Map challenge","This week's five places on the map, the same for everyone. Closest pins score most.","📍"]];
-const GM_KEYS=["match","verse","quiz","map","live"];
+const GAMES=[["match","Memory match","Flip cards to pair each phrase with its ending.","🃏"],["verse","Verse builder","Rebuild the key verse, then other verses from the passage.","🧩"],["quiz","Quick quiz","Eight fresh questions every round, with a speed bonus.","⚡"],["live","Play together","A live quiz on everyone's phone, with a scoreboard.","🎉"],["map","Map challenge","This week's five places on the map, the same for everyone. Closest pins score most.","📍"],["books","Books race","This week's ten books, the same for everyone. Find each one on the shelf: right first time and quick scores most.","📚"]];
+const GM_KEYS=["match","verse","quiz","map","books","live"];
 function gmapFive(){const w=WK();return shufR(WPL.slice(),rngFor("gmap-"+w.id)).slice(0,5)}
+/* v99: Books race, a sixth group game (like Kahoot-style group rounds and a Sunday-school sword drill): the same ten books for everyone this study week, found on the shelf of 66 from Find the book */
+const GBK_N=10;
+function gbkTen(){const w=WK();return shufR([...Array(66).keys()],rngFor("gbk-"+w.id)).slice(0,GBK_N)}
+const gbkPts=ms=>30+Math.max(0,Math.min(20,Math.round(20*(1-(ms-2000)/10000))));
+function gmBooks(){const list=gbkTen();let pos=0,res=[],t1=0,lock=false,found=new Set();
+  $("#gGame").innerHTML=gameShell("Books race",`<div class="fun fbk gbk" id="gbk"></div>`);$("#gBack").onclick=endGame;const box=$("#gbk");
+  const live=()=>box.isConnected&&!!document.getElementById("gbk"),tot=()=>res.reduce((a,r)=>a+r.p,0);
+  const tile=g=>`<button class="fbk-b s${fbkSec(g)}${found.has(g)?" got":""}" data-gbb="${g}"><span aria-hidden="true">${bAbbr(BCODES[g])}</span><span class="sr">${esc(LIB[g][0])}</span></button>`;
+  const shelf=()=>`<div class="fbk-sh"><div class="fbk-tl">Old Testament</div><div class="fbk-g">${[...Array(39).keys()].map(tile).join("")}</div><div class="fbk-tl">New Testament</div><div class="fbk-g">${[...Array(27).keys()].map(i=>tile(i+39)).join("")}</div></div>`;
+  const stat=()=>{const g=$("#gStat");if(g)g.textContent=res.length?`${tot()} points`:""};
+  const intro=()=>{box.innerHTML=`<p class="b66-d gbk-d">Ten books, the same for everyone in the group until Monday. A book is named: find it on the shelf and tap it. Right first time scores 30, and up to 20 more for speed.</p>
+      <ul class="fbk-key">${B66.map((r,i)=>`<li><i class="s${i}"></i>${esc(r[1])}</li>`).join("")}</ul><div class="actions"><button class="btn primary" id="gbkGo">Start</button></div>`;
+    $("#gbkGo").onclick=()=>{pos=0;res=[];found=new Set();draw()};$("#gbkGo").focus({preventScroll:true})};
+  const draw=()=>{if(!live())return;lock=false;const g=list[pos];
+    box.innerHTML=`<div class="qbar b66-bar" aria-hidden="true"><i style="width:${(pos/GBK_N*100).toFixed(1)}%"></i></div><p class="gbk-k">Book ${pos+1} of ${GBK_N}</p>
+      <h3 class="fbk-q" aria-live="polite">Find <b>${esc(LIB[g][0])}</b></h3><p class="b66-s fbk-s" role="status" aria-live="polite"></p>${shelf()}`;
+    box.querySelectorAll("[data-gbb]").forEach(b=>b.onclick=()=>pick(+b.dataset.gbb,b,g));t1=performance.now();stat()};
+  const pick=(x,b,g)=>{if(lock)return;lock=true;const ms=performance.now()-t1,ok=x===g,st=box.querySelector(".b66-s"),R=box.querySelector(`[data-gbb="${g}"]`);found.add(g);
+    box.querySelectorAll("[data-gbb]").forEach(y=>y.disabled=true);R?.classList.add("got");
+    const p=ok?gbkPts(ms):0;res.push({g,ok,ms,p});stat();
+    if(ok){buzz(8);R?.classList.add("pop");if(st)st.textContent=`Found ${LIB[g][0]}: ${p} points.`}
+    else{buzz([30,40,30]);b.classList.add("wrong");R?.classList.add("miss");if(st)st.textContent=`That's ${LIB[x][0]}. ${LIB[g][0]} comes ${x<g?"after":"before"} it, in ${B66[fbkSec(g)][1]}.`}
+    pos++;setTimeout(()=>{if(!live())return;pos>=GBK_N?end():draw()},ok?(reduced()?150:550):2200)};
+  const end=()=>{const t=tot();
+    finishCard("Books race",t,saveScore("books",t),gmBooks,`<ul class="wh-sum gbk-sum">${res.map((r,i)=>`<li><b><i>${i+1}</i>${esc(LIB[r.g][0])}</b><span>${r.ok?`${(r.ms/1000).toFixed(1)} s · ${r.p} points`:"missed · 0 points"}</span></li>`).join("")}</ul><p class="muted gmap-n">Everyone in the group gets these ten books until Monday. Your best round counts on the leaderboard.</p>`);
+    $("#gAgain")?.focus({preventScroll:true})};
+  intro()}
 function gmMap(){$("#gGame").innerHTML=gameShell("Map challenge",`<div class="fun gmap" id="fun"></div>`);$("#gBack").onclick=endGame;fWhere({P:gmapFive(),st:{g:[]},grp:1})}
 function gGames(){
   if(G.game)return `<div id="gGame" class="gamebox"></div>`;
   const w=WK();const sc=mine().sc?.[w.id]||{};
-  return `<section class="gamegrid">${GAMES.map(([k,t,d,e])=>`<button class="gamecard g-${k}" data-game="${k}"><span class="gemoji" aria-hidden="true">${e}</span><b>${t}</b><span>${d}</span>${k!=="live"&&sc[k]?`<em>Your best: ${sc[k]}</em>`:k==="live"&&G.live&&G.live.ph!=="end"?`<em class="hot">Game on now</em>`:""}</button>`).join("")}</section>
+  const gin=!G._ggIn;G._ggIn=1;return `<section class="gamegrid${gin?" gg-in":""}">${GAMES.map(([k,t,d,e],gi)=>`<button class="gamecard g-${k}" data-game="${k}" style="--gi:${gi}"><span class="gemoji" aria-hidden="true">${e}</span><b>${t}</b><span>${d}</span>${k!=="live"&&sc[k]?`<em>Your best: ${sc[k]}</em>`:k==="live"&&G.live&&G.live.ph!=="end"?`<em class="hot">Game on now</em>`:""}</button>`).join("")}</section>
   <section class="card"><div class="ghead2"><h2>This week's leaderboard</h2><p class="muted">Best score in each game for ${esc(w.ref)}, added up.</p></div><div id="gBoard" class="board"></div></section>`;
 }
 function wGames(){if(G.game){runGame();return}document.querySelectorAll("[data-game]").forEach(b=>b.onclick=()=>startGame(b.dataset.game));paintBoard()}
@@ -7915,7 +7947,7 @@ function startGame(k){G.game={k};if(G.sub!=="games"){G.sub="games"}gBody(true);$
 function endGame(){G.game=null;gBody(true)}
 function saveScore(k,pts){const w=WK();const prev=mine().sc?.[w.id]?.[k]||0;if(pts>prev){gWrite({sc:{[w.id]:{[k]:pts}}},1);return true}return false}
 function gameShell(title,inner){return `<div class="ghd"><button class="btn sm ghost" id="gBack">${I.left}${G.test?"Tests":"Games"}</button><b>${title}</b><span class="gstat" id="gStat"></span></div>${inner}`}
-function runGame(){const k=G.game.k;({match:gmMatch,verse:gmVerse,quiz:gmQuiz,live:gmLive,map:gmMap})[k]();$("#gBack")?.addEventListener("click",()=>{if(k==="live")liveLeave();endGame()})}
+function runGame(){const k=G.game.k;({match:gmMatch,verse:gmVerse,quiz:gmQuiz,live:gmLive,map:gmMap,books:gmBooks})[k]();$("#gBack")?.addEventListener("click",()=>{if(k==="live")liveLeave();endGame()})}
 function finishCard(title,pts,best,again,extra){
   $("#gGame").innerHTML=gameShell(title,`<div class="gdone"><div class="gscore">${pts}</div><p>${best?"New personal best!":"points"}</p><div class="gbtns"><button class="btn primary" id="gAgain">Play again</button><button class="btn ghost" id="gHome">All games</button></div></div>${extra||""}`);
   burst($(".gscore"),30);buzz(40);$("#gAgain").onclick=again;$("#gHome").onclick=endGame;$("#gBack").onclick=endGame;
