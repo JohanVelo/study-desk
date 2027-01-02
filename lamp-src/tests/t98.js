@@ -46,7 +46,7 @@ for(const [w,h,cs,rm] of [[390,844,'light','no-preference'],[390,844,'dark'],[14
  if(rm){const an=await p.evaluate(()=>window.__gf);ok(an===3,tag+' the faces of those who took part pop in one by one '+an);await p.waitForTimeout(1200)}
  else{await p.waitForTimeout(300);ok(await p.evaluate(()=>document.getAnimations().filter(a=>a.id==='gyrf').length===0),tag+' reduced motion: faces appear at once')}
  const bb=await p.evaluate(()=>[...document.querySelectorAll('#gYr .gyr-act .btn')].map(b=>{const r=b.getBoundingClientRect();return [b.textContent.trim(),Math.round(r.height),r.right<=innerWidth+.5,r.left>=0]}));
- ok(bb.length===2&&bb[1][0]==='Share as a picture'&&bb.every(x=>x[1]>=44&&x[2]&&x[3]),tag+' two share buttons, 44 px, fit the screen '+JSON.stringify(bb));
+ ok(bb.length===3&&bb[1][0]==='Share as a picture'&&bb[2][0]==='Play our year'&&bb.every(x=>x[1]>=44&&x[2]&&x[3]),tag+' two share buttons, 44 px, fit the screen '+JSON.stringify(bb));
  await p.evaluate(()=>document.querySelector('#gYr').scrollIntoView({block:'center'}));await shot(p,`${dev}-${cs}-1-buttons`);
  const ax=await axe(p,'#gYr');ok(!ax.length,tag+' axe: Our year together '+ax);
  await p.focus('#gyrPic');await p.keyboard.press('Enter');await p.waitForFunction(()=>window.__pic,null,{timeout:8000});const pic=await p.evaluate(()=>window.__pic);const sh=await p.evaluate(()=>window.__sh);

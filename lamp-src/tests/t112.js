@@ -32,11 +32,11 @@ const answer=async(p,wrongAt)=>{for(let g=0;g<20;g++){const s=await step(p);if(!
   await p.waitForFunction(i=>{const m=/^(\d+) of \d+$/.exec(document.querySelector('#lbh .fun-hd .kicker')?.textContent||'');return !m||+m[1]-1!==i},i,{timeout:6000})}};
 // 1. content: every quoted line is in the BSB verse it cites, and labels are in order
 {const {ctx,p,errs}=await open({w:390,h:844,cs:'light'});
- const L=await p.evaluate(()=>LBH);ok(L.length===7,'7 lists '+L.length);
+ const L=await p.evaluate(()=>LBH);ok(L.length===9,'9 lists (v100: plagues and churches added) '+L.length);
  let bad=[];for(const l of L)for(const [lab,ref,q] of l.it){const m=/^(\w+) (\d+):(\d+)(?:\u2013(\d+))?$/.exec(ref);if(!m){bad.push('ref '+ref);continue}
    const t=BSB(m[1])[+m[2]-1].slice(+m[3]-1,+(m[4]||m[3])).join(' ');for(const part of q.split('\u2026').map(nz).filter(Boolean))if(!nz(t).includes(part))bad.push(ref+' '+part)}
  ok(!bad.length,'every quote matches the BSB '+bad.join(' / '));
- const cnt=Object.fromEntries(L.map(l=>[l.k,l.it.length]));ok(cnt.cmd===10&&cnt.apo===12&&cnt.fru===9&&cnt.bea===8&&cnt.arm===6&&cnt.iam===7&&cnt.day===7,'list lengths '+JSON.stringify(cnt));
+ const cnt=Object.fromEntries(L.map(l=>[l.k,l.it.length]));ok(cnt.cmd===10&&cnt.apo===12&&cnt.fru===9&&cnt.bea===8&&cnt.arm===6&&cnt.iam===7&&cnt.day===7&&cnt.plg===10&&cnt.chu===7,'list lengths '+JSON.stringify(cnt));
  ok(L.every(l=>l.it.every(x=>x[0].length<=48)),'labels short enough');
  ok(L.every(l=>new Set(l.it.map(x=>x[0])).size===l.it.length),'no duplicate labels in a list');
  // options: 4 distinct, include the right one, every position
@@ -46,8 +46,8 @@ const answer=async(p,wrongAt)=>{for(let g=0;g<20;g++){const s=await step(p);if(!
 // 2. a clean round, a missed round, keyboard, Read, look in every size and theme
 for(const [dev,w,h] of [['phone',390,844],['desk',1440,900]])for(const cs of ['light','dark']){const tag=`${dev}-${cs}`;
  const {ctx,p,errs}=await open({w,h,cs,rm:'no-preference'});await lib(p);
- ok(await p.evaluate(()=>document.querySelectorAll('#lbhC [data-lbh]').length===7),tag+' card with 7 lists');
- ok(/0\D*of 7 learnt/.test(await txt(p,'#lbhC .b66c-n')),tag+' 0 of 7 learnt');
+ ok(await p.evaluate(()=>document.querySelectorAll('#lbhC [data-lbh]').length===9),tag+' card with 9 lists');
+ ok(/0\D*of 9 learnt/.test(await txt(p,'#lbhC .b66c-n')),tag+' 0 of 7 learnt');
  await p.evaluate(()=>document.querySelector('#lbhC').scrollIntoView({block:'center'}));await shot(p,`${tag}-0-card`);
  await p.click('[data-lbh="cmd"]');await p.waitForSelector('#lbhGo');await p.waitForTimeout(700);
  ok(await p.evaluate(()=>document.querySelectorAll('#lbh .lbh-l li').length===10),tag+' look: 10 commandments listed');
@@ -68,7 +68,7 @@ for(const [dev,w,h] of [['phone',390,844],['desk',1440,900]])for(const cs of ['l
  ok(await p.evaluate(()=>[...document.querySelectorAll('#lbh button,#lbh summary')].every(b=>b.getBoundingClientRect().height>=44)),tag+' buttons 44 px');
  ok(await p.evaluate(()=>{const c=document.querySelector('#lbh').getBoundingClientRect();return [...document.querySelectorAll('#lbh *')].every(e=>{const r=e.getBoundingClientRect();return !r.width||(r.right<=c.right+1&&r.left>=c.left-1)})}),tag+' nothing sticks out sideways');
  await p.click('#lbhDone,#lbhNext').catch(()=>{});await p.evaluate(()=>$('#scrim')?.remove());await p.waitForTimeout(400);
- ok(/1\D*of 7 learnt/.test(await txt(p,'#lbhC .b66c-n'))&&await p.evaluate(()=>!!document.querySelector('[data-lbh="cmd"].ok .b66r-ok')),tag+' card shows 1 learnt with a tick');
+ ok(/1\D*of 9 learnt/.test(await txt(p,'#lbhC .b66c-n'))&&await p.evaluate(()=>!!document.querySelector('[data-lbh="cmd"].ok .b66r-ok')),tag+' card shows 1 learnt with a tick');
  // missed round: Fruit of the Spirit, wrong on the 3rd
  await p.click('[data-lbh="fru"]');await p.waitForSelector('#lbhGo');await p.click('#lbhGo');await p.waitForSelector('#lbh [data-lbo]');
  await answer(p,-1).catch(()=>{});
