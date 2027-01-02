@@ -1,0 +1,4 @@
+PASS real Mobile Safari: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1  [+61s]
+FAIL driver error: TimeoutException() at line 116: d.get(LIVE); time.sleep(5); shot("01-live-first-open")  [+152s]
+
+(still running)
